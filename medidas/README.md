@@ -9,7 +9,6 @@ inexpensive wireless microphone (DJI Mic) and the Bluetooth test rig
 | File | What it does |
 |---|---|
 | `generar_senales.py` | Creates the test signals in `senales/`: a 69 s session (3 exponential sweeps 16 Hz–22 kHz + 17 bass tones 30–190 Hz), left/right/both versions, and pink noise for level setting. |
-| `procedimiento.py` | Creates `PROCEDIMIENTO_MEDIDAS.pdf`, the step-by-step measuring guide (Spanish). |
 | `analizar.py` | Analyses one recording: frequency response (1/6 octave), sealed-box fit (fc, Qtc), F3/F6/F10, Linkwitz-transform EQ table, harmonic distortion vs frequency, and THD/THD+N of the bass tones. Writes a PDF report, PNG plots and CSV data to `resultados/<name>/`. |
 | `medir.py` | Measures straight from a PC: plays the session over Bluetooth to the ESP32 while recording the DJI Mic receiver over USB, then analyses it (`pip install sounddevice`). `--nivel` checks the level, `--atenuacion` lowers the signal from the PC if the mic clips. |
 | `disenar_eq.py` | Proposes the correction for **any speaker** from a near-field measurement: several options (hump only, bass +3/+6/+9 dB), each with its predicted curve, protective high-pass and a ★ recommendation. Saves commands and a panel profile. The maths lives in `propuesta.py`, the analysis in `analisis.py` (both numpy only, for the web). |
@@ -51,7 +50,6 @@ micrófono inalámbrico barato (DJI Mic) y el montaje Bluetooth de prueba
 | Archivo | Qué hace |
 |---|---|
 | `generar_senales.py` | Crea las señales en `senales/`: una sesión de 69 s (3 barridos exponenciales de 16 Hz a 22 kHz + 17 tonos graves de 30 a 190 Hz), en versión izquierda, derecha y ambos, y ruido rosa para ajustar el nivel. |
-| `procedimiento.py` | Crea `PROCEDIMIENTO_MEDIDAS.pdf`, la guía paso a paso para medir. |
 | `analizar.py` | Analiza una grabación: respuesta en frecuencia (1/6 de octava), ajuste de caja cerrada (fc, Qtc), F3/F6/F10, tabla de ecualización (transformada de Linkwitz), distorsión armónica según la frecuencia y THD/THD+N de los tonos graves. Deja un informe PDF, gráficos PNG y datos CSV en `resultados/<nombre>/`. |
 | `medir.py` | Mide directamente desde el PC: reproduce la sesión por Bluetooth hacia el ESP32 mientras graba el receptor del DJI Mic por USB, y la analiza (`pip install sounddevice`). `--nivel` comprueba el volumen y `--atenuacion` baja la señal desde el PC si el micrófono satura. |
 | `disenar_eq.py` | Propone la corrección de **cualquier altavoz** a partir de una medida en campo cercano: varias opciones (solo la joroba, grave +3/+6/+9 dB), cada una con su curva prevista, paso alto de protección y una recomendada (★). Guarda los comandos y un perfil para el panel. Los cálculos están en `propuesta.py` y el análisis en `analisis.py` (solo numpy, para la web). |
