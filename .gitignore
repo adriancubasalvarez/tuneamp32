@@ -8,3 +8,5 @@ docs/analizar/_prueba*
 docs/asistente/_prueba*
 # Fotos y vídeos originales (pesan mucho); los publicados los prepara herramientas/medios.py
 MEDIOS/
+# Notas y material que aporta Adrián: se lee, pero no se publica
+MIS APORTES/
