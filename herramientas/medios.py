@@ -38,6 +38,7 @@ CARPETAS = (ORIGINALES, MEDIOS / "2 EDICION VIDEO", MEDIOS / "3 PUBLICACIONES")
 FOTOS, VIDEOS = {".jpg", ".jpeg", ".png", ".webp"}, {".mp4", ".mov", ".m4v"}
 LADO_MAX = 1600            # píxeles del lado largo de la foto publicada
 LADO_PIEZA = 900           # las de la lista de piezas (P01, P02...) se ven en pequeño
+VIDEO_LIGERO_MB = 9        # por encima de esto se comprime más
 VIDEO_MAX_MB = 20          # más grande que esto, mejor en YouTube
 
 
@@ -80,11 +81,14 @@ def video(origen, codigo):
         print("  ! Falta ffmpeg para preparar vídeos.")
         return None, None
     destino = DESTINO / f"{codigo}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(origen), "-map_metadata", "-1", "-map_chapters", "-1",
-                    "-map", "0:v:0", "-map", "0:a:0?", "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-crf", "26",
-                    "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
-                    "-movflags", "+faststart", str(destino)], check=True)
-    mb = destino.stat().st_size / 1e6
+    for crf in ("26", "31"):                        # si pesa, otra pasada más ligera
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(origen), "-map_metadata", "-1", "-map_chapters", "-1",
+                        "-map", "0:v:0", "-map", "0:a:0?", "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-crf", crf,
+                        "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                        "-movflags", "+faststart", str(destino)], check=True)
+        mb = destino.stat().st_size / 1e6
+        if mb <= VIDEO_LIGERO_MB:
+            break
     if mb > VIDEO_MAX_MB:
         destino.unlink()
         print(f"  ! {codigo}: queda en {mb:.0f} MB, demasiado para la web. Córtalo o súbelo a YouTube y usa --youtube.")

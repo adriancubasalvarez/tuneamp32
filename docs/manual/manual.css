@@ -54,6 +54,16 @@ a[data-ampliar] { display: block; cursor: zoom-in; }
 .pendiente { display: none; } .borrador .pendiente { display: block; border: 2px dashed var(--critico); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
 .borrador .pendiente::before { content: "PENDIENTE DE ADRIÁN · "; font-weight: 700; color: var(--critico); }
 
+/* Visor 3D de las piezas (modelo3d.js) */
+.pieza { margin: 0; } .pieza figcaption { font-size: 13px; color: var(--tinta2); margin: 6px 0 10px; }
+.modelo { position: relative; height: clamp(300px, 56vw, 460px); border-radius: 14px; border: 1px solid var(--malla); overflow: hidden; background: radial-gradient(circle at 50% 40%, var(--sup2), var(--sup) 75%); }
+.modelo canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline: none; } .modelo canvas:active { cursor: grabbing; }
+.modelo:has(canvas:focus-visible) { border-color: var(--ambar); } .modelo:fullscreen { height: 100%; border: 0; border-radius: 0; } .modelo:fullscreen canvas { touch-action: none; }
+.modelo .maviso, .modelo .mpista { position: absolute; margin: 0; font-size: 13px; color: var(--tinta2); pointer-events: none; }
+.modelo .maviso { inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; } .modelo .mpista { left: 14px; bottom: 14px; }
+.mbarra { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; } .mbarra button { width: 40px; height: 40px; padding: 0; font-size: 18px; background: var(--sup); }
+.descargas { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; } .descargas .boton { display: inline-grid; } .descargas small { font-size: 12px; color: var(--tinta2); }
+
 /* Ventana flotante de las fotos (visor.js) */
 html:has(.visor[open]) { overflow: hidden; }
 .visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #f2eee6; overflow: hidden; }
@@ -67,6 +77,6 @@ html:has(.visor[open]) { overflow: hidden; }
 .vzoom { position: absolute; top: 8px; left: 12px; display: flex; align-items: center; gap: 8px; } .vzoom output { min-width: 52px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
 
 @media print {
-  header, .apoyo, .pie, .menu, .pendiente, .medio.falta { display: none !important; }
+  header, .apoyo, .pie, .menu, .pendiente, .modelo, .medio.falta { display: none !important; }
   .capitulo, .esquema, .aclara, figure { break-inside: avoid; }
 }

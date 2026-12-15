@@ -5,6 +5,7 @@
 // Adrián (localhost) o con ?borrador en la dirección, además dice qué falta.
 import { dibujar } from "./esquemas.js";
 import "./visor.js";
+import "./modelo3d.js";
 
 const borrador = ["localhost", "127.0.0.1"].includes(location.hostname) || new URLSearchParams(location.search).has("borrador");
 document.documentElement.classList.toggle("borrador", borrador);
@@ -106,5 +107,6 @@ function irAlAncla() {
   if (!id) return;
   const l = id.match(/-(es|en)$/)?.[1];
   if (l && l !== idioma) { idioma = l; poner(); }
-  document.getElementById(id)?.scrollIntoView();
+  // #gota, sin idioma, lleva al capítulo en el idioma que se esté viendo
+  (document.getElementById(id) ?? document.getElementById(`${id}-${idioma}`))?.scrollIntoView();
 }
