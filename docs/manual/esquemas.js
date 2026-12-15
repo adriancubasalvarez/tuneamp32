@@ -1,0 +1,152 @@
+// Esquemas de montaje del manual, en SVG y en los dos idiomas.
+// Van siempre sobre fondo claro para que los cables se vean con su color real
+// (el negro no se vería en el tema oscuro). Pines y colores: hardware/README.md.
+
+const C = { bck: "#d9a400", din: "#8e24aa", lck: "#2e9d3e", gnd: "#1b1b1b", vin: "#d93636",
+            audio: "#2a78d6", alt: "#b5651d", papel: "#f6f3ee", tinta: "#17130d" };
+
+const t = (x, y, txt, cls = "", ancla = "middle") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${ancla}">${txt}</text>`;
+const caja = (x, y, w, h, color = "#fff", borde = "#8b8478", r = 10) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}" stroke="${borde}" stroke-width="1.5"/>`;
+// Cable con halo del color del papel, para que los cruces se entiendan
+const cable = (pts, color, ancho = 4, raya = "") => {
+  const p = pts.map((q) => q.join(",")).join(" ");
+  return `<polyline points="${p}" fill="none" stroke="${C.papel}" stroke-width="${ancho + 5}" stroke-linejoin="round"/>` +
+         `<polyline points="${p}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linejoin="round" stroke-linecap="round"${raya ? ` stroke-dasharray="${raya}"` : ""}/>`;
+};
+const punto = (x, y, color = "#d8b13a", r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="#6d5a1c" stroke-width="1"/>`;
+const bloque = (x, y, w, h, titulo, sub = "", color) => caja(x, y, w, h, color) +
+  t(x + w / 2, y + h / 2 + (sub ? -3 : 5), titulo, "fuerte") + (sub ? t(x + w / 2, y + h / 2 + 15, sub, "peque") : "");
+const svg = (w, h, titulo, cuerpo) =>
+  `<svg class="plano" viewBox="0 0 ${w} ${h}" role="img" aria-label="${titulo}" style="min-width:${Math.min(w, 620)}px">` +
+  `<defs><marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.tinta}"/></marker></defs>${cuerpo}</svg>`;
+const flecha = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.tinta}" stroke-width="1.6" marker-end="url(#punta)"/>`;
+
+const DIBUJOS = {
+  // ---------------------------------------------------------- vista general
+  general(es) {
+    const L = es
+      ? { m: "Móvil", b: "Bluetooth", e: "ESP32", e2: "corrige el sonido", d: "DAC", d2: "PCM5102A", a: "Aislador", a2: "de masa", p: "Amplificador", p2: "TPA3116D2", al: "Altavoces", f: "Fuente 24 V", i: "Interruptor", r: "Reductor", r2: "salida USB-C 5 V", tit: "Vista general: recorrido del sonido y de la corriente", s: "Sonido", c: "Corriente" }
+      : { m: "Phone", b: "Bluetooth", e: "ESP32", e2: "corrects the sound", d: "DAC", d2: "PCM5102A", a: "Ground loop", a2: "isolator", p: "Amplifier", p2: "TPA3116D2", al: "Speakers", f: "24 V supply", i: "Switch", r: "Step-down", r2: "USB-C output, 5 V", tit: "Overview: the path of sound and power", s: "Sound", c: "Power" };
+    let s = t(20, 26, L.s, "seccion", "start") + t(20, 190, L.c, "seccion", "start");
+    s += bloque(20, 50, 90, 60, L.m) + bloque(160, 50, 130, 60, L.e, L.e2, "#fbe6c4") + bloque(330, 50, 90, 60, L.d, L.d2) +
+         bloque(460, 50, 100, 60, L.a, L.a2) + bloque(600, 50, 120, 60, L.p, L.p2) + bloque(760, 50, 90, 60, L.al);
+    s += `<line x1="112" y1="80" x2="156" y2="80" stroke="${C.audio}" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#punta)"/>` + t(134, 42, L.b, "mini");
+    for (const [a, b] of [[290, 328], [420, 458], [560, 598], [720, 758]]) s += flecha(a + 2, 80, b, 80);
+    s += bloque(20, 214, 110, 54, L.f) + bloque(180, 214, 110, 54, L.i) + bloque(330, 214, 130, 54, L.r, L.r2);
+    s += cable([[310, 241], [310, 296], [660, 296], [660, 112]], C.vin) + t(500, 288, "24 V", "peque");
+    s += cable([[130, 241], [180, 241]], C.vin) + cable([[290, 241], [330, 241]], C.vin) + punto(310, 241, C.vin, 5);
+    s += cable([[395, 214], [395, 160], [225, 160], [225, 112]], C.vin) + t(310, 152, "5 V", "peque");
+    s += cable([[250, 112], [250, 136], [375, 136], [375, 112]], C.vin, 3) + t(312, 130, "VIN", "mini");
+    return svg(870, 312, L.tit, s);
+  },
+
+  // ---------------------------------------------------------- puentes del DAC
+  puentes(es) {
+    const L = es
+      ? { tit: "Puentes que hay que soldar en el DAC", at: "Cara de atrás (pines SCK…VIN a tu derecha)", de: "Cara de delante", u: "unir", cen: "centro", sck: "Une los 2 pads junto a SCK", nota: "Pad izquierdo = 3,3 V · Pad derecho = GND" }
+      : { tit: "Solder bridges needed on the DAC", at: "Back side (pins SCK…VIN on your right)", de: "Front side", u: "join", cen: "centre", sck: "Join the 2 pads next to SCK", nota: "Left pad = 3.3 V · Right pad = GND" };
+    const grupo = (x, y, nombre, senal, derecha) => {
+      const px = (k) => x + 18 + k * 38;
+      let g = `<rect x="${x}" y="${y}" width="130" height="62" rx="12" fill="none" stroke="#fff" stroke-width="3"/>`;
+      for (let k = 0; k < 3; k++) g += `<rect x="${px(k)}" y="${y + 14}" width="20" height="34" rx="2" fill="#e8d9a6"/>`;
+      const a = derecha ? 1 : 0;      // pads que se unen: centro+derecho o izquierdo+centro
+      g += `<rect x="${px(a) - 4}" y="${y + 18}" width="66" height="26" rx="13" fill="${derecha ? "#1b1b1b" : C.vin}" stroke="#fff" stroke-width="1.5"/>`;
+      g += `<text x="${px(a) + 29}" y="${y + 36}" class="claro" text-anchor="middle">${derecha ? "GND" : "3,3 V"}</text>`;
+      g += `<text x="${x + 65}" y="${y + 84}" class="claro fuerte" text-anchor="middle">${nombre}</text><text x="${x + 65}" y="${y + 101}" class="claro mini" text-anchor="middle">${senal}</text>`;
+      return g;
+    };
+    let s = t(20, 26, L.at, "seccion", "start") + `<rect x="20" y="40" width="430" height="280" rx="12" fill="#5e2a82"/>`;
+    s += grupo(50, 60, "H2L", "DEMP", true) + grupo(220, 60, "H1L", "FLT", true) + grupo(50, 190, "H4L", "FMT", true) + grupo(220, 190, "H3L", "XSMT", false);
+    ["SCK", "BCK", "DIN", "LRCK", "GND", "VIN"].forEach((n, i) => {
+      s += punto(432, 70 + i * 44, "#e8d9a6", 7) + `<text x="418" y="${75 + i * 44}" class="claro mini" text-anchor="end">${n}</text>`;
+    });
+    s += t(235, 342, L.nota, "peque");
+    s += t(490, 26, L.de, "seccion", "start") + `<rect x="490" y="40" width="260" height="280" rx="12" fill="#5e2a82"/>`;
+    ["SCK", "BCK", "DIN", "LCK", "GND", "VIN"].forEach((n, i) => {
+      s += punto(512, 70 + i * 44, "#e8d9a6", 7) + `<text x="528" y="${75 + i * 44}" class="claro fuerte" text-anchor="start">${n}</text>`;
+    });
+    s += `<rect x="578" y="60" width="13" height="22" fill="#e8d9a6"/><rect x="597" y="60" width="13" height="22" fill="#e8d9a6"/><rect x="574" y="63" width="40" height="16" rx="8" fill="#1b1b1b" stroke="#fff" stroke-width="1.5"/>`;
+    s += `<text x="632" y="76" class="claro" text-anchor="start">SCK → GND</text><rect x="640" y="130" width="60" height="90" rx="4" fill="#222"/><text x="670" y="180" class="claro mini" text-anchor="middle">PCM5102A</text>`;
+    s += t(620, 342, L.sck, "peque");
+    return svg(770, 356, L.tit, s);
+  },
+
+  // ---------------------------------------------------------- ESP32 → DAC
+  cables(es) {
+    const L = es
+      ? { tit: "Los 5 cables del ESP32 al DAC", cara: "cara de componentes", nota: "Hay placas con otro orden: guíate por el nombre impreso junto a cada pin.", pu: "(puente a GND)" }
+      : { tit: "The 5 wires from the ESP32 to the DAC", cara: "component side", nota: "Some boards use another order: follow the name printed next to each pin.", pu: "(bridged to GND)" };
+    const izq = ["EN", "VP", "VN", "D34", "D35", "D32", "D33", "D25", "D26", "D27", "D14", "D12", "D13", "GND", "VIN"];
+    const der = ["D23", "D22", "TX0", "RX0", "D21", "D19", "D18", "D5", "TX2", "RX2", "D4", "D2", "D15", "GND", "3V3"];
+    const usados = { D25: C.lck, D26: C.bck, VIN: C.vin, D22: C.din };
+    const X1 = 90, X2 = 230, Y = (i) => 112 + i * 23;
+    let s = caja(70, 44, 180, 412, "#1d2b3a", "#0f1822", 10) + `<rect x="115" y="52" width="90" height="40" rx="3" fill="#b9bdc2"/>` + t(160, 77, "ESP32", "fuerte");
+    s += `<text x="160" y="300" class="claro fuerte" text-anchor="middle">DevKit</text><rect x="140" y="444" width="40" height="22" rx="4" fill="#b9bdc2"/>` + t(160, 482, "USB", "peque");
+    // cables: los de la izquierda dan la vuelta por arriba
+    const dac = { SCK: 150, BCK: 184, DIN: 218, LCK: 252, GND: 286, VIN: 320 }, DX = 590;
+    s += cable([[X1, Y(14)], [26, Y(14)], [26, 12], [510, 12], [510, dac.VIN], [DX, dac.VIN]], C.vin);
+    s += cable([[X1, Y(7)], [52, Y(7)], [52, 30], [528, 30], [528, dac.LCK], [DX, dac.LCK]], C.lck);
+    s += cable([[X1, Y(8)], [39, Y(8)], [39, 21], [546, 21], [546, dac.BCK], [DX, dac.BCK]], C.bck);
+    s += cable([[X2, Y(1)], [470, Y(1)], [470, dac.DIN], [DX, dac.DIN]], C.din);
+    s += cable([[X2, Y(13)], [490, Y(13)], [490, dac.GND], [DX, dac.GND]], C.gnd);
+    izq.forEach((n, i) => { s += punto(X1, Y(i), usados[n] ?? "#d8b13a") + `<text x="${X1 + 11}" y="${Y(i) + 4}" class="claro ${usados[n] ? "fuerte" : "mini"}" text-anchor="start">${n}</text>`; });
+    der.forEach((n, i) => { const u = n === "GND" ? C.gnd : usados[n]; s += punto(X2, Y(i), u ?? "#d8b13a") + `<text x="${X2 - 11}" y="${Y(i) + 4}" class="claro ${u ? "fuerte" : "mini"}" text-anchor="end">${n}</text>`; });
+    s += `<rect x="570" y="96" width="180" height="256" rx="10" fill="#5e2a82"/><text x="672" y="118" class="claro fuerte" text-anchor="middle">DAC PCM5102A</text>` ;
+    const col = { SCK: "#e8d9a6", BCK: C.bck, DIN: C.din, LCK: C.lck, GND: C.gnd, VIN: C.vin };
+    for (const [n, y] of Object.entries(dac)) s += `<circle cx="${DX}" cy="${y}" r="7" fill="${col[n]}" stroke="#fff" stroke-width="2"/><text x="${DX + 16}" y="${y + 5}" class="claro fuerte" text-anchor="start">${n}</text>`;
+    s += `<text x="${DX + 54}" y="${dac.SCK + 4}" class="claro mini" text-anchor="start">${L.pu}</text>`;
+    s += t(660, 372, L.cara, "peque") + t(420, 482, L.nota, "peque");
+    return svg(770, 496, L.tit, s);
+  },
+
+  // ---------------------------------------------------------- amplificador y alimentación
+  amplificador(es) {
+    const L = es
+      ? { tit: "Amplificador, altavoces y alimentación", f: "Fuente 24 V", i: "Interruptor", r: "Reductor", r2: "24 V → 5 V", e: "ESP32", d: "DAC", j: "jack 3,5 mm", a: "Aislador", a2: "de masa", ent: "entrada", iz: "Altavoz izquierdo", de: "Altavoz derecho", no: "Nunca unas L− y R− entre sí ni a GND", m: "Comprueba 5 V antes de enchufar el ESP32" }
+      : { tit: "Amplifier, speakers and power", f: "24 V supply", i: "Switch", r: "Step-down", r2: "24 V → 5 V", e: "ESP32", d: "DAC", j: "3.5 mm jack", a: "Ground loop", a2: "isolator", ent: "input", iz: "Left speaker", de: "Right speaker", no: "Never join L− and R− together or to GND", m: "Check for 5 V before plugging in the ESP32" };
+    let s = bloque(20, 60, 110, 60, L.f) + bloque(180, 60, 110, 60, L.i) + bloque(180, 210, 130, 60, L.r, L.r2);
+    s += cable([[130, 78], [180, 78]], C.vin) + cable([[290, 78], [430, 78]], C.vin) + t(150, 70, "+", "fuerte");
+    s += cable([[75, 120], [75, 146], [405, 146], [405, 104], [430, 104]], C.gnd) + t(86, 138, "−", "fuerte", "start");
+    s += cable([[330, 78], [330, 180], [270, 180], [270, 210]], C.vin) + cable([[220, 146], [220, 210]], C.gnd);
+    s += punto(330, 78, C.vin, 5) + punto(220, 146, C.gnd, 5);
+    s += bloque(180, 330, 130, 56, L.e, "USB-C", "#fbe6c4") + cable([[245, 270], [245, 330]], "#6d6a63", 5) + t(256, 296, "USB-C · 5 V", "peque", "start");
+    s += bloque(370, 330, 100, 56, L.d, L.j) + cable([[310, 358], [370, 358]], C.din, 3) + bloque(530, 330, 110, 56, L.a, L.a2);
+    s += cable([[470, 358], [530, 358]], C.audio);
+    // amplificador
+    s += caja(430, 50, 170, 190, "#dfe8e2", "#5d7466") + t(515, 130, "TPA3116D2", "fuerte") + t(440, 83, "+24 V", "mini", "start") + t(440, 109, "GND", "mini", "start") + t(515, 228, `${L.ent} L · G · R`, "mini");
+    s += cable([[585, 330], [585, 290], [515, 290], [515, 240]], C.audio);
+    const alt = (y, n) => caja(700, y, 130, 64, "#fff") + `<circle cx="728" cy="${y + 32}" r="18" fill="none" stroke="#8b8478" stroke-width="2"/><circle cx="728" cy="${y + 32}" r="6" fill="#8b8478"/>` + n.split(" ").map((p, i) => t(754, y + 28 + i * 16, p, "peque", "start")).join("");
+    s += alt(40, L.iz) + alt(140, L.de);
+    for (const [y0, y1, n, c] of [[70, 58, "L+", C.vin], [96, 88, "L−", C.gnd], [160, 158, "R+", C.vin], [186, 188, "R−", C.gnd]]) {
+      s += cable([[600, y0], [650, y0], [650, y1], [700, y1]], c) + t(592, y0 + 4, n, "fuerte", "end");
+    }
+    s += t(690, 262, L.no, "alerta") + t(256, 316, L.m, "alerta", "start");
+    return svg(850, 404, L.tit, s);
+  },
+
+  // ---------------------------------------------------------- medir
+  medir(es) {
+    const L = es
+      ? { tit: "Montaje para medir", pc: "Ordenador", pc2: "Chrome o Edge", e: "ESP32 + DAC", am: "Amplificador", am2: "a 24 V, volumen bajo", al: "Altavoz", mi: "Micrófono", rx: "Receptor USB", u: "cable USB de datos", cm: "1 cm", ce: "centrado en el cono, sin tocarlo", w: "por radio" }
+      : { tit: "Setup for measuring", pc: "Computer", pc2: "Chrome or Edge", e: "ESP32 + DAC", am: "Amplifier", am2: "at 24 V, volume low", al: "Speaker", mi: "Microphone", rx: "USB receiver", u: "USB data cable", cm: "1 cm", ce: "centred on the cone, not touching it", w: "wireless" };
+    let s = bloque(20, 90, 130, 70, L.pc, L.pc2) + bloque(260, 40, 130, 60, L.e, "", "#fbe6c4") + bloque(450, 40, 150, 60, L.am, L.am2) + bloque(260, 180, 130, 56, L.rx);
+    s += cable([[150, 108], [205, 108], [205, 70], [260, 70]], "#6d6a63", 5) + t(200, 34, L.u, "peque") + flecha(392, 70, 448, 70);
+    s += cable([[150, 142], [205, 142], [205, 208], [260, 208]], "#6d6a63", 5);
+    // altavoz de perfil y micrófono
+    s += `<path d="M700 40h60v170h-60z" fill="#fff" stroke="#8b8478" stroke-width="1.5"/><path d="M700 62 L738 106 L738 144 L700 188 Z" fill="#d9d2c6" stroke="#8b8478" stroke-width="1.5"/><path d="M738 106 a10 19 0 0 0 0 38" fill="#b9b1a3" stroke="#8b8478"/>`;
+    s += cable([[600, 70], [650, 70], [650, 26], [730, 26], [730, 40]], C.alt) + t(770, 130, L.al, "fuerte", "start");
+    s += `<rect x="650" y="114" width="56" height="22" rx="11" fill="#2b2b2b"/><circle cx="700" cy="125" r="8" fill="#777"/>` + t(672, 106, L.mi, "peque");
+    s += `<line x1="708" y1="222" x2="728" y2="222" stroke="${C.vin}" stroke-width="2"/><line x1="708" y1="130" x2="708" y2="226" stroke="${C.vin}"/><line x1="728" y1="130" x2="728" y2="226" stroke="${C.vin}"/>` + t(718, 243, L.cm, "alerta");
+    s += `<path d="M650 125 C560 125 480 208 392 208" fill="none" stroke="${C.audio}" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#punta)"/>` + t(500, 152, L.w, "mini") + t(718, 262, L.ce, "peque");
+    return svg(850, 276, L.tit, s);
+  },
+};
+
+// Dibuja los esquemas de la página en el idioma actual
+export function dibujar(es) {
+  for (const e of document.querySelectorAll("[data-esquema]")) {
+    if (e.closest("article")?.hidden) continue;      // solo el idioma visible
+    const propio = e.closest("article")?.lang;
+    e.innerHTML = DIBUJOS[e.dataset.esquema](propio ? propio === "es" : es);
+  }
+}

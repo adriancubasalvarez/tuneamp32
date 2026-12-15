@@ -43,6 +43,3 @@ table.comparar thead .nuestro { color: var(--ambar); border-radius: 10px 10px 0 
 .ejemplo { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .ejemplo img { width: 120px; height: 120px; object-fit: contain; border-radius: 12px; background: var(--sup2); flex: none; }
 .ejemplo > div { flex: 1 1 220px; min-width: 0; } .ejemplo p { margin: 0; color: var(--tinta2); }
-.pie { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; color: var(--suave); font-size: 13px;
-  border-top: 1px solid var(--malla); padding-top: 16px; }
-.pie b { color: var(--ambar); font-weight: 600; }

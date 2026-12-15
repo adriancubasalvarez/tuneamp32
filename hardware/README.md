@@ -15,4 +15,6 @@ Puentes: **H1L, H2L y H4L** al pad derecho (GND); **H3L** al izquierdo (3,3 V); 
 - [`DAC_PCM5102A_Radio_Mundial.pdf`](DAC_PCM5102A_Radio_Mundial.pdf): para TuneAmp32 vale el **montaje B, páginas 6 y 7** (el A es para la radio). Las soldaduras están en las páginas 1 a 3.
 - `antiguo/`: conexionado de la primera prueba, con **otro módulo DAC y otros colores**. Solo como historia: no lo sigas.
 
-**Alimentación, por aclarar:** el PDF desaconseja alimentar el ESP32 con un reductor normal desde la fuente del amplificador (causó un pitido el 15-nov). El montaje del 24-nov sí usa un reductor con salida USB-C, con un aislador de masa en la línea de audio si aparece ruido.
+**Alimentación:** 24 V → interruptor → amplificador y, en paralelo, reductor con salida USB-C de 5 V → ESP32. Comparten fuente, así que el audio pasa por un **aislador de masa** entre el DAC y el amplificador, sin otra unión de GND. Probado el 28-nov-2026 con 24 V 2 A: sin ruido. (El PDF desaconseja un reductor normal porque el 15-nov, sin aislador, había un pitido.)
+
+Montaje paso a paso, con esquemas: [manual](https://adriancubasalvarez.github.io/tuneamp32/manual/).

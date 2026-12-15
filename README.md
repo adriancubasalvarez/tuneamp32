@@ -24,6 +24,7 @@ New here? Read [How it works](docs/ayuda/index.html) (open it in your browser).
 
 **👉 https://adriancubasalvarez.github.io/tuneamp32/** — Chrome or Edge on a computer.
 
+- **[Manual](https://adriancubasalvarez.github.io/tuneamp32/manual/)**: how to build it, with a diagram in each step.
 - **[Install](https://adriancubasalvarez.github.io/tuneamp32/instalar/)** the firmware on the ESP32, nothing else needed.
 - **[Assistant](https://adriancubasalvarez.github.io/tuneamp32/asistente/)**: measure, choose a correction, try it, verify it and save it, step by step.
 - **[Panel](https://adriancubasalvarez.github.io/tuneamp32/panel/)**: fine-tune by ear.
@@ -35,6 +36,20 @@ New here? Read [How it works](docs/ayuda/index.html) (open it in your browser).
 
 Pair with **TuneAmp32** over Bluetooth. Serial at 115200 baud: type `ayuda` for the commands.
 
-## License and credits
+## Support the project
 
-Code: [GPL-3.0](LICENSE). Content and 3D designs: [CC BY-NC-SA 4.0](LICENSE-CONTENIDO.md). Born from [Radio Mundial](https://github.com/adriancubasalvarez/radio-mundial). Uses the libraries by Phil Schatzmann.
+TuneAmp32 is free and open source. If you find it useful, you can [☕ buy me a coffee](https://buymeacoffee.com/adriancubas): it helps me keep putting time into new features and designs.
+
+## Licenses
+
+- **Code** (firmware, scripts and web): **GPL-3.0**, see [`LICENSE`](LICENSE).
+- **Content** (manual, 3D designs, diagrams, photos and measurements): **CC BY-NC-SA 4.0**, see [`LICENSE-CONTENIDO.md`](LICENSE-CONTENIDO.md).
+
+## Credits
+
+A project by [@Adriancubas1980](https://www.youtube.com/@Adriancubas1980). Born from [Radio Mundial](https://github.com/adriancubasalvarez/radio-mundial).
+
+- [arduino-audio-tools](https://github.com/pschatzmann/arduino-audio-tools) and [ESP32-A2DP](https://github.com/pschatzmann/ESP32-A2DP), by Phil Schatzmann.
+- Filters: "Audio EQ Cookbook", by Robert Bristow-Johnson. Measurement: exponential sweeps, Angelo Farina's method.
+- Web: [ESP Web Tools](https://esphome.github.io/esp-web-tools/), [Pyodide](https://pyodide.org/) and [NumPy](https://numpy.org/).
+- Typeface: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SIL Open Font License 1.1).

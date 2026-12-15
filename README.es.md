@@ -24,6 +24,7 @@ Amplificador Bluetooth con ESP32 que **se afina a tus altavoces**: medir con un 
 
 **👉 https://adriancubasalvarez.github.io/tuneamp32/** — Chrome o Edge en un ordenador.
 
+- **[Manual](https://adriancubasalvarez.github.io/tuneamp32/manual/)**: cómo montarlo, con un esquema en cada paso.
 - **[Instalar](https://adriancubasalvarez.github.io/tuneamp32/instalar/)** el firmware en el ESP32, sin nada más.
 - **[Asistente](https://adriancubasalvarez.github.io/tuneamp32/asistente/)**: medir, elegir una corrección, probarla, verificarla y guardarla, paso a paso.
 - **[Panel](https://adriancubasalvarez.github.io/tuneamp32/panel/)**: ajuste fino a oído.
@@ -35,6 +36,20 @@ Amplificador Bluetooth con ESP32 que **se afina a tus altavoces**: medir con un 
 
 Empareja con **TuneAmp32** por Bluetooth. Puerto serie a 115200 baudios: escribe `ayuda` para ver los comandos.
 
-## Licencia y créditos
+## Apoya el proyecto
 
-Código: [GPL-3.0](LICENSE). Contenido y diseños 3D: [CC BY-NC-SA 4.0](LICENSE-CONTENIDO.md). Nace de [Radio Mundial](https://github.com/adriancubasalvarez/radio-mundial). Usa las librerías de Phil Schatzmann.
+TuneAmp32 es gratis y de código abierto. Si te resulta útil, puedes [☕ invitarme a un café](https://buymeacoffee.com/adriancubas): me ayuda a seguir dedicándole tiempo a funciones y diseños nuevos.
+
+## Licencias
+
+- **Código** (firmware, scripts y web): **GPL-3.0**, ver [`LICENSE`](LICENSE).
+- **Contenido** (manual, diseños 3D, esquemas, fotos y medidas): **CC BY-NC-SA 4.0**, ver [`LICENSE-CONTENIDO.md`](LICENSE-CONTENIDO.md).
+
+## Créditos
+
+Un proyecto de [@Adriancubas1980](https://www.youtube.com/@Adriancubas1980). Nace de [Radio Mundial](https://github.com/adriancubasalvarez/radio-mundial).
+
+- [arduino-audio-tools](https://github.com/pschatzmann/arduino-audio-tools) y [ESP32-A2DP](https://github.com/pschatzmann/ESP32-A2DP), de Phil Schatzmann.
+- Filtros: «Audio EQ Cookbook», de Robert Bristow-Johnson. Medida: barridos exponenciales, método de Angelo Farina.
+- Web: [ESP Web Tools](https://esphome.github.io/esp-web-tools/), [Pyodide](https://pyodide.org/) y [NumPy](https://numpy.org/).
+- Tipografía: [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SIL Open Font License 1.1).

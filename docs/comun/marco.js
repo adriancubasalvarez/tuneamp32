@@ -9,9 +9,21 @@
   // Ruta relativa a la carpeta docs/ desde esta página
   const base = new URL("..", document.currentScript.src).href;
   const PAGINAS = [
-    ["", "Inicio", "Home"], ["asistente/", "Asistente", "Assistant"], ["panel/", "Panel", "Panel"],
-    ["instalar/", "Instalar", "Install"], ["ayuda/", "Cómo funciona", "How it works"],
+    ["", "Inicio", "Home"], ["manual/", "Manual", "Manual"], ["instalar/", "Instalar", "Install"],
+    ["asistente/", "Asistente", "Assistant"], ["panel/", "Panel", "Panel"], ["ayuda/", "Cómo funciona", "How it works"],
   ];
+  // Enlaces comunes a los proyectos de Adrián
+  const CAFE = "https://buymeacoffee.com/adriancubas";
+  const YOUTUBE = "https://www.youtube.com/@Adriancubas1980";
+  const CODIGO = "https://github.com/adriancubasalvarez/tuneamp32";
+  const RADIO = "https://github.com/adriancubasalvarez/radio-mundial";
+  const enlace = (url, texto) => `<a href="${url}" rel="noopener">${texto}</a>`;
+  const apoyo = (es) => es
+    ? `<h2>Apoya el proyecto</h2><p>TuneAmp32 es gratis y de código abierto. Si te resulta útil, una propina me ayuda a seguir dedicándole tiempo a funciones y diseños nuevos.</p><a class="boton principal" href="${CAFE}" rel="noopener">☕ Invítame a un café</a>`
+    : `<h2>Support the project</h2><p>TuneAmp32 is free and open source. If you find it useful, a tip helps me keep putting time into new features and designs.</p><a class="boton principal" href="${CAFE}" rel="noopener">☕ Buy me a coffee</a>`;
+  const pie = (es) => es
+    ? `<p>Un proyecto de <b>@Adriancubas1980</b> · ${enlace(base + "manual/", "Manual")} · ${enlace(CAFE, "☕ Deja una propina")} · ${enlace(YOUTUBE, "YouTube")} · ${enlace(CODIGO, "Código en GitHub")}</p><p>Código GPL-3.0 · Contenido CC BY-NC-SA 4.0 · También mío: ${enlace(RADIO, "Radio Mundial")}</p>`
+    : `<p>A project by <b>@Adriancubas1980</b> · ${enlace(base + "manual/", "Manual")} · ${enlace(CAFE, "☕ Leave a tip")} · ${enlace(YOUTUBE, "YouTube")} · ${enlace(CODIGO, "Code on GitHub")}</p><p>Code GPL-3.0 · Content CC BY-NC-SA 4.0 · Also mine: ${enlace(RADIO, "Radio Mundial")}</p>`;
   const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="currentColor" stroke-opacity=".35"/>
     <path d="M6 23 C9 23 10 12 13 11 C15.5 10.3 16 16 18 16 H26" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M6 23 C8.5 21 10 16 14 16 H26" fill="none" stroke="var(--ambar)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
@@ -55,8 +67,18 @@
     };
     (cab.querySelector(".acciones") ?? cab).append(b);
 
+    // Recuadro de apoyo (en las páginas con <body data-apoyo>) y pie común
+    const caja = document.createElement("section");
+    caja.className = "apoyo";
+    const pieEl = document.createElement("footer");
+    pieEl.className = "pie";
+    if ("apoyo" in document.body.dataset) document.querySelector("main")?.after(caja);
+    document.body.append(pieEl);
+
     function rotular() {
       const es = !raiz.lang.startsWith("en");
+      caja.innerHTML = apoyo(es);
+      pieEl.innerHTML = pie(es);
       nav.querySelectorAll("a").forEach((a, i) => { a.textContent = PAGINAS[i][es ? 1 : 2]; });
       const claro = raiz.dataset.tema === "claro";
       b.textContent = claro ? "☾" : "☀";
