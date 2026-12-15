@@ -27,17 +27,21 @@ const DIBUJOS = {
     const L = es
       ? { m: "Móvil", b: "Bluetooth", e: "ESP32", e2: "corrige el sonido", d: "DAC", d2: "PCM5102A", a: "Aislador", a2: "de masa", p: "Amplificador", p2: "TPA3116D2", al: "Altavoces", f: "Fuente 24 V", i: "Interruptor", r: "Reductor", r2: "salida USB-C 5 V", tit: "Vista general: recorrido del sonido y de la corriente", s: "Sonido", c: "Corriente" }
       : { m: "Phone", b: "Bluetooth", e: "ESP32", e2: "corrects the sound", d: "DAC", d2: "PCM5102A", a: "Ground loop", a2: "isolator", p: "Amplifier", p2: "TPA3116D2", al: "Speakers", f: "24 V supply", i: "Switch", r: "Step-down", r2: "USB-C output, 5 V", tit: "Overview: the path of sound and power", s: "Sound", c: "Power" };
-    let s = t(20, 26, L.s, "seccion", "start") + t(20, 190, L.c, "seccion", "start");
+    let s = t(20, 26, L.s, "seccion", "start") + t(20, 222, L.c, "seccion", "start");
     s += bloque(20, 50, 90, 60, L.m) + bloque(160, 50, 130, 60, L.e, L.e2, "#fbe6c4") + bloque(330, 50, 90, 60, L.d, L.d2) +
          bloque(460, 50, 100, 60, L.a, L.a2) + bloque(600, 50, 120, 60, L.p, L.p2) + bloque(760, 50, 90, 60, L.al);
     s += `<line x1="112" y1="80" x2="156" y2="80" stroke="${C.audio}" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#punta)"/>` + t(134, 42, L.b, "mini");
     for (const [a, b] of [[290, 328], [420, 458], [560, 598], [720, 758]]) s += flecha(a + 2, 80, b, 80);
-    s += bloque(20, 214, 110, 54, L.f) + bloque(180, 214, 110, 54, L.i) + bloque(330, 214, 130, 54, L.r, L.r2);
-    s += cable([[310, 241], [310, 296], [660, 296], [660, 112]], C.vin) + t(500, 288, "24 V", "peque");
-    s += cable([[130, 241], [180, 241]], C.vin) + cable([[290, 241], [330, 241]], C.vin) + punto(310, 241, C.vin, 5);
-    s += cable([[395, 214], [395, 160], [225, 160], [225, 112]], C.vin) + t(310, 152, "5 V", "peque");
-    s += cable([[250, 112], [250, 136], [375, 136], [375, 112]], C.vin, 3) + t(312, 130, "VIN", "mini");
-    return svg(870, 312, L.tit, s);
+    // ESP32 → DAC: alimentación, con su vuelta por GND
+    s += cable([[250, 112], [250, 138], [385, 138], [385, 112]], C.gnd, 3) + cable([[265, 112], [265, 125], [370, 125], [370, 112]], C.vin, 3) + t(318, 154, "VIN + GND", "mini");
+    s += bloque(20, 240, 110, 54, L.f) + bloque(180, 240, 110, 54, L.i) + bloque(330, 240, 130, 54, L.r, L.r2);
+    // Positivo: pasa por el interruptor y se reparte. Negativo (GND): va directo al reductor y al amplificador
+    s += cable([[310, 267], [310, 322], [645, 322], [645, 112]], C.vin) + cable([[130, 267], [180, 267]], C.vin) + cable([[290, 267], [330, 267]], C.vin) + punto(310, 267, C.vin, 5);
+    s += cable([[75, 294], [75, 344], [680, 344], [680, 112]], C.gnd) + cable([[395, 344], [395, 294]], C.gnd) + punto(395, 344, C.gnd, 5);
+    s += t(155, 258, "+", "fuerte") + t(87, 314, "−", "fuerte", "start") + t(530, 314, "+24 V", "peque") + t(530, 363, "GND", "peque");
+    // Reductor → ESP32: un solo cable USB-C con los dos hilos dentro
+    s += cable([[385, 240], [385, 186], [205, 186], [205, 112]], C.vin) + cable([[400, 240], [400, 173], [220, 173], [220, 112]], C.gnd) + t(300, 206, "USB-C: 5 V + GND", "peque");
+    return svg(870, 374, L.tit, s);
   },
 
   // ---------------------------------------------------------- puentes del DAC
