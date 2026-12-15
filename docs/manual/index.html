@@ -43,20 +43,22 @@
   <section class="capitulo">
     <h2 id="piezas-es"><i>1</i>Qué necesitas</h2>
     <div class="desliza"><table>
-      <tr><th>Pieza</th><th>Para qué y en qué fijarse</th></tr>
-      <tr><td><b>ESP32 DevKit</b>, 30 pines</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32).</td></tr>
-      <tr><td><b>DAC PCM5102A</b>, placa morada GY-PCM5102</td><td>Convierte el sonido digital en la señal que entra al amplificador. DAC: conversor de digital a analógico.</td></tr>
-      <tr><td><b>Amplificador TPA3116D2</b></td><td>Mueve los altavoces. Estéreo, alimentado a 24 V.</td></tr>
-      <tr><td><b>Fuente de 24 V</b></td><td>La del montaje de referencia es de 2 A.</td></tr>
-      <tr><td><b>Reductor con salida USB-C de 5 V</b></td><td>Saca de los 24 V la corriente del ESP32.</td></tr>
-      <tr><td><b>Interruptor</b> y conector para la fuente</td><td>Corta la corriente de todo a la vez.</td></tr>
-      <tr><td><b>Aislador de masa</b> de audio</td><td>Quita el zumbido o el pitido. El del montaje de referencia es un FeinTech ATG00101.</td></tr>
-      <tr><td><b>Dos altavoces</b></td><td>Los que tengas. El ejemplo de este manual usa los JVC CS-J520X.</td></tr>
-      <tr><td><b>Micrófono USB</b></td><td>Solo para medir. Sirve uno inalámbrico con receptor USB, como el DJI Mic.</td></tr>
-      <tr><td><b>Ordenador con Chrome o Edge</b></td><td>Solo para instalar y medir. Después no hace falta.</td></tr>
-      <tr><td><b>Herramientas</b></td><td>Soldador, estaño, polímetro, cable fino de colores y un cable USB <b>de datos</b>.</td></tr>
+      <tr><th>Pieza</th><th>Para qué y en qué fijarse</th><th>Comprar*</th></tr>
+      <tr><td><b>ESP32 DevKit</b>, 30 pines</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32), mejor con puerto <b>USB-C</b>.</td><td><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, 2 unidades con USB-C<br><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades de 30 pines</td></tr>
+      <tr><td><b>DAC PCM5102A</b>, placa morada GY-PCM5102</td><td>Convierte el sonido digital en la señal que entra al amplificador. DAC: conversor de digital a analógico. Tiene que llevar los puentes H1L a H4L por detrás.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades</td></tr>
+      <tr><td><b>Amplificador TPA3116D2</b></td><td>Mueve los altavoces. Estéreo, alimentado a 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
+      <tr><td><b>Fuente de 24 V</b></td><td>La del montaje de referencia es de 2 A.</td><td></td></tr>
+      <tr><td><b>Reductor con salida USB-C de 5 V</b></td><td>Saca de los 24 V la corriente del ESP32.</td><td></td></tr>
+      <tr><td><b>Interruptor</b> y conector para la fuente</td><td>Corta la corriente de todo a la vez.</td><td></td></tr>
+      <tr><td><b>Aislador de masa</b> de audio</td><td>Quita el zumbido o el pitido. El del montaje de referencia es un FeinTech ATG00101.</td><td></td></tr>
+      <tr><td><b>Dos altavoces</b></td><td>Los que tengas. El ejemplo de este manual usa los JVC CS-J520X, de 13 cm.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
+      <tr><td><b>Conectores RCA</b> (opcional)</td><td>Para enchufar y desenchufar los altavoces: hembras de panel en la caja y machos en los cables.</td><td><a href="https://link.amazon/B05jhXfXC" rel="sponsored nofollow noopener">Amazon España</a>, hembras<br><a href="https://link.amazon/B02mn358C" rel="sponsored nofollow noopener">Amazon España</a>, machos sin soldar</td></tr>
+      <tr><td><b>Micrófono USB</b></td><td>Solo para medir. Sirve uno inalámbrico con receptor USB, como el DJI Mic.</td><td></td></tr>
+      <tr><td><b>Ordenador con Chrome o Edge</b></td><td>Solo para instalar y medir. Después no hace falta.</td><td></td></tr>
+      <tr><td><b>Herramientas</b></td><td>Soldador, estaño, polímetro, cable fino de colores y un cable USB <b>de datos</b>.</td><td></td></tr>
     </table></div>
-    <p class="pendiente">Enlaces de compra del ESP32, el DAC morado (GY-PCM5102), el TPA3116D2, la fuente, el reductor y el aislador, con el aviso de afiliado. Y el modelo exacto del reductor.</p>
+    <p class="nota">* Enlaces de afiliado: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste extra para ti. Son los productos del montaje de referencia.</p>
+    <p class="pendiente">Enlaces de la fuente de 24 V, el reductor (y su modelo exacto), el interruptor, el aislador y el micrófono. Y los de Amazon EE. UU. de todo.</p>
     <figure data-medio="F02"></figure>
     <div class="aclara"><b>¿Vale un ESP32-S3 o un ESP32-C3?</b><p>No. No tienen el Bluetooth clásico que usan los móviles para mandar música.</p></div>
     <div class="aclara"><b>El reductor tiene que bajar la tensión</b><p>Algunos módulos parecidos, como el XL6009, la <b>suben</b>. Con uno de esos quemarías el ESP32.</p></div>
@@ -118,6 +120,7 @@
     </ol>
     <div class="fotos"><figure data-medio="F07"></figure><figure data-medio="F08"></figure><figure data-medio="F09"></figure><figure data-medio="V04"></figure></div>
     <div class="aclara peligro"><b>Los negativos de los altavoces no son masa</b><p>Este amplificador empuja los altavoces por los dos bornes a la vez (salida en puente). Si unes L− con R−, o alguno con GND, puedes quemarlo.</p></div>
+    <div class="aclara peligro"><b>Si usas conectores RCA para los altavoces</b><p>Uno por altavoz: el centro al positivo y el anillo al negativo. Los anillos <b>no pueden tocarse entre sí ni tocar metal</b>, porque unirían L− con R−. Y no los enchufes nunca en la entrada de audio de otro aparato: llevan potencia, no señal.</p></div>
     <div class="aclara"><b>Por qué el aislador</b><p>El ESP32 y el amplificador comparten fuente, y por ahí se cuela ruido en el audio. El aislador deja pasar el sonido y corta esa unión. Para que funcione, que el audio pase <b>solo por él</b>: no añadas otro cable de GND entre el DAC y el amplificador.</p></div>
     <div class="aclara"><b>Cuidado con la potencia</b><p>A 24 V el amplificador puede dar más de lo que aguanta tu altavoz. Empieza siempre con el volumen al mínimo.</p></div>
     <div class="aclara"><b>Los nombres de las bornas cambian</b><p>Hay muchas placas con el TPA3116D2. Sigue lo que esté impreso en la tuya.</p></div>
@@ -244,20 +247,22 @@
   <section class="capitulo">
     <h2 id="piezas-en"><i>1</i>What you need</h2>
     <div class="desliza"><table>
-      <tr><th>Part</th><th>What it does and what to look for</th></tr>
-      <tr><td><b>ESP32 DevKit</b>, 30 pins</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32).</td></tr>
-      <tr><td><b>PCM5102A DAC</b>, purple GY-PCM5102 board</td><td>Turns digital sound into the signal the amplifier takes. DAC: digital-to-analog converter.</td></tr>
-      <tr><td><b>TPA3116D2 amplifier</b></td><td>Drives the speakers. Stereo, powered at 24 V.</td></tr>
-      <tr><td><b>24 V power supply</b></td><td>The reference build uses a 2 A one.</td></tr>
-      <tr><td><b>Step-down with a 5 V USB-C output</b></td><td>Takes the ESP32's power from the 24 V.</td></tr>
-      <tr><td><b>Switch</b> and a socket for the supply</td><td>Cuts the power to everything at once.</td></tr>
-      <tr><td><b>Audio ground loop isolator</b></td><td>Removes hum or whine. The reference build uses a FeinTech ATG00101.</td></tr>
-      <tr><td><b>Two speakers</b></td><td>Whatever you have. The example in this manual uses the JVC CS-J520X.</td></tr>
-      <tr><td><b>USB microphone</b></td><td>Only for measuring. A wireless one with a USB receiver works, such as the DJI Mic.</td></tr>
-      <tr><td><b>Computer with Chrome or Edge</b></td><td>Only for installing and measuring. You do not need it afterwards.</td></tr>
-      <tr><td><b>Tools</b></td><td>Soldering iron, solder, multimeter, thin coloured wire and a USB <b>data</b> cable.</td></tr>
+      <tr><th>Part</th><th>What it does and what to look for</th><th>Buy*</th></tr>
+      <tr><td><b>ESP32 DevKit</b>, 30 pins</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32), preferably with a <b>USB-C</b> port.</td><td><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, 2-pack with USB-C<br><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack, 30 pins</td></tr>
+      <tr><td><b>PCM5102A DAC</b>, purple GY-PCM5102 board</td><td>Turns digital sound into the signal the amplifier takes. DAC: digital-to-analog converter. It must have the H1L to H4L bridges on the back.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack</td></tr>
+      <tr><td><b>TPA3116D2 amplifier</b></td><td>Drives the speakers. Stereo, powered at 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
+      <tr><td><b>24 V power supply</b></td><td>The reference build uses a 2 A one.</td><td></td></tr>
+      <tr><td><b>Step-down with a 5 V USB-C output</b></td><td>Takes the ESP32's power from the 24 V.</td><td></td></tr>
+      <tr><td><b>Switch</b> and a socket for the supply</td><td>Cuts the power to everything at once.</td><td></td></tr>
+      <tr><td><b>Audio ground loop isolator</b></td><td>Removes hum or whine. The reference build uses a FeinTech ATG00101.</td><td></td></tr>
+      <tr><td><b>Two speakers</b></td><td>Whatever you have. The example in this manual uses the 13 cm JVC CS-J520X.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
+      <tr><td><b>RCA connectors</b> (optional)</td><td>To plug and unplug the speakers: panel sockets on the box and plugs on the cables.</td><td><a href="https://link.amazon/B05jhXfXC" rel="sponsored nofollow noopener">Amazon Spain</a>, sockets<br><a href="https://link.amazon/B02mn358C" rel="sponsored nofollow noopener">Amazon Spain</a>, solderless plugs</td></tr>
+      <tr><td><b>USB microphone</b></td><td>Only for measuring. A wireless one with a USB receiver works, such as the DJI Mic.</td><td></td></tr>
+      <tr><td><b>Computer with Chrome or Edge</b></td><td>Only for installing and measuring. You do not need it afterwards.</td><td></td></tr>
+      <tr><td><b>Tools</b></td><td>Soldering iron, solder, multimeter, thin coloured wire and a USB <b>data</b> cable.</td><td></td></tr>
     </table></div>
-    <p class="pendiente">Enlaces de compra del ESP32, el DAC morado (GY-PCM5102), el TPA3116D2, la fuente, el reductor y el aislador, con el aviso de afiliado. Y el modelo exacto del reductor.</p>
+    <p class="nota">* Affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you. These are the products used in the reference build, bought in Spain; elsewhere, look for the same names.</p>
+    <p class="pendiente">Enlaces de la fuente de 24 V, el reductor (y su modelo exacto), el interruptor, el aislador y el micrófono. Y los de Amazon EE. UU. de todo.</p>
     <figure data-medio="F02"></figure>
     <div class="aclara"><b>Will an ESP32-S3 or ESP32-C3 work?</b><p>No. They lack the classic Bluetooth that phones use to send music.</p></div>
     <div class="aclara"><b>The converter must lower the voltage</b><p>Some similar modules, such as the XL6009, <b>raise</b> it. One of those would burn the ESP32.</p></div>
@@ -319,6 +324,7 @@
     </ol>
     <div class="fotos"><figure data-medio="F07"></figure><figure data-medio="F08"></figure><figure data-medio="F09"></figure><figure data-medio="V04"></figure></div>
     <div class="aclara peligro"><b>The speaker negatives are not ground</b><p>This amplifier pushes the speakers from both terminals at once (bridged output). Joining L− to R−, or either to GND, can burn it.</p></div>
+    <div class="aclara peligro"><b>If you use RCA connectors for the speakers</b><p>One per speaker: centre to positive, ring to negative. The rings <b>must not touch each other or any metal</b>, as that would join L− to R−. And never plug them into another device's audio input: they carry power, not a signal.</p></div>
     <div class="aclara"><b>Why the isolator</b><p>The ESP32 and the amplifier share a supply, and noise gets into the audio that way. The isolator lets the sound through and cuts that link. For it to work, the audio must go <b>only through it</b>: do not add another GND wire between the DAC and the amplifier.</p></div>
     <div class="aclara"><b>Mind the power</b><p>At 24 V the amplifier can deliver more than your speaker can take. Always start with the volume at minimum.</p></div>
     <div class="aclara"><b>Terminal names vary</b><p>There are many boards with the TPA3116D2. Follow what is printed on yours.</p></div>

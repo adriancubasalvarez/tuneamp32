@@ -29,6 +29,22 @@ New here? Read [How it works](docs/ayuda/index.html) (open it in your browser).
 - **[Assistant](https://adriancubasalvarez.github.io/tuneamp32/asistente/)**: measure, choose a correction, try it, verify it and save it, step by step.
 - **[Panel](https://adriancubasalvarez.github.io/tuneamp32/panel/)**: fine-tune by ear.
 
+## Where to buy
+
+What the reference build uses, on Amazon Spain:
+
+| Part | Link |
+|---|---|
+| ESP32 DevKit (ESP32-WROOM-32) | [2-pack, USB-C](https://link.amazon/B0iu53Pv9) · [3-pack, 30 pins](https://link.amazon/B0aVPrJdO) |
+| PCM5102A DAC (GY-PCM5102) | [3-pack](https://link.amazon/B0hKIhCR8) |
+| TPA3116D2 amplifier | [2 × 120 W](https://link.amazon/B040DFoto) |
+| JVC CS-J520X speakers (example 1) | [13 cm](https://link.amazon/B0ermaQqD) |
+| RCA connectors (optional) | [panel sockets](https://link.amazon/B05jhXfXC) · [solderless plugs](https://link.amazon/B02mn358C) |
+
+Every other part is in the [manual](https://adriancubasalvarez.github.io/tuneamp32/manual/#piezas-en).
+
+<sub>Affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</sub>
+
 ## Build
 
 - **PlatformIO:** `pio run -t upload` inside `firmware/tuneamp32`.

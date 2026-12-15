@@ -29,6 +29,22 @@ Amplificador Bluetooth con ESP32 que **se afina a tus altavoces**: medir con un 
 - **[Asistente](https://adriancubasalvarez.github.io/tuneamp32/asistente/)**: medir, elegir una corrección, probarla, verificarla y guardarla, paso a paso.
 - **[Panel](https://adriancubasalvarez.github.io/tuneamp32/panel/)**: ajuste fino a oído.
 
+## Dónde comprar
+
+Lo que lleva el montaje de referencia, en Amazon España:
+
+| Pieza | Enlace |
+|---|---|
+| ESP32 DevKit (ESP32-WROOM-32) | [2 unidades, USB-C](https://link.amazon/B0iu53Pv9) · [3 unidades, 30 pines](https://link.amazon/B0aVPrJdO) |
+| DAC PCM5102A (GY-PCM5102) | [3 unidades](https://link.amazon/B0hKIhCR8) |
+| Amplificador TPA3116D2 | [2 × 120 W](https://link.amazon/B040DFoto) |
+| Altavoces JVC CS-J520X (ejemplo 1) | [13 cm](https://link.amazon/B0ermaQqD) |
+| Conectores RCA (opcional) | [hembras de panel](https://link.amazon/B05jhXfXC) · [machos sin soldar](https://link.amazon/B02mn358C) |
+
+El resto de piezas, en el [manual](https://adriancubasalvarez.github.io/tuneamp32/manual/#piezas-es).
+
+<sub>Enlaces de afiliado: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste extra para ti.</sub>
+
 ## Compilar
 
 - **PlatformIO:** `pio run -t upload` dentro de `firmware/tuneamp32`.

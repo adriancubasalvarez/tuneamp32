@@ -30,6 +30,7 @@ svg.plano text.claro { fill: #fff; } svg.plano text.claro.mini { fill: #e6e0ea; 
 .hecho::before { content: "✓ "; color: var(--bien); font-weight: 700; }
 
 .manual table { width: 100%; font-size: 14px; margin: 0; } .manual th, .manual td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; }
+.manual td:nth-child(3) a { white-space: nowrap; }
 .color { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid #fff6; vertical-align: -2px; margin-right: 6px; }
 
 /* Fotos y vídeos */
