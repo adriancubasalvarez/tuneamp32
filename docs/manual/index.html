@@ -44,14 +44,16 @@
     <h2 id="piezas-es"><i>1</i>Qué necesitas</h2>
     <div class="desliza"><table>
       <tr><th>Pieza</th><th>Para qué y en qué fijarse</th><th>Comprar*</th></tr>
-      <tr><td><figure data-medio="P01"></figure><b>ESP32 DevKit</b>, 30 pines, con USB-C</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades. Es el del montaje.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, otra opción</td></tr>
+      <tr><td><figure data-medio="P01"></figure><b>ESP32 DevKit</b>, 30 pines, con USB-C</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en la tapa metálica pone ESP-32 o ESP32-WROOM-32, sin S3 ni C3).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades. Es el del montaje.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, otra opción</td></tr>
       <tr><td><figure data-medio="P02"></figure><b>Adaptador con bornas</b> para ESP32 de 30 pines</td><td>El ESP32 se encaja encima y los cables se aprietan con tornillo, sin soldar. Tiene que ser <b>de 30 pines</b>, como la placa: también los hay de 38.</td><td></td></tr>
       <tr><td><figure data-medio="P03"></figure><b>DAC PCM5102A</b>, placa morada GY-PCM5102</td><td>Convierte el sonido digital en la señal que entra al amplificador. DAC: conversor de digital a analógico. Tiene que llevar los puentes H1L a H4L por detrás.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades</td></tr>
       <tr><td><figure data-medio="P04"></figure><b>Amplificador TPA3116D2</b></td><td>Mueve los altavoces. Estéreo, alimentado a 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
       <tr><td><figure data-medio="P05"></figure><b>Fuente de 24 V</b></td><td>De 2 A o más.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon España</a>, de 3 A</td></tr>
-      <tr><td><figure data-medio="P06"></figure><b>Reductor con salida USB-C</b></td><td>Saca de los 24 V los 5 V del ESP32. El del montaje de referencia es un módulo de carga rápida para móvil, con entrada de 8 a 32 V.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
-      <tr><td><figure data-medio="P07"></figure><b>Interruptor</b> y conector para la fuente</td><td>Corta la corriente de todo a la vez. Va en el cable positivo de 24 V. Tiene que admitir <b>24 V en continua</b> y la corriente de tu fuente: 3 A si es de 3 A.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon España</a>, de 2 patillas</td></tr>
+      <tr><td><figure data-medio="P06"></figure><b>Reductor con salida USB-C</b></td><td>Saca de los 24 V los 5 V del ESP32. El del montaje de referencia es un módulo de carga rápida para móvil, con entrada de 8 a 32 V. Hace falta también un cable corto de USB-C a USB-C.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
+      <tr><td><figure data-medio="P07"></figure><b>Interruptor</b></td><td>Corta la corriente de todo a la vez. Va en el cable positivo de 24 V. Tiene que admitir <b>24 V en continua</b> y la corriente de tu fuente: 3 A si es de 3 A.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon España</a>, de 2 patillas</td></tr>
+      <tr><td><figure data-medio="P16"></figure><b>Conector de 24 V</b> para la caja</td><td>Hembra de panel donde se enchufa la fuente. Tiene que ser de la misma medida que la clavija de tu fuente.</td><td></td></tr>
       <tr><td><figure data-medio="P08"></figure><b>Aislador de masa</b> de audio</td><td>Quita el zumbido o el pitido. El del montaje de referencia es un FeinTech ATG00101.</td><td></td></tr>
+      <tr><td><figure data-medio="P17"></figure><b>Dos cables de audio</b></td><td>Uno con jack de 3,5 mm en las dos puntas, del DAC al aislador. Otro (el de la foto) con jack en una punta y el conector blanco de 3 contactos del amplificador en la otra.</td><td></td></tr>
       <tr><td><figure data-medio="P09"></figure><b>Dos altavoces</b></td><td>Los que tengas. El ejemplo de este manual usa los JVC CS-J520X, de 13 cm.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
       <tr><td><figure data-medio="P10"></figure><b>Cajas de gota impresas</b> (sugerencia)</td><td>Por si quieres imprimir también tus altavoces: una cápsula con forma de gota para los JVC de arriba. Se explica en el <a href="#gota-es">capítulo 5</a>. No es obligatorio: puedes usar otros altavoces que ya tengas, con su propia caja.</td><td><a href="https://github.com/adriancubasalvarez/tuneamp32/tree/main/carcasa/altavoz_gota_jvc">Archivos 3D gratis</a></td></tr>
       <tr><td><figure data-medio="P15"></figure><b>Espuma reticulada</b></td><td>Solo si imprimes las gotas: es el relleno de dentro. Absorbe parte del sonido que rebota en las paredes.</td><td><a href="https://link.amazon/B0iHwxpCC" rel="sponsored nofollow noopener">Amazon España</a>, 5 planchas</td></tr>
@@ -79,7 +81,7 @@
       <li>En <b>H3L</b>, une el del centro con el de la <b>izquierda</b>. Es el único distinto.</li>
       <li>Dale la vuelta y une los <b>dos pads que hay junto a SCK</b>.</li>
     </ol>
-    <div class="fotos"><figure data-medio="F03"></figure><figure data-medio="F04"></figure><figure data-medio="V02"></figure></div>
+    <div class="fotos"><figure data-medio="F15"></figure><figure data-medio="F03"></figure><figure data-medio="F04"></figure><figure data-medio="V02"></figure></div>
     <div class="desliza"><table>
       <tr><th>Puente</th><th>Señal</th><th>Se une a</th><th>Por qué</th></tr>
       <tr><td>H1L</td><td>FLT</td><td>GND (derecha)</td><td>Filtro normal, el de mejor calidad.</td></tr>
@@ -104,7 +106,7 @@
       <tr><td><span class="color" style="background:#1b1b1b"></span>Negro</td><td>GND</td><td>GND</td><td>Masa común</td></tr>
       <tr><td><span class="color" style="background:#d93636"></span>Rojo</td><td>VIN</td><td>VIN</td><td>5 V para el DAC</td></tr>
     </table></div>
-    <div class="fotos"><figure data-medio="F05"></figure><figure data-medio="F06"></figure></div>
+    <div class="fotos"><figure data-medio="F16"></figure><figure data-medio="F05"></figure><figure data-medio="F06"></figure></div>
     <div class="aclara"><b>Encaja bien el ESP32 en el adaptador</b><p>Todos los pines dentro, sin dejar ninguno fuera por un extremo. Compara un nombre de cada esquina, por ejemplo VIN y 3V3: el de la borna tiene que ser el mismo que el de la placa. Al revés, los 5 V irían a donde no deben.</p></div>
     <div class="aclara"><b>Mira el nombre, no la posición</b><p>Hay placas ESP32 con los pines en otro orden. Manda el nombre impreso junto a cada pin.</p></div>
     <div class="aclara"><b>VIN, no 3V3</b><p>El DAC tiene sus propios reguladores y necesita los 5 V de VIN. No metas corriente por su pin A3V3: es una salida.</p></div>
@@ -129,6 +131,7 @@
     <div class="aclara peligro"><b>Si usas conectores RCA para los altavoces</b><p>Uno por altavoz: el centro al positivo y el anillo al negativo. Los anillos <b>no pueden tocarse entre sí ni tocar metal</b>, porque unirían L− con R−. Y no los enchufes nunca en la entrada de audio de otro aparato: llevan potencia, no señal.</p></div>
     <div class="aclara"><b>Por qué el aislador</b><p>El ESP32 y el amplificador comparten fuente, y por ahí se cuela ruido en el audio. El aislador deja pasar el sonido y corta esa unión. Para que funcione, que el audio pase <b>solo por él</b>: no añadas otro cable de GND entre el DAC y el amplificador.</p></div>
     <div class="aclara"><b>Cuidado con la potencia</b><p>A 24 V el amplificador puede dar más de lo que aguanta tu altavoz. Empieza siempre con el volumen al mínimo.</p></div>
+    <div class="aclara"><b>En la placa de las fotos, el volumen se ajusta con destornillador</b><p>Son dos mandos pequeños, uno por canal: VOL_L y VOL_R. Déjalos los dos en la misma posición. En el conector blanco de entrada, el contacto del centro es GND.</p></div>
     <div class="aclara"><b>Los nombres de las bornas cambian</b><p>Hay muchas placas con el TPA3116D2. Sigue lo que esté impreso en la tuya.</p></div>
     <div class="hecho"><b>Comprueba</b>, con el volumen al mínimo, que al encender se iluminan el ESP32 y el DAC, y que los altavoces no zumban.</div>
   </section>
@@ -282,14 +285,16 @@
     <h2 id="piezas-en"><i>1</i>What you need</h2>
     <div class="desliza"><table>
       <tr><th>Part</th><th>What it does and what to look for</th><th>Buy*</th></tr>
-      <tr><td><figure data-medio="P01"></figure><b>ESP32 DevKit</b>, 30 pins, with USB-C</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack. The one in the build.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, another option</td></tr>
+      <tr><td><figure data-medio="P01"></figure><b>ESP32 DevKit</b>, 30 pins, with USB-C</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the metal cover says ESP-32 or ESP32-WROOM-32, with no S3 or C3).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack. The one in the build.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, another option</td></tr>
       <tr><td><figure data-medio="P02"></figure><b>Screw-terminal adapter</b> for a 30-pin ESP32</td><td>The ESP32 plugs into it and the wires are held by screws, no soldering. It must be <b>30-pin</b>, like the board: there are 38-pin ones too.</td><td></td></tr>
       <tr><td><figure data-medio="P03"></figure><b>PCM5102A DAC</b>, purple GY-PCM5102 board</td><td>Turns digital sound into the signal the amplifier takes. DAC: digital-to-analog converter. It must have the H1L to H4L bridges on the back.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack</td></tr>
       <tr><td><figure data-medio="P04"></figure><b>TPA3116D2 amplifier</b></td><td>Drives the speakers. Stereo, powered at 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
       <tr><td><figure data-medio="P05"></figure><b>24 V power supply</b></td><td>2 A or more.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon Spain</a>, 3 A</td></tr>
-      <tr><td><figure data-medio="P06"></figure><b>Step-down with a USB-C output</b></td><td>Makes the ESP32's 5 V from the 24 V. The reference build uses a phone fast-charging module with an 8 to 32 V input.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
-      <tr><td><figure data-medio="P07"></figure><b>Switch</b> and a socket for the supply</td><td>Cuts the power to everything at once. It goes in the positive 24 V wire. It must be rated for <b>24 V DC</b> and for your supply's current: 3 A for a 3 A supply.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon Spain</a>, 2-pin</td></tr>
+      <tr><td><figure data-medio="P06"></figure><b>Step-down with a USB-C output</b></td><td>Makes the ESP32's 5 V from the 24 V. The reference build uses a phone fast-charging module with an 8 to 32 V input. You also need a short USB-C to USB-C cable.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
+      <tr><td><figure data-medio="P07"></figure><b>Switch</b></td><td>Cuts the power to everything at once. It goes in the positive 24 V wire. It must be rated for <b>24 V DC</b> and for your supply's current: 3 A for a 3 A supply.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon Spain</a>, 2-pin</td></tr>
+      <tr><td><figure data-medio="P16"></figure><b>24 V socket</b> for the box</td><td>Panel socket the supply plugs into. It must be the same size as your supply's plug.</td><td></td></tr>
       <tr><td><figure data-medio="P08"></figure><b>Audio ground loop isolator</b></td><td>Removes hum or whine. The reference build uses a FeinTech ATG00101.</td><td></td></tr>
+      <tr><td><figure data-medio="P17"></figure><b>Two audio cables</b></td><td>One with a 3.5 mm jack at both ends, from the DAC to the isolator. Another (in the photo) with a jack at one end and the amplifier's white 3-pin connector at the other.</td><td></td></tr>
       <tr><td><figure data-medio="P09"></figure><b>Two speakers</b></td><td>Whatever you have. The example in this manual uses the 13 cm JVC CS-J520X.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
       <tr><td><figure data-medio="P10"></figure><b>Printed teardrop enclosures</b> (suggestion)</td><td>In case you want to print your speakers too: a teardrop-shaped enclosure for the JVC above. See <a href="#gota-en">chapter 5</a>. It is not required: you can use other speakers you already own, in their own boxes.</td><td><a href="https://github.com/adriancubasalvarez/tuneamp32/tree/main/carcasa/altavoz_gota_jvc">Free 3D files</a></td></tr>
       <tr><td><figure data-medio="P15"></figure><b>Reticulated foam</b></td><td>Only if you print the teardrops: it is the stuffing inside. It absorbs some of the sound that bounces off the walls.</td><td><a href="https://link.amazon/B0iHwxpCC" rel="sponsored nofollow noopener">Amazon Spain</a>, 5 sheets</td></tr>
@@ -317,7 +322,7 @@
       <li>On <b>H3L</b>, join the centre pad to the <b>left</b> one. It is the only different one.</li>
       <li>Turn it over and join the <b>two pads next to SCK</b>.</li>
     </ol>
-    <div class="fotos"><figure data-medio="F03"></figure><figure data-medio="F04"></figure><figure data-medio="V02"></figure></div>
+    <div class="fotos"><figure data-medio="F15"></figure><figure data-medio="F03"></figure><figure data-medio="F04"></figure><figure data-medio="V02"></figure></div>
     <div class="desliza"><table>
       <tr><th>Bridge</th><th>Signal</th><th>Joined to</th><th>Why</th></tr>
       <tr><td>H1L</td><td>FLT</td><td>GND (right)</td><td>Normal filter, the best quality one.</td></tr>
@@ -342,7 +347,7 @@
       <tr><td><span class="color" style="background:#1b1b1b"></span>Black</td><td>GND</td><td>GND</td><td>Common ground</td></tr>
       <tr><td><span class="color" style="background:#d93636"></span>Red</td><td>VIN</td><td>VIN</td><td>5 V for the DAC</td></tr>
     </table></div>
-    <div class="fotos"><figure data-medio="F05"></figure><figure data-medio="F06"></figure></div>
+    <div class="fotos"><figure data-medio="F16"></figure><figure data-medio="F05"></figure><figure data-medio="F06"></figure></div>
     <div class="aclara"><b>Seat the ESP32 properly in the adapter</b><p>Every pin in, with none hanging out at one end. Compare a name at each corner, for example VIN and 3V3: the terminal must say the same as the board. The wrong way round, the 5 V would go where it should not.</p></div>
     <div class="aclara"><b>Look at the name, not the position</b><p>Some ESP32 boards have the pins in another order. The name printed next to each pin is what counts.</p></div>
     <div class="aclara"><b>VIN, not 3V3</b><p>The DAC has its own regulators and needs the 5 V from VIN. Do not feed power into its A3V3 pin: that is an output.</p></div>
@@ -367,6 +372,7 @@
     <div class="aclara peligro"><b>If you use RCA connectors for the speakers</b><p>One per speaker: centre to positive, ring to negative. The rings <b>must not touch each other or any metal</b>, as that would join L− to R−. And never plug them into another device's audio input: they carry power, not a signal.</p></div>
     <div class="aclara"><b>Why the isolator</b><p>The ESP32 and the amplifier share a supply, and noise gets into the audio that way. The isolator lets the sound through and cuts that link. For it to work, the audio must go <b>only through it</b>: do not add another GND wire between the DAC and the amplifier.</p></div>
     <div class="aclara"><b>Mind the power</b><p>At 24 V the amplifier can deliver more than your speaker can take. Always start with the volume at minimum.</p></div>
+    <div class="aclara"><b>On the board in the photos, volume is set with a screwdriver</b><p>There are two small trimmers, one per channel: VOL_L and VOL_R. Leave both in the same position. On the white input connector, the middle pin is GND.</p></div>
     <div class="aclara"><b>Terminal names vary</b><p>There are many boards with the TPA3116D2. Follow what is printed on yours.</p></div>
     <div class="hecho"><b>Check</b>, with the volume at minimum, that the ESP32 and the DAC light up when you switch on, and that the speakers do not hum.</div>
   </section>
