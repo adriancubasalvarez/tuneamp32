@@ -1,10 +1,10 @@
 // Manual: idioma, esquemas, fotos y vídeos.
 //
 // Cada hueco es <figure data-medio="F03">. Si medios.json dice que está listo,
-// se muestra la foto o el vídeo. Si no, en el PC de Adrián (localhost) o con
-// ?borrador en la dirección sale un recuadro que dice qué falta; en la web
-// pública el hueco no aparece.
+// se muestra la foto o el vídeo. Si no, sale una imagen de espera; en el PC de
+// Adrián (localhost) o con ?borrador en la dirección, además dice qué falta.
 import { dibujar } from "./esquemas.js";
+import "./visor.js";
 
 const borrador = ["localhost", "127.0.0.1"].includes(location.hostname) || new URLSearchParams(location.search).has("borrador");
 document.documentElement.classList.toggle("borrador", borrador);
@@ -14,23 +14,42 @@ try { idioma = localStorage.getItem("idioma") || (navigator.language.startsWith(
 if (idioma !== "en") idioma = "es";
 let medios = null;
 
+const DIBUJO = {
+  foto: '<path d="M8 20h10l4-7h20l4 7h10a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z"/><circle cx="32" cy="36" r="10"/><circle cx="32" cy="36" r="4"/><path d="M50 28h2"/>',
+  video: '<rect x="5" y="14" width="54" height="38" rx="6"/><path d="M27 25v16l13-8z"/>',
+};
+function espera(m, es) {
+  const c = document.createElement("div");
+  c.className = "cartel";
+  c.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${DIBUJO[m.tipo]}</svg><span></span>`;
+  c.lastChild.textContent = m.tipo === "video" ? (es ? "Vídeo en camino" : "Video coming soon") : (es ? "Foto en camino" : "Photo coming soon");
+  return c;
+}
+
 function medio(fig) {
   const id = fig.dataset.medio, m = medios[id], es = fig.closest("article").lang === "es";
   fig.replaceChildren();
   fig.className = "medio";
-  if (!m || (!m.listo && !borrador)) { fig.hidden = true; return; }
+  if (!m) { fig.hidden = true; return; }
   fig.hidden = false;
   const texto = es ? m.es : m.en;
   // En la lista de piezas la foto es una miniatura: sin pie, y se abre entera al pulsarla
   const mini = !!fig.closest("table");
   if (mini) fig.classList.add("mini");
-  if (mini && !m.listo) { fig.classList.add("falta"); fig.title = m.toma; fig.textContent = id; return; }
   if (!m.listo) {
+    const c = espera(m, es);
     fig.classList.add("falta");
-    const b = document.createElement("b"), p = document.createElement("p");
-    b.textContent = `${id} · ${m.tipo === "video" ? "vídeo" : "foto"} pendiente`;
-    p.textContent = m.toma;
-    fig.append(b, p);
+    fig.append(c);
+    if (mini) { c.title = borrador ? `${id} · ${m.toma}` : c.textContent; return; }
+    const f = document.createElement("figcaption");
+    f.textContent = texto;
+    fig.append(f);
+    if (borrador) {
+      const p = document.createElement("p"), b = document.createElement("b");
+      b.textContent = `${id} · `;
+      p.className = "toma"; p.append(b, m.toma);
+      fig.append(p);
+    }
     return;
   }
   if (m.youtube) {
@@ -45,14 +64,15 @@ function medio(fig) {
   if (m.tipo === "video") { e.controls = true; e.preload = "metadata"; e.playsInline = true; } else { e.loading = "lazy"; e.alt = texto; }
   if (m.ancho) { e.width = m.ancho; e.height = m.alto; }
   e.src = ruta;
-  if (mini) {
+  if (m.tipo === "video") fig.append(e);
+  else {
     const a = document.createElement("a");
-    a.href = ruta; a.append(e); fig.append(a);
-    return;
+    a.href = ruta; a.dataset.ampliar = ""; a.append(e); fig.append(a);
   }
+  if (mini) return;
   const c = document.createElement("figcaption");
   c.textContent = texto;
-  fig.append(e, c);
+  fig.append(c);
 }
 
 function poner() {
