@@ -10,3 +10,5 @@
 |---|---|
 | `altavoz_gota_jvc.step` | Sólido exacto para editar en CAD |
 | `altavoz_gota_jvc.3mf` | Proyecto de Bambu Studio |
+
+**Print / Impresión:** PETG, 0.8 mm nozzle / boquilla, 0.24 mm, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes. 12 h, 544 g each / cada una (×2).
