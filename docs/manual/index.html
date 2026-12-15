@@ -53,7 +53,7 @@
       <tr><td><figure data-medio="P07"></figure><b>Interruptor</b></td><td>Corta la corriente de todo a la vez. Va en el cable positivo de 24 V. Tiene que admitir <b>24 V en continua</b> y la corriente de tu fuente: 3 A si es de 3 A.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon España</a>, de 2 patillas</td></tr>
       <tr><td><figure data-medio="P16"></figure><b>Conector de 24 V</b> para la caja</td><td>Hembra de panel donde se enchufa la fuente. Tiene que ser de la misma medida que la clavija de tu fuente.</td><td></td></tr>
       <tr><td><figure data-medio="P08"></figure><b>Aislador de masa</b> de audio</td><td>Quita el zumbido o el pitido. El del montaje de referencia es un FeinTech ATG00101.</td><td></td></tr>
-      <tr><td><figure data-medio="P17"></figure><b>Dos cables de audio</b></td><td>Uno con jack de 3,5 mm en las dos puntas, del DAC al aislador. Otro (el de la foto) con jack en una punta y el conector blanco de 3 contactos del amplificador en la otra.</td><td></td></tr>
+      <tr><td><figure data-medio="P17"></figure><b>Dos cables de audio</b></td><td>Uno con jack de 3,5 mm en las dos puntas, del DAC al aislador. Otro (el de la foto), del aislador al amplificador, con jack en una punta y un conector blanco de 3 contactos en la otra: <a href="#cable-es">se hace a mano</a>.</td><td></td></tr>
       <tr><td><figure data-medio="P09"></figure><b>Dos altavoces</b></td><td>Los que tengas. El ejemplo de este manual usa los JVC CS-J520X, de 13 cm.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
       <tr><td><figure data-medio="P10"></figure><b>Cajas de gota impresas</b> (sugerencia)</td><td>Por si quieres imprimir también tus altavoces: una cápsula con forma de gota para los JVC de arriba. Se explica en el <a href="#gota-es">capítulo 5</a>. No es obligatorio: puedes usar otros altavoces que ya tengas, con su propia caja.</td><td><a href="https://github.com/adriancubasalvarez/tuneamp32/tree/main/carcasa/altavoz_gota_jvc">Archivos 3D gratis</a></td></tr>
       <tr><td><figure data-medio="P15"></figure><b>Espuma reticulada</b></td><td>Solo si imprimes las gotas: es el relleno de dentro. Absorbe parte del sonido que rebota en las paredes.</td><td><a href="https://link.amazon/B0iHwxpCC" rel="sponsored nofollow noopener">Amazon España</a>, 5 planchas</td></tr>
@@ -122,16 +122,27 @@
       <li>Conecta la fuente al <b>interruptor</b>, y del interruptor lleva el positivo a la entrada del amplificador y a la del reductor. El negativo va directo a los dos.</li>
       <li><b>Sin enchufar el ESP32</b>, enciende y mide la <b>entrada</b> del reductor: 24 V y con el positivo en su sitio. Apaga.</li>
       <li>Conecta la salida USB-C del reductor al ESP32, con un cable de USB-C a USB-C. Enciende y mide entre <b>VIN y GND</b> del ESP32: deben ser unos 5 V (en el montaje de referencia, 4,76 V). Apaga otra vez.</li>
-      <li>Lleva el jack del DAC al <b>aislador</b>, y del aislador a la entrada del amplificador.</li>
+      <li>Une el DAC y el <b>aislador</b> con el cable de <b>jack a jack</b>. Del aislador al conector blanco del amplificador va el otro cable, el que se explica más abajo.</li>
       <li>Conecta cada altavoz a sus dos bornas: L+ y L− el izquierdo, R+ y R− el derecho. El positivo con el positivo en los dos.</li>
     </ol>
     <div class="fotos"><figure data-medio="F07"></figure><figure data-medio="F08"></figure><figure data-medio="F09"></figure><figure data-medio="V04"></figure></div>
+    <h3 id="cable-es">El cable del aislador al amplificador</h3>
+    <div class="esquema" data-esquema="audio"></div>
+    <p class="piesquema">El jack tiene tres partes, separadas por dos aros negros. Los colores del dibujo solo sirven para seguir cada hilo.</p>
+    <ol>
+      <li>Corta un cable de audio con jack de 3,5 mm estéreo y pela sus tres hilos.</li>
+      <li>Con el polímetro en continuidad, busca qué hilo llega a la <b>punta</b>, cuál al <b>anillo</b> y cuál al <b>manguito</b>. No te fíes del color: cambia de un cable a otro.</li>
+      <li>Suelda la punta al hilo de <b>INL</b>, el anillo al de <b>INR</b> y el manguito al de <b>GND</b>, que es el del centro.</li>
+      <li>Cubre cada unión con tubo termorretráctil, para que no se toquen.</li>
+    </ol>
+    <div class="fotos"><figure data-medio="P17"></figure><figure data-medio="F17"></figure></div>
+    <div class="hecho"><b>Comprueba</b>, con el cable suelto, que cada contacto pita con su parte del jack y que <b>ninguno pita con otro</b>.</div>
     <div class="aclara"><b>¿Un cargador de 65 W no quemará el ESP32?</b><p>No. Estos módulos dan 5 V mientras el aparato no pida más, y el ESP32 no pide. Sin nada enchufado, la salida USB-C puede marcar 0 V: es normal, espera a que se conecte algo.</p></div>
     <div class="aclara peligro"><b>Los negativos de los altavoces no son masa</b><p>Este amplificador empuja los altavoces por los dos bornes a la vez (salida en puente). Si unes L− con R−, o alguno con GND, puedes quemarlo.</p></div>
     <div class="aclara peligro"><b>Si usas conectores RCA para los altavoces</b><p>Uno por altavoz: el centro al positivo y el anillo al negativo. Los anillos <b>no pueden tocarse entre sí ni tocar metal</b>, porque unirían L− con R−. Y no los enchufes nunca en la entrada de audio de otro aparato: llevan potencia, no señal.</p></div>
     <div class="aclara"><b>Por qué el aislador</b><p>El ESP32 y el amplificador comparten fuente, y por ahí se cuela ruido en el audio. El aislador deja pasar el sonido y corta esa unión. Para que funcione, que el audio pase <b>solo por él</b>: no añadas otro cable de GND entre el DAC y el amplificador.</p></div>
     <div class="aclara"><b>Cuidado con la potencia</b><p>A 24 V el amplificador puede dar más de lo que aguanta tu altavoz. Empieza siempre con el volumen al mínimo.</p></div>
-    <div class="aclara"><b>En la placa de las fotos, el volumen se ajusta con destornillador</b><p>Son dos mandos pequeños, uno por canal: VOL_L y VOL_R. Déjalos los dos en la misma posición. En el conector blanco de entrada, el contacto del centro es GND.</p></div>
+    <div class="aclara"><b>En la placa de las fotos, el volumen se ajusta con destornillador</b><p>Son dos mandos pequeños, uno por canal: VOL_L y VOL_R. Déjalos los dos en la misma posición.</p></div>
     <div class="aclara"><b>Los nombres de las bornas cambian</b><p>Hay muchas placas con el TPA3116D2. Sigue lo que esté impreso en la tuya.</p></div>
     <div class="hecho"><b>Comprueba</b>, con el volumen al mínimo, que al encender se iluminan el ESP32 y el DAC, y que los altavoces no zumban.</div>
   </section>
@@ -294,7 +305,7 @@
       <tr><td><figure data-medio="P07"></figure><b>Switch</b></td><td>Cuts the power to everything at once. It goes in the positive 24 V wire. It must be rated for <b>24 V DC</b> and for your supply's current: 3 A for a 3 A supply.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon Spain</a>, 2-pin</td></tr>
       <tr><td><figure data-medio="P16"></figure><b>24 V socket</b> for the box</td><td>Panel socket the supply plugs into. It must be the same size as your supply's plug.</td><td></td></tr>
       <tr><td><figure data-medio="P08"></figure><b>Audio ground loop isolator</b></td><td>Removes hum or whine. The reference build uses a FeinTech ATG00101.</td><td></td></tr>
-      <tr><td><figure data-medio="P17"></figure><b>Two audio cables</b></td><td>One with a 3.5 mm jack at both ends, from the DAC to the isolator. Another (in the photo) with a jack at one end and the amplifier's white 3-pin connector at the other.</td><td></td></tr>
+      <tr><td><figure data-medio="P17"></figure><b>Two audio cables</b></td><td>One with a 3.5 mm jack at both ends, from the DAC to the isolator. Another (in the photo), from the isolator to the amplifier, with a jack at one end and a white 3-pin connector at the other: <a href="#cable-en">you make it yourself</a>.</td><td></td></tr>
       <tr><td><figure data-medio="P09"></figure><b>Two speakers</b></td><td>Whatever you have. The example in this manual uses the 13 cm JVC CS-J520X.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
       <tr><td><figure data-medio="P10"></figure><b>Printed teardrop enclosures</b> (suggestion)</td><td>In case you want to print your speakers too: a teardrop-shaped enclosure for the JVC above. See <a href="#gota-en">chapter 5</a>. It is not required: you can use other speakers you already own, in their own boxes.</td><td><a href="https://github.com/adriancubasalvarez/tuneamp32/tree/main/carcasa/altavoz_gota_jvc">Free 3D files</a></td></tr>
       <tr><td><figure data-medio="P15"></figure><b>Reticulated foam</b></td><td>Only if you print the teardrops: it is the stuffing inside. It absorbs some of the sound that bounces off the walls.</td><td><a href="https://link.amazon/B0iHwxpCC" rel="sponsored nofollow noopener">Amazon Spain</a>, 5 sheets</td></tr>
@@ -363,16 +374,27 @@
       <li>Connect the supply to the <b>switch</b>, and from the switch take the positive to the amplifier input and to the step-down input. The negative goes straight to both.</li>
       <li><b>Without the ESP32 plugged in</b>, switch on and measure the step-down <b>input</b>: 24 V, with the positive in the right place. Switch off.</li>
       <li>Connect the step-down's USB-C output to the ESP32 with a USB-C to USB-C cable. Switch on and measure between <b>VIN and GND</b> on the ESP32: it should be about 5 V (4.76 V in the reference build). Switch off again.</li>
-      <li>Run the DAC's jack to the <b>isolator</b>, and the isolator to the amplifier input.</li>
+      <li>Join the DAC and the <b>isolator</b> with the <b>jack-to-jack</b> cable. The other cable, explained below, goes from the isolator to the amplifier's white connector.</li>
       <li>Connect each speaker to its two terminals: L+ and L− for the left, R+ and R− for the right. Positive to positive on both.</li>
     </ol>
     <div class="fotos"><figure data-medio="F07"></figure><figure data-medio="F08"></figure><figure data-medio="F09"></figure><figure data-medio="V04"></figure></div>
+    <h3 id="cable-en">The cable from the isolator to the amplifier</h3>
+    <div class="esquema" data-esquema="audio"></div>
+    <p class="piesquema">The jack has three parts, separated by two black rings. The colours in the drawing are only there to follow each wire.</p>
+    <ol>
+      <li>Cut an audio cable with a 3.5 mm stereo jack and strip its three wires.</li>
+      <li>With the multimeter on continuity, find which wire goes to the <b>tip</b>, which to the <b>ring</b> and which to the <b>sleeve</b>. Do not trust the colours: they change from cable to cable.</li>
+      <li>Solder the tip to the <b>INL</b> wire, the ring to <b>INR</b> and the sleeve to <b>GND</b>, the middle one.</li>
+      <li>Cover each joint with heat-shrink tubing, so they cannot touch.</li>
+    </ol>
+    <div class="fotos"><figure data-medio="P17"></figure><figure data-medio="F17"></figure></div>
+    <div class="hecho"><b>Check</b>, with the cable loose, that each contact beeps with its part of the jack and that <b>none beeps with another</b>.</div>
     <div class="aclara"><b>Won't a 65 W charger burn the ESP32?</b><p>No. These modules give 5 V unless the device asks for more, and the ESP32 does not ask. With nothing plugged in, the USB-C output may read 0 V: that is normal, it waits for something to be connected.</p></div>
     <div class="aclara peligro"><b>The speaker negatives are not ground</b><p>This amplifier pushes the speakers from both terminals at once (bridged output). Joining L− to R−, or either to GND, can burn it.</p></div>
     <div class="aclara peligro"><b>If you use RCA connectors for the speakers</b><p>One per speaker: centre to positive, ring to negative. The rings <b>must not touch each other or any metal</b>, as that would join L− to R−. And never plug them into another device's audio input: they carry power, not a signal.</p></div>
     <div class="aclara"><b>Why the isolator</b><p>The ESP32 and the amplifier share a supply, and noise gets into the audio that way. The isolator lets the sound through and cuts that link. For it to work, the audio must go <b>only through it</b>: do not add another GND wire between the DAC and the amplifier.</p></div>
     <div class="aclara"><b>Mind the power</b><p>At 24 V the amplifier can deliver more than your speaker can take. Always start with the volume at minimum.</p></div>
-    <div class="aclara"><b>On the board in the photos, volume is set with a screwdriver</b><p>There are two small trimmers, one per channel: VOL_L and VOL_R. Leave both in the same position. On the white input connector, the middle pin is GND.</p></div>
+    <div class="aclara"><b>On the board in the photos, volume is set with a screwdriver</b><p>There are two small trimmers, one per channel: VOL_L and VOL_R. Leave both in the same position.</p></div>
     <div class="aclara"><b>Terminal names vary</b><p>There are many boards with the TPA3116D2. Follow what is printed on yours.</p></div>
     <div class="hecho"><b>Check</b>, with the volume at minimum, that the ESP32 and the DAC light up when you switch on, and that the speakers do not hum.</div>
   </section>

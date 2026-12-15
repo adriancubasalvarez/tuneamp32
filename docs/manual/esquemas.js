@@ -129,6 +129,24 @@ const DIBUJOS = {
     return svg(850, 404, L.tit, s);
   },
 
+  // ---------------------------------------------------------- cable del aislador al amplificador
+  audio(es) {
+    const L = es
+      ? { tit: "Cable del aislador al amplificador", j: "Jack de 3,5 mm (al aislador)", c: "Conector blanco (al amplificador)", p: "Punta", a: "Anillo", m: "Manguito", i: "izquierdo", d: "derecho", g: "masa" }
+      : { tit: "Cable from the isolator to the amplifier", j: "3.5 mm jack (to the isolator)", c: "White connector (to the amplifier)", p: "Tip", a: "Ring", m: "Sleeve", i: "left", d: "right", g: "ground" };
+    const metal = "#c9c5bb", borde = "#6d6a63";
+    let s = t(20, 26, L.j, "seccion", "start") + t(750, 26, L.c, "seccion", "end");
+    // jack en vertical: punta arriba, anillo, manguito y cuerpo
+    s += `<path d="M78 92 L78 74 L90 56 L102 74 L102 92 Z" fill="${metal}" stroke="${borde}"/><rect x="78" y="92" width="24" height="6" fill="#222"/><rect x="78" y="98" width="24" height="30" fill="${metal}" stroke="${borde}"/><rect x="78" y="128" width="24" height="6" fill="#222"/><rect x="78" y="134" width="24" height="52" fill="${metal}" stroke="${borde}"/><rect x="66" y="186" width="48" height="50" rx="6" fill="#2b2b2b"/>`;
+    // conector: INL, GND, INR
+    s += caja(640, 56, 90, 150, "#fff", borde, 6);
+    const Y = { INL: 82, GND: 131, INR: 180 };
+    s += cable([[102, Y.INL], [654, Y.INL]], C.audio) + cable([[102, 160], [400, 160], [400, Y.GND], [654, Y.GND]], C.gnd) + cable([[102, 113], [330, 113], [330, Y.INR], [654, Y.INR]], C.alt);
+    for (const [n, y] of Object.entries(Y)) s += punto(654, y, n === "GND" ? C.gnd : n === "INL" ? C.audio : C.alt, 6) + t(668, y + 5, n, "fuerte", "start");
+    s += t(116, 71, `${L.p} · ${L.i}`, "peque", "start") + t(116, 104, `${L.a} · ${L.d}`, "peque", "start") + t(116, 151, `${L.m} · ${L.g}`, "peque", "start");
+    return svg(770, 250, L.tit, s);
+  },
+
   // ---------------------------------------------------------- medir
   medir(es) {
     const L = es
