@@ -35,7 +35,7 @@ What the reference build uses, on Amazon Spain:
 
 | Part | Link |
 |---|---|
-| ESP32 DevKit (ESP32-WROOM-32) | [2-pack, USB-C](https://link.amazon/B0iu53Pv9) · [3-pack, 30 pins](https://link.amazon/B0aVPrJdO) |
+| ESP32 DevKit (ESP32-WROOM-32) | [3-pack, 30 pins](https://link.amazon/B0aVPrJdO) · [another option, USB-C](https://link.amazon/B0iu53Pv9) |
 | PCM5102A DAC (GY-PCM5102) | [3-pack](https://link.amazon/B0hKIhCR8) |
 | TPA3116D2 amplifier | [2 × 120 W](https://link.amazon/B040DFoto) |
 | 24 V power supply | [3 A](https://link.amazon/B01PkgWul) |

@@ -44,7 +44,8 @@
     <h2 id="piezas-es"><i>1</i>Qué necesitas</h2>
     <div class="desliza"><table>
       <tr><th>Pieza</th><th>Para qué y en qué fijarse</th><th>Comprar*</th></tr>
-      <tr><td><b>ESP32 DevKit</b>, 30 pines</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32), mejor con puerto <b>USB-C</b>.</td><td><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, 2 unidades con USB-C<br><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades de 30 pines</td></tr>
+      <tr><td><b>ESP32 DevKit</b>, 30 pines</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades. Es el del montaje.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, otra opción con USB-C</td></tr>
+      <tr><td><b>Adaptador con bornas</b> para ESP32 de 30 pines</td><td>El ESP32 se encaja encima y los cables se aprietan con tornillo, sin soldar. Tiene que ser <b>de 30 pines</b>, como la placa: también los hay de 38.</td><td></td></tr>
       <tr><td><b>DAC PCM5102A</b>, placa morada GY-PCM5102</td><td>Convierte el sonido digital en la señal que entra al amplificador. DAC: conversor de digital a analógico. Tiene que llevar los puentes H1L a H4L por detrás.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades</td></tr>
       <tr><td><b>Amplificador TPA3116D2</b></td><td>Mueve los altavoces. Estéreo, alimentado a 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
       <tr><td><b>Fuente de 24 V</b></td><td>De 2 A o más.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon España</a>, de 3 A</td></tr>
@@ -58,7 +59,7 @@
       <tr><td><b>Herramientas</b></td><td>Soldador, estaño, polímetro, cable fino de colores y un cable USB <b>de datos</b>.</td><td></td></tr>
     </table></div>
     <p class="nota">* Enlaces de afiliado: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste extra para ti. Son los productos del montaje de referencia.</p>
-    <p class="pendiente">Enlaces del interruptor, el aislador y el micrófono, si los encuentras. Y los de Amazon EE. UU. de todo.</p>
+    <p class="pendiente">Enlaces del adaptador con bornas, el interruptor, el aislador y el micrófono, si los encuentras. Y los de Amazon EE. UU. de todo.</p>
     <figure data-medio="F02"></figure>
     <div class="aclara"><b>¿Vale un ESP32-S3 o un ESP32-C3?</b><p>No. No tienen el Bluetooth clásico que usan los móviles para mandar música.</p></div>
     <div class="aclara"><b>El reductor tiene que bajar la tensión</b><p>Algunos módulos parecidos, como el XL6009, la <b>suben</b>. Con uno de esos quemarías el ESP32.</p></div>
@@ -90,7 +91,7 @@
 
   <section class="capitulo">
     <h2 id="cables-es"><i>3</i>Conectar el ESP32 con el DAC</h2>
-    <p>Son cinco cables. Los colores son los del montaje de referencia: puedes usar otros, pero apúntalos.</p>
+    <p>Son cinco cables. Los colores son los del montaje de referencia: puedes usar otros, pero apúntalos. Por el lado del ESP32 van a las bornas del adaptador; por el del DAC, soldados a sus pines.</p>
     <div class="esquema" data-esquema="cables"></div>
     <div class="desliza"><table>
       <tr><th>Color</th><th>DAC</th><th>ESP32</th><th>Qué lleva</th></tr>
@@ -101,6 +102,7 @@
       <tr><td><span class="color" style="background:#d93636"></span>Rojo</td><td>VIN</td><td>VIN</td><td>5 V para el DAC</td></tr>
     </table></div>
     <div class="fotos"><figure data-medio="F05"></figure><figure data-medio="F06"></figure></div>
+    <div class="aclara"><b>Encaja bien el ESP32 en el adaptador</b><p>Todos los pines dentro, sin dejar ninguno fuera por un extremo. Compara un nombre de cada esquina, por ejemplo VIN y 3V3: el de la borna tiene que ser el mismo que el de la placa. Al revés, los 5 V irían a donde no deben.</p></div>
     <div class="aclara"><b>Mira el nombre, no la posición</b><p>Hay placas ESP32 con los pines en otro orden. Manda el nombre impreso junto a cada pin.</p></div>
     <div class="aclara"><b>VIN, no 3V3</b><p>El DAC tiene sus propios reguladores y necesita los 5 V de VIN. No metas corriente por su pin A3V3: es una salida.</p></div>
     <div class="aclara"><b>Cables cortos</b><p>BCK, DIN y LCK son señales rápidas: cuanto más cortos, mejor.</p></div>
@@ -250,7 +252,8 @@
     <h2 id="piezas-en"><i>1</i>What you need</h2>
     <div class="desliza"><table>
       <tr><th>Part</th><th>What it does and what to look for</th><th>Buy*</th></tr>
-      <tr><td><b>ESP32 DevKit</b>, 30 pins</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32), preferably with a <b>USB-C</b> port.</td><td><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, 2-pack with USB-C<br><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack, 30 pins</td></tr>
+      <tr><td><b>ESP32 DevKit</b>, 30 pins</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack. The one in the build.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, another option with USB-C</td></tr>
+      <tr><td><b>Screw-terminal adapter</b> for a 30-pin ESP32</td><td>The ESP32 plugs into it and the wires are held by screws, no soldering. It must be <b>30-pin</b>, like the board: there are 38-pin ones too.</td><td></td></tr>
       <tr><td><b>PCM5102A DAC</b>, purple GY-PCM5102 board</td><td>Turns digital sound into the signal the amplifier takes. DAC: digital-to-analog converter. It must have the H1L to H4L bridges on the back.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack</td></tr>
       <tr><td><b>TPA3116D2 amplifier</b></td><td>Drives the speakers. Stereo, powered at 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
       <tr><td><b>24 V power supply</b></td><td>2 A or more.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon Spain</a>, 3 A</td></tr>
@@ -264,7 +267,7 @@
       <tr><td><b>Tools</b></td><td>Soldering iron, solder, multimeter, thin coloured wire and a USB <b>data</b> cable.</td><td></td></tr>
     </table></div>
     <p class="nota">* Affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you. These are the products used in the reference build, bought in Spain; elsewhere, look for the same names.</p>
-    <p class="pendiente">Enlaces del interruptor, el aislador y el micrófono, si los encuentras. Y los de Amazon EE. UU. de todo.</p>
+    <p class="pendiente">Enlaces del adaptador con bornas, el interruptor, el aislador y el micrófono, si los encuentras. Y los de Amazon EE. UU. de todo.</p>
     <figure data-medio="F02"></figure>
     <div class="aclara"><b>Will an ESP32-S3 or ESP32-C3 work?</b><p>No. They lack the classic Bluetooth that phones use to send music.</p></div>
     <div class="aclara"><b>The converter must lower the voltage</b><p>Some similar modules, such as the XL6009, <b>raise</b> it. One of those would burn the ESP32.</p></div>
@@ -296,7 +299,7 @@
 
   <section class="capitulo">
     <h2 id="cables-en"><i>3</i>Connect the ESP32 to the DAC</h2>
-    <p>Five wires. The colours are those of the reference build: you can use others, but write them down.</p>
+    <p>Five wires. The colours are those of the reference build: you can use others, but write them down. On the ESP32 side they go to the adapter's screw terminals; on the DAC side, soldered to its pins.</p>
     <div class="esquema" data-esquema="cables"></div>
     <div class="desliza"><table>
       <tr><th>Colour</th><th>DAC</th><th>ESP32</th><th>What it carries</th></tr>
@@ -307,6 +310,7 @@
       <tr><td><span class="color" style="background:#d93636"></span>Red</td><td>VIN</td><td>VIN</td><td>5 V for the DAC</td></tr>
     </table></div>
     <div class="fotos"><figure data-medio="F05"></figure><figure data-medio="F06"></figure></div>
+    <div class="aclara"><b>Seat the ESP32 properly in the adapter</b><p>Every pin in, with none hanging out at one end. Compare a name at each corner, for example VIN and 3V3: the terminal must say the same as the board. The wrong way round, the 5 V would go where it should not.</p></div>
     <div class="aclara"><b>Look at the name, not the position</b><p>Some ESP32 boards have the pins in another order. The name printed next to each pin is what counts.</p></div>
     <div class="aclara"><b>VIN, not 3V3</b><p>The DAC has its own regulators and needs the 5 V from VIN. Do not feed power into its A3V3 pin: that is an output.</p></div>
     <div class="aclara"><b>Short wires</b><p>BCK, DIN and LCK are fast signals: the shorter, the better.</p></div>
