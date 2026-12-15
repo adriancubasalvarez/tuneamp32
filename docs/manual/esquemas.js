@@ -102,8 +102,8 @@ const DIBUJOS = {
   // ---------------------------------------------------------- amplificador y alimentación
   amplificador(es) {
     const L = es
-      ? { tit: "Amplificador, altavoces y alimentación", f: "Fuente 24 V", i: "Interruptor", r: "Reductor", r2: "24 V → 5 V", e: "ESP32", d: "DAC", j: "jack 3,5 mm", a: "Aislador", a2: "de masa", ent: "entrada", iz: "Altavoz izquierdo", de: "Altavoz derecho", no: "Nunca unas L− y R− entre sí ni a GND", m: "Comprueba 5 V antes de enchufar el ESP32" }
-      : { tit: "Amplifier, speakers and power", f: "24 V supply", i: "Switch", r: "Step-down", r2: "24 V → 5 V", e: "ESP32", d: "DAC", j: "3.5 mm jack", a: "Ground loop", a2: "isolator", ent: "input", iz: "Left speaker", de: "Right speaker", no: "Never join L− and R− together or to GND", m: "Check for 5 V before plugging in the ESP32" };
+      ? { tit: "Amplificador, altavoces y alimentación", f: "Fuente 24 V", i: "Interruptor", r: "Reductor", r2: "24 V → 5 V", e: "ESP32", d: "DAC", j: "jack 3,5 mm", a: "Aislador", a2: "de masa", ent: "entrada", iz: "Altavoz izquierdo", de: "Altavoz derecho", no: "Nunca unas L− y R− entre sí ni a GND", m: "VIN debe marcar unos 5 V" }
+      : { tit: "Amplifier, speakers and power", f: "24 V supply", i: "Switch", r: "Step-down", r2: "24 V → 5 V", e: "ESP32", d: "DAC", j: "3.5 mm jack", a: "Ground loop", a2: "isolator", ent: "input", iz: "Left speaker", de: "Right speaker", no: "Never join L− and R− together or to GND", m: "VIN should read about 5 V" };
     let s = bloque(20, 60, 110, 60, L.f) + bloque(180, 60, 110, 60, L.i) + bloque(180, 210, 130, 60, L.r, L.r2);
     s += cable([[130, 78], [180, 78]], C.vin) + cable([[290, 78], [430, 78]], C.vin) + t(150, 70, "+", "fuerte");
     s += cable([[75, 120], [75, 146], [405, 146], [405, 104], [430, 104]], C.gnd) + t(86, 138, "−", "fuerte", "start");

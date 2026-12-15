@@ -38,6 +38,8 @@ What the reference build uses, on Amazon Spain:
 | ESP32 DevKit (ESP32-WROOM-32) | [2-pack, USB-C](https://link.amazon/B0iu53Pv9) · [3-pack, 30 pins](https://link.amazon/B0aVPrJdO) |
 | PCM5102A DAC (GY-PCM5102) | [3-pack](https://link.amazon/B0hKIhCR8) |
 | TPA3116D2 amplifier | [2 × 120 W](https://link.amazon/B040DFoto) |
+| 24 V power supply | [3 A](https://link.amazon/B01PkgWul) |
+| USB-C step-down (fast charging, 8–32 V) | [65 W](https://link.amazon/B08x0eQ69) |
 | JVC CS-J520X speakers (example 1) | [13 cm](https://link.amazon/B0ermaQqD) |
 | RCA connectors (optional) | [panel sockets](https://link.amazon/B05jhXfXC) · [solderless plugs](https://link.amazon/B02mn358C) |
 

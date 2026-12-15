@@ -47,8 +47,8 @@
       <tr><td><b>ESP32 DevKit</b>, 30 pines</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32), mejor con puerto <b>USB-C</b>.</td><td><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, 2 unidades con USB-C<br><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades de 30 pines</td></tr>
       <tr><td><b>DAC PCM5102A</b>, placa morada GY-PCM5102</td><td>Convierte el sonido digital en la señal que entra al amplificador. DAC: conversor de digital a analógico. Tiene que llevar los puentes H1L a H4L por detrás.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades</td></tr>
       <tr><td><b>Amplificador TPA3116D2</b></td><td>Mueve los altavoces. Estéreo, alimentado a 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
-      <tr><td><b>Fuente de 24 V</b></td><td>La del montaje de referencia es de 2 A.</td><td></td></tr>
-      <tr><td><b>Reductor con salida USB-C de 5 V</b></td><td>Saca de los 24 V la corriente del ESP32.</td><td></td></tr>
+      <tr><td><b>Fuente de 24 V</b></td><td>De 2 A o más.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon España</a>, de 3 A</td></tr>
+      <tr><td><b>Reductor con salida USB-C</b></td><td>Saca de los 24 V los 5 V del ESP32. El del montaje de referencia es un módulo de carga rápida para móvil, con entrada de 8 a 32 V.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
       <tr><td><b>Interruptor</b> y conector para la fuente</td><td>Corta la corriente de todo a la vez.</td><td></td></tr>
       <tr><td><b>Aislador de masa</b> de audio</td><td>Quita el zumbido o el pitido. El del montaje de referencia es un FeinTech ATG00101.</td><td></td></tr>
       <tr><td><b>Dos altavoces</b></td><td>Los que tengas. El ejemplo de este manual usa los JVC CS-J520X, de 13 cm.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
@@ -58,7 +58,7 @@
       <tr><td><b>Herramientas</b></td><td>Soldador, estaño, polímetro, cable fino de colores y un cable USB <b>de datos</b>.</td><td></td></tr>
     </table></div>
     <p class="nota">* Enlaces de afiliado: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste extra para ti. Son los productos del montaje de referencia.</p>
-    <p class="pendiente">Enlaces de la fuente de 24 V, el reductor (y su modelo exacto), el interruptor, el aislador y el micrófono. Y los de Amazon EE. UU. de todo.</p>
+    <p class="pendiente">Enlaces del interruptor, el aislador y el micrófono, si los encuentras. Y los de Amazon EE. UU. de todo.</p>
     <figure data-medio="F02"></figure>
     <div class="aclara"><b>¿Vale un ESP32-S3 o un ESP32-C3?</b><p>No. No tienen el Bluetooth clásico que usan los móviles para mandar música.</p></div>
     <div class="aclara"><b>El reductor tiene que bajar la tensión</b><p>Algunos módulos parecidos, como el XL6009, la <b>suben</b>. Con uno de esos quemarías el ESP32.</p></div>
@@ -113,12 +113,13 @@
     <div class="esquema" data-esquema="amplificador"></div>
     <ol>
       <li>Conecta la fuente al <b>interruptor</b>, y del interruptor lleva el positivo a la entrada del amplificador y a la del reductor. El negativo va directo a los dos.</li>
-      <li><b>Sin enchufar el ESP32</b>, enciende y mide la salida del reductor: deben ser 5 V. Si solo tiene USB-C, usa un medidor USB o mide en sus bornas, si las tiene.</li>
-      <li>Apaga. Conecta la salida USB-C del reductor al ESP32.</li>
+      <li><b>Sin enchufar el ESP32</b>, enciende y mide la <b>entrada</b> del reductor: 24 V y con el positivo en su sitio. Apaga.</li>
+      <li>Conecta la salida USB-C del reductor al ESP32. Enciende y mide entre <b>VIN y GND</b> del ESP32: deben ser unos 5 V (en el montaje de referencia, 4,76 V). Apaga otra vez.</li>
       <li>Lleva el jack del DAC al <b>aislador</b>, y del aislador a la entrada del amplificador.</li>
       <li>Conecta cada altavoz a sus dos bornas: L+ y L− el izquierdo, R+ y R− el derecho. El positivo con el positivo en los dos.</li>
     </ol>
     <div class="fotos"><figure data-medio="F07"></figure><figure data-medio="F08"></figure><figure data-medio="F09"></figure><figure data-medio="V04"></figure></div>
+    <div class="aclara"><b>¿Un cargador de 65 W no quemará el ESP32?</b><p>No. Estos módulos dan 5 V mientras el aparato no pida más, y el ESP32 no pide. Sin nada enchufado, la salida USB-C puede marcar 0 V: es normal, espera a que se conecte algo.</p></div>
     <div class="aclara peligro"><b>Los negativos de los altavoces no son masa</b><p>Este amplificador empuja los altavoces por los dos bornes a la vez (salida en puente). Si unes L− con R−, o alguno con GND, puedes quemarlo.</p></div>
     <div class="aclara peligro"><b>Si usas conectores RCA para los altavoces</b><p>Uno por altavoz: el centro al positivo y el anillo al negativo. Los anillos <b>no pueden tocarse entre sí ni tocar metal</b>, porque unirían L− con R−. Y no los enchufes nunca en la entrada de audio de otro aparato: llevan potencia, no señal.</p></div>
     <div class="aclara"><b>Por qué el aislador</b><p>El ESP32 y el amplificador comparten fuente, y por ahí se cuela ruido en el audio. El aislador deja pasar el sonido y corta esa unión. Para que funcione, que el audio pase <b>solo por él</b>: no añadas otro cable de GND entre el DAC y el amplificador.</p></div>
@@ -207,6 +208,7 @@
     <div class="desliza"><table>
       <tr><th>Qué pasa</th><th>Qué mirar</th></tr>
       <tr><td>No suena nada, pero el móvil está conectado</td><td>El puente H3L (tiene que ir a la izquierda) y el de SCK. Y que el amplificador tenga volumen.</td></tr>
+      <tr><td>El ESP32 se enciende con el ordenador, pero no con el reductor</td><td>Algunas placas ESP32 no piden corriente por un cable USB-C a USB-C. Prueba con la salida USB-A del módulo, si la tiene, o con otra placa.</td></tr>
       <tr><td>La luz del DAC no se enciende</td><td>El cable rojo (VIN) y el negro (GND).</td></tr>
       <tr><td>Ruido fuerte o sonido deformado</td><td>El puente H4L, y que BCK y LCK no estén cambiados.</td></tr>
       <tr><td>Solo suena un lado</td><td>El cable LCK, el jack a medio meter o el cable de ese altavoz.</td></tr>
@@ -251,8 +253,8 @@
       <tr><td><b>ESP32 DevKit</b>, 30 pins</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32), preferably with a <b>USB-C</b> port.</td><td><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, 2-pack with USB-C<br><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack, 30 pins</td></tr>
       <tr><td><b>PCM5102A DAC</b>, purple GY-PCM5102 board</td><td>Turns digital sound into the signal the amplifier takes. DAC: digital-to-analog converter. It must have the H1L to H4L bridges on the back.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack</td></tr>
       <tr><td><b>TPA3116D2 amplifier</b></td><td>Drives the speakers. Stereo, powered at 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
-      <tr><td><b>24 V power supply</b></td><td>The reference build uses a 2 A one.</td><td></td></tr>
-      <tr><td><b>Step-down with a 5 V USB-C output</b></td><td>Takes the ESP32's power from the 24 V.</td><td></td></tr>
+      <tr><td><b>24 V power supply</b></td><td>2 A or more.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon Spain</a>, 3 A</td></tr>
+      <tr><td><b>Step-down with a USB-C output</b></td><td>Makes the ESP32's 5 V from the 24 V. The reference build uses a phone fast-charging module with an 8 to 32 V input.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
       <tr><td><b>Switch</b> and a socket for the supply</td><td>Cuts the power to everything at once.</td><td></td></tr>
       <tr><td><b>Audio ground loop isolator</b></td><td>Removes hum or whine. The reference build uses a FeinTech ATG00101.</td><td></td></tr>
       <tr><td><b>Two speakers</b></td><td>Whatever you have. The example in this manual uses the 13 cm JVC CS-J520X.</td><td><a href="https://link.amazon/B0ermaQqD" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
@@ -262,7 +264,7 @@
       <tr><td><b>Tools</b></td><td>Soldering iron, solder, multimeter, thin coloured wire and a USB <b>data</b> cable.</td><td></td></tr>
     </table></div>
     <p class="nota">* Affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you. These are the products used in the reference build, bought in Spain; elsewhere, look for the same names.</p>
-    <p class="pendiente">Enlaces de la fuente de 24 V, el reductor (y su modelo exacto), el interruptor, el aislador y el micrófono. Y los de Amazon EE. UU. de todo.</p>
+    <p class="pendiente">Enlaces del interruptor, el aislador y el micrófono, si los encuentras. Y los de Amazon EE. UU. de todo.</p>
     <figure data-medio="F02"></figure>
     <div class="aclara"><b>Will an ESP32-S3 or ESP32-C3 work?</b><p>No. They lack the classic Bluetooth that phones use to send music.</p></div>
     <div class="aclara"><b>The converter must lower the voltage</b><p>Some similar modules, such as the XL6009, <b>raise</b> it. One of those would burn the ESP32.</p></div>
@@ -317,12 +319,13 @@
     <div class="esquema" data-esquema="amplificador"></div>
     <ol>
       <li>Connect the supply to the <b>switch</b>, and from the switch take the positive to the amplifier input and to the step-down input. The negative goes straight to both.</li>
-      <li><b>Without the ESP32 plugged in</b>, switch on and measure the step-down output: it must be 5 V. If it only has USB-C, use a USB meter, or its terminals if it has them.</li>
-      <li>Switch off. Connect the step-down's USB-C output to the ESP32.</li>
+      <li><b>Without the ESP32 plugged in</b>, switch on and measure the step-down <b>input</b>: 24 V, with the positive in the right place. Switch off.</li>
+      <li>Connect the step-down's USB-C output to the ESP32. Switch on and measure between <b>VIN and GND</b> on the ESP32: it should be about 5 V (4.76 V in the reference build). Switch off again.</li>
       <li>Run the DAC's jack to the <b>isolator</b>, and the isolator to the amplifier input.</li>
       <li>Connect each speaker to its two terminals: L+ and L− for the left, R+ and R− for the right. Positive to positive on both.</li>
     </ol>
     <div class="fotos"><figure data-medio="F07"></figure><figure data-medio="F08"></figure><figure data-medio="F09"></figure><figure data-medio="V04"></figure></div>
+    <div class="aclara"><b>Won't a 65 W charger burn the ESP32?</b><p>No. These modules give 5 V unless the device asks for more, and the ESP32 does not ask. With nothing plugged in, the USB-C output may read 0 V: that is normal, it waits for something to be connected.</p></div>
     <div class="aclara peligro"><b>The speaker negatives are not ground</b><p>This amplifier pushes the speakers from both terminals at once (bridged output). Joining L− to R−, or either to GND, can burn it.</p></div>
     <div class="aclara peligro"><b>If you use RCA connectors for the speakers</b><p>One per speaker: centre to positive, ring to negative. The rings <b>must not touch each other or any metal</b>, as that would join L− to R−. And never plug them into another device's audio input: they carry power, not a signal.</p></div>
     <div class="aclara"><b>Why the isolator</b><p>The ESP32 and the amplifier share a supply, and noise gets into the audio that way. The isolator lets the sound through and cuts that link. For it to work, the audio must go <b>only through it</b>: do not add another GND wire between the DAC and the amplifier.</p></div>
@@ -411,6 +414,7 @@
     <div class="desliza"><table>
       <tr><th>What happens</th><th>What to look at</th></tr>
       <tr><td>No sound, but the phone is connected</td><td>The H3L bridge (it must go left) and the SCK one. And that the amplifier volume is up.</td></tr>
+      <tr><td>The ESP32 powers on from the computer, but not from the step-down</td><td>Some ESP32 boards do not request power over a USB-C to USB-C cable. Try the module's USB-A output, if it has one, or another board.</td></tr>
       <tr><td>The DAC light stays off</td><td>The red wire (VIN) and the black one (GND).</td></tr>
       <tr><td>Loud noise or distorted sound</td><td>The H4L bridge, and that BCK and LCK are not swapped.</td></tr>
       <tr><td>Only one side plays</td><td>The LCK wire, a half-inserted jack or that speaker's cable.</td></tr>
