@@ -33,6 +33,11 @@ svg.plano text.claro { fill: #fff; } svg.plano text.claro.mini { fill: #e6e0ea; 
 .manual td:nth-child(3) a { white-space: nowrap; }
 .color { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid #fff6; vertical-align: -2px; margin-right: 6px; }
 
+/* Capturas de pantalla (las hace herramientas/capturas.mjs) */
+.captura { margin: 0; } .captura img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--eje); }
+.captura figcaption { font-size: 13px; color: var(--tinta2); margin-top: 6px; }
+.capturas { display: grid; gap: 14px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
 /* Fotos y vídeos */
 .fotos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } .fotos:not(:has(.medio:not([hidden]))) { display: none; }
 .medio { margin: 0; } .medio img, .medio video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--malla); }

@@ -226,7 +226,7 @@ function dibujar() {
   }
   s += `<text x="${(W + M.i) / 2}" y="${H - 3}" text-anchor="middle">Hz</text><text x="4" y="${M.a + 4}">dB</text>`;
   for (const c of curvas) {
-    const pts = F.map((f, i) => `${x(f).toFixed(1)},${y(c.v[i]).toFixed(1)}`).join(" ");
+    const pts = F.flatMap((f, i) => f <= 2000 ? [`${x(f).toFixed(1)},${y(c.v[i]).toFixed(1)}`] : []).join(" ");   // la gráfica acaba en 2 kHz
     s += `<polyline points="${pts}" fill="none" stroke="var(${c.c})" stroke-width="2" stroke-linejoin="round"${c.raya ? ' stroke-dasharray="6 4"' : ""}/>`;
   }
   s += `<g id="cursor"></g>`;

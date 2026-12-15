@@ -44,7 +44,7 @@
     <h2 id="piezas-es"><i>1</i>Qué necesitas</h2>
     <div class="desliza"><table>
       <tr><th>Pieza</th><th>Para qué y en qué fijarse</th><th>Comprar*</th></tr>
-      <tr><td><b>ESP32 DevKit</b>, 30 pines</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades. Es el del montaje.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, otra opción con USB-C</td></tr>
+      <tr><td><b>ESP32 DevKit</b>, 30 pines, con USB-C</td><td>Recibe el Bluetooth y corrige el sonido. Tiene que ser el <b>ESP32 clásico</b> (en el chip pone ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades. Es el del montaje.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon España</a>, otra opción</td></tr>
       <tr><td><b>Adaptador con bornas</b> para ESP32 de 30 pines</td><td>El ESP32 se encaja encima y los cables se aprietan con tornillo, sin soldar. Tiene que ser <b>de 30 pines</b>, como la placa: también los hay de 38.</td><td></td></tr>
       <tr><td><b>DAC PCM5102A</b>, placa morada GY-PCM5102</td><td>Convierte el sonido digital en la señal que entra al amplificador. DAC: conversor de digital a analógico. Tiene que llevar los puentes H1L a H4L por detrás.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades</td></tr>
       <tr><td><b>Amplificador TPA3116D2</b></td><td>Mueve los altavoces. Estéreo, alimentado a 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
@@ -116,7 +116,7 @@
     <ol>
       <li>Conecta la fuente al <b>interruptor</b>, y del interruptor lleva el positivo a la entrada del amplificador y a la del reductor. El negativo va directo a los dos.</li>
       <li><b>Sin enchufar el ESP32</b>, enciende y mide la <b>entrada</b> del reductor: 24 V y con el positivo en su sitio. Apaga.</li>
-      <li>Conecta la salida USB-C del reductor al ESP32. Enciende y mide entre <b>VIN y GND</b> del ESP32: deben ser unos 5 V (en el montaje de referencia, 4,76 V). Apaga otra vez.</li>
+      <li>Conecta la salida USB-C del reductor al ESP32, con un cable de USB-C a USB-C. Enciende y mide entre <b>VIN y GND</b> del ESP32: deben ser unos 5 V (en el montaje de referencia, 4,76 V). Apaga otra vez.</li>
       <li>Lleva el jack del DAC al <b>aislador</b>, y del aislador a la entrada del amplificador.</li>
       <li>Conecta cada altavoz a sus dos bornas: L+ y L− el izquierdo, R+ y R− el derecho. El positivo con el positivo en los dos.</li>
     </ol>
@@ -148,6 +148,7 @@
       <li>Elige el puerto, que suele llamarse CH340 o CP210x.</li>
       <li>Si pregunta si quieres borrar el dispositivo, responde que no cuando solo estés actualizando.</li>
     </ol>
+    <figure class="captura"><a href="img/capturas/es/instalar.webp"><img src="img/capturas/es/instalar.webp" width="920" height="745" loading="lazy" alt="La página Instalar, con el botón «Instalar en el ESP32»"></a><figcaption>La página Instalar.</figcaption></figure>
     <div class="aclara"><b>¿No sale ningún puerto?</b><p>Casi siempre es el cable: algunos solo cargan. Prueba con otro.</p></div>
     <div class="aclara"><b>¿Se queda en «Connecting»?</b><p>Mantén pulsado el botón BOOT del ESP32 hasta que empiece.</p></div>
     <div class="hecho"><b>Comprueba</b> que en el Bluetooth del móvil aparece <b>TuneAmp32</b>.</div>
@@ -174,11 +175,24 @@
       <li>Conecta el ESP32 al ordenador por USB. El amplificador sigue con sus 24 V.</li>
       <li>Pon el micrófono <b>a 1 cm del centro del cono</b>, sujeto y sin tocarlo.</li>
       <li>Desconecta el Bluetooth del móvil y baja el volumen.</li>
-      <li>Abre el <a href="../asistente/">asistente</a> y sigue los seis pasos: ajusta el nivel solo, mide, propone correcciones y te deja probarlas.</li>
-      <li>Mide <b>otra vez</b> con la corrección puesta: verás el antes y el después.</li>
-      <li>Repite con el otro altavoz.</li>
+      <li>Abre el <a href="../asistente/">asistente</a> y sigue sus seis pasos. Son estos:</li>
     </ol>
     <div class="fotos"><figure data-medio="F13"></figure><figure data-medio="V03"></figure><figure data-medio="V01"></figure></div>
+    <h3>Pasos 1 y 2: preparar</h3>
+    <p>Ponle nombre al altavoz, di cuál es y de qué tamaño, y marca las comprobaciones. Después la página conecta el ESP32 y lo deja sin corrección, para medir el altavoz tal cual es.</p>
+    <div class="capturas"><figure class="captura"><a href="img/capturas/es/asistente-1.webp"><img src="img/capturas/es/asistente-1.webp" width="916" height="541" loading="lazy" alt="Paso 1: nombre, canal, tamaño y cuatro casillas marcadas"></a><figcaption>Paso 1. «Siguiente» se activa al marcar las cuatro.</figcaption></figure><figure class="captura"><a href="img/capturas/es/asistente-2.webp"><img src="img/capturas/es/asistente-2.webp" width="916" height="379" loading="lazy" alt="Paso 2: el ESP32 está sin corrección"></a><figcaption>Paso 2. No se guarda nada todavía.</figcaption></figure></div>
+    <h3>Paso 3: medir</h3>
+    <p>Elige el micrófono, pulsa <b>Ajustar el nivel</b> y después <b>Medir</b>. Suenan unos barridos de grave a agudo durante algo más de un minuto. No toques nada hasta que acabe.</p>
+    <figure class="captura"><a href="img/capturas/es/asistente-3.webp"><img src="img/capturas/es/asistente-3.webp" width="916" height="655" loading="lazy" alt="Paso 3: micrófono, nivel y botón Medir"></a></figure>
+    <h3>Paso 4: elegir y probar</h3>
+    <p>Arriba te dice en una frase qué le pasa a tu altavoz. Debajo, varias correcciones; la estrella marca la recomendada.</p>
+    <figure class="captura"><a href="img/capturas/es/asistente-4.webp"><img src="img/capturas/es/asistente-4.webp" width="916" height="1109" loading="lazy" alt="Paso 4: cuatro opciones y la gráfica con la medida, la corrección y lo previsto"></a><figcaption>Una medida real de la JVC de gota.</figcaption></figure>
+    <div class="aclara"><b>Cómo leer la gráfica</b><p>Azul: cómo suena ahora tu altavoz. Naranja: cómo sonará. Verde: lo que hace la corrección. Cuanto más plana la naranja entre 100 y 1000 Hz, mejor. A la izquierda siempre cae: ningún altavoz baja hasta el infinito.</p></div>
+    <div class="aclara"><b>¿Por qué no elegir siempre +9 dB?</b><p>Porque pide muchísima más potencia y mueve más el cono. Si al subir el volumen el grave suena sucio, baja a +6 o +3.</p></div>
+    <h3>Paso 5: comprobar</h3>
+    <p>Con la corrección puesta y el micrófono en el mismo sitio, mide otra vez. Es la prueba de que funciona de verdad.</p>
+    <figure class="captura"><a href="img/capturas/es/asistente-5.webp"><img src="img/capturas/es/asistente-5.webp" width="916" height="816" loading="lazy" alt="Paso 5: la corrección funciona, con las curvas de antes y después"></a><figcaption>El verde (después) sigue a la línea de puntos (lo previsto).</figcaption></figure>
+    <p>El paso 6, guardar, está en el <a href="#guardar-es">capítulo 10</a>. Luego repite con el otro altavoz.</p>
     <div class="aclara"><b>Por qué tan cerca</b><p>A 1 cm el micrófono oye el altavoz y casi nada de la habitación. Si lo alejas, mides los ecos del cuarto.</p></div>
     <div class="aclara"><b>El micro, en el altavoz que suena</b><p>Es el despiste más fácil. Si eliges «derecho», el micrófono va en el derecho.</p></div>
     <div class="aclara"><b>Qué corrige y qué no</b><p>Esta medida sirve para el grave y el medio-grave. Los agudos se quedan como están. Más en <a href="../ayuda/">Cómo funciona</a>.</p></div>
@@ -192,6 +206,7 @@
       <li>¿Falta grave? Sube el <b>refuerzo</b> de uno en uno y no quites el <b>paso alto</b>.</li>
       <li>¿Avisa de que falta margen? Baja la <b>ganancia previa</b>.</li>
     </ul>
+    <figure class="captura"><a href="img/capturas/es/panel.webp"><img src="img/capturas/es/panel.webp" width="920" height="1610" loading="lazy" alt="El panel con la curva, los medidores y los mandos"></a><figcaption>El panel con el ejemplo de la JVC cargado.</figcaption></figure>
     <div class="aclara"><b>El «?» de cada mando</b><p>Explica qué hace y por dónde empezar.</p></div>
   </section>
 
@@ -202,6 +217,7 @@
       <li><b>Descargar perfil:</b> un archivo con tu corrección, para tener copia o pasarla a alguien con el <b>mismo altavoz en la misma caja</b>.</li>
       <li><b>Cargar perfil:</b> desde el panel, para recuperarla.</li>
     </ul>
+    <figure class="captura"><a href="img/capturas/es/asistente-6.webp"><img src="img/capturas/es/asistente-6.webp" width="916" height="401" loading="lazy" alt="Paso 6: guardar en el ESP32 y descargar el perfil"></a><figcaption>Paso 6 del asistente. En el panel están los mismos botones.</figcaption></figure>
     <div class="aclara peligro"><b>Un perfil es de un altavoz</b><p>En otro distinto puede sonar mal o dañarlo.</p></div>
   </section>
 
@@ -252,7 +268,7 @@
     <h2 id="piezas-en"><i>1</i>What you need</h2>
     <div class="desliza"><table>
       <tr><th>Part</th><th>What it does and what to look for</th><th>Buy*</th></tr>
-      <tr><td><b>ESP32 DevKit</b>, 30 pins</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack. The one in the build.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, another option with USB-C</td></tr>
+      <tr><td><b>ESP32 DevKit</b>, 30 pins, with USB-C</td><td>Receives Bluetooth and corrects the sound. It must be the <b>classic ESP32</b> (the chip says ESP32-WROOM-32).</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack. The one in the build.<br><a href="https://link.amazon/B0iu53Pv9" rel="sponsored nofollow noopener">Amazon Spain</a>, another option</td></tr>
       <tr><td><b>Screw-terminal adapter</b> for a 30-pin ESP32</td><td>The ESP32 plugs into it and the wires are held by screws, no soldering. It must be <b>30-pin</b>, like the board: there are 38-pin ones too.</td><td></td></tr>
       <tr><td><b>PCM5102A DAC</b>, purple GY-PCM5102 board</td><td>Turns digital sound into the signal the amplifier takes. DAC: digital-to-analog converter. It must have the H1L to H4L bridges on the back.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack</td></tr>
       <tr><td><b>TPA3116D2 amplifier</b></td><td>Drives the speakers. Stereo, powered at 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
@@ -324,7 +340,7 @@
     <ol>
       <li>Connect the supply to the <b>switch</b>, and from the switch take the positive to the amplifier input and to the step-down input. The negative goes straight to both.</li>
       <li><b>Without the ESP32 plugged in</b>, switch on and measure the step-down <b>input</b>: 24 V, with the positive in the right place. Switch off.</li>
-      <li>Connect the step-down's USB-C output to the ESP32. Switch on and measure between <b>VIN and GND</b> on the ESP32: it should be about 5 V (4.76 V in the reference build). Switch off again.</li>
+      <li>Connect the step-down's USB-C output to the ESP32 with a USB-C to USB-C cable. Switch on and measure between <b>VIN and GND</b> on the ESP32: it should be about 5 V (4.76 V in the reference build). Switch off again.</li>
       <li>Run the DAC's jack to the <b>isolator</b>, and the isolator to the amplifier input.</li>
       <li>Connect each speaker to its two terminals: L+ and L− for the left, R+ and R− for the right. Positive to positive on both.</li>
     </ol>
@@ -356,6 +372,7 @@
       <li>Choose the port, usually named CH340 or CP210x.</li>
       <li>If it asks whether to erase the device, answer no when you are only updating.</li>
     </ol>
+    <figure class="captura"><a href="img/capturas/en/instalar.webp"><img src="img/capturas/en/instalar.webp" width="920" height="745" loading="lazy" alt="The Install page, with the «Install on the ESP32» button"></a><figcaption>The Install page.</figcaption></figure>
     <div class="aclara"><b>No port listed?</b><p>It is almost always the cable: some only charge. Try another one.</p></div>
     <div class="aclara"><b>Stuck on "Connecting"?</b><p>Hold the ESP32's BOOT button until it starts.</p></div>
     <div class="hecho"><b>Check</b> that <b>TuneAmp32</b> shows up in your phone's Bluetooth.</div>
@@ -382,11 +399,24 @@
       <li>Connect the ESP32 to the computer over USB. The amplifier stays on its 24 V.</li>
       <li>Place the microphone <b>1 cm from the centre of the cone</b>, held still and not touching it.</li>
       <li>Disconnect the phone's Bluetooth and turn the volume down.</li>
-      <li>Open the <a href="../asistente/">assistant</a> and follow the six steps: it sets the level by itself, measures, proposes corrections and lets you try them.</li>
-      <li>Measure <b>again</b> with the correction on: you will see before and after.</li>
-      <li>Repeat with the other speaker.</li>
+      <li>Open the <a href="../asistente/">assistant</a> and follow its six steps. Here they are:</li>
     </ol>
     <div class="fotos"><figure data-medio="F13"></figure><figure data-medio="V03"></figure><figure data-medio="V01"></figure></div>
+    <h3>Steps 1 and 2: prepare</h3>
+    <p>Name the speaker, say which one it is and its size, and tick the checks. Then the page connects to the ESP32 and leaves it without correction, to measure the speaker as it is.</p>
+    <div class="capturas"><figure class="captura"><a href="img/capturas/en/asistente-1.webp"><img src="img/capturas/en/asistente-1.webp" width="916" height="521" loading="lazy" alt="Step 1: name, channel, size and four ticked boxes"></a><figcaption>Step 1. «Next» turns on when all four are ticked.</figcaption></figure><figure class="captura"><a href="img/capturas/en/asistente-2.webp"><img src="img/capturas/en/asistente-2.webp" width="916" height="379" loading="lazy" alt="Step 2: the ESP32 has no correction"></a><figcaption>Step 2. Nothing is saved yet.</figcaption></figure></div>
+    <h3>Step 3: measure</h3>
+    <p>Choose the microphone, press <b>Set the level</b> and then <b>Measure</b>. Sweeps from bass to treble play for just over a minute. Do not touch anything until it ends.</p>
+    <figure class="captura"><a href="img/capturas/en/asistente-3.webp"><img src="img/capturas/en/asistente-3.webp" width="916" height="655" loading="lazy" alt="Step 3: microphone, level and the Measure button"></a></figure>
+    <h3>Step 4: choose and try</h3>
+    <p>The top line tells you in one sentence what your speaker does. Below, several corrections; the star marks the recommended one.</p>
+    <figure class="captura"><a href="img/capturas/en/asistente-4.webp"><img src="img/capturas/en/asistente-4.webp" width="916" height="1109" loading="lazy" alt="Step 4: four options and the graph with the measurement, the correction and the prediction"></a><figcaption>A real measurement of the teardrop JVC.</figcaption></figure>
+    <div class="aclara"><b>How to read the graph</b><p>Blue: how your speaker sounds now. Orange: how it will sound. Green: what the correction does. The flatter the orange line between 100 and 1000 Hz, the better. It always drops on the left: no speaker goes down forever.</p></div>
+    <div class="aclara"><b>Why not always pick +9 dB?</b><p>Because it needs far more power and moves the cone more. If the bass sounds dirty when you turn it up, go down to +6 or +3.</p></div>
+    <h3>Step 5: check</h3>
+    <p>With the correction on and the microphone in the same place, measure again. This is the proof that it really works.</p>
+    <figure class="captura"><a href="img/capturas/en/asistente-5.webp"><img src="img/capturas/en/asistente-5.webp" width="916" height="816" loading="lazy" alt="Step 5: the correction works, with the before and after curves"></a><figcaption>Green (after) follows the dashed line (the prediction).</figcaption></figure>
+    <p>Step 6, saving, is in <a href="#guardar-en">chapter 10</a>. Then repeat with the other speaker.</p>
     <div class="aclara"><b>Why so close</b><p>At 1 cm the microphone hears the speaker and almost none of the room. Further away, you measure the room's echoes.</p></div>
     <div class="aclara"><b>The mic goes on the speaker that plays</b><p>It is the easiest mistake. If you choose "right", the microphone goes on the right one.</p></div>
     <div class="aclara"><b>What it corrects and what it does not</b><p>This measurement covers bass and mid-bass. Treble stays as it is. More in <a href="../ayuda/">How it works</a>.</p></div>
@@ -400,6 +430,7 @@
       <li>Not enough bass? Raise the <b>boost</b> one dB at a time and keep the <b>high-pass</b>.</li>
       <li>Headroom warning? Lower the <b>pre-gain</b>.</li>
     </ul>
+    <figure class="captura"><a href="img/capturas/en/panel.webp"><img src="img/capturas/en/panel.webp" width="920" height="1557" loading="lazy" alt="The panel with the curve, the meters and the controls"></a><figcaption>The panel with the JVC example loaded.</figcaption></figure>
     <div class="aclara"><b>The "?" on each control</b><p>It explains what it does and where to start.</p></div>
   </section>
 
@@ -410,6 +441,7 @@
       <li><b>Download profile:</b> a file with your correction, as a backup or for someone with the <b>same speaker in the same box</b>.</li>
       <li><b>Load profile:</b> from the panel, to bring it back.</li>
     </ul>
+    <figure class="captura"><a href="img/capturas/en/asistente-6.webp"><img src="img/capturas/en/asistente-6.webp" width="916" height="379" loading="lazy" alt="Step 6: save to the ESP32 and download the profile"></a><figcaption>Step 6 of the assistant. The panel has the same buttons.</figcaption></figure>
     <div class="aclara peligro"><b>A profile belongs to one speaker</b><p>On a different one it may sound bad or cause damage.</p></div>
   </section>
 

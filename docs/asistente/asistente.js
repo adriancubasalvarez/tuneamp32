@@ -51,7 +51,7 @@ const T = {
     manualNota: "Si prefieres medir con medidas\\medir.py, pulsa «Soltar el puerto», ejecuta los comandos en PowerShell (en la carpeta de TuneAmp32) y carga aquí el WAV.",
     soltar: "Soltar el puerto USB", nivel: "Nivel de la señal (dBFS)", copiar: "Copiar", copiado: "Copiado",
     dondeWav: (n) => `Está en la carpeta medidas\\grabaciones de TuneAmp32, con el nombre ${n}.wav`,
-    archivo: "Grabación (WAV)", falta3: "Carga la grabación de la medida.",
+    archivo: "Grabación (WAV)", falta3: "Mide el altavoz para seguir.",
     cargandoPython: "Preparando el análisis (la primera vez descarga unos 15 MB)…", cargandoNumpy: "Cargando numpy…",
     analizando: "Analizando (unos segundos)…", hecho: (s) => `Analizada en ${s} s.`, malWav: "No se ha podido analizar",
     p4: "4. Elige la corrección y pruébala",
@@ -70,7 +70,7 @@ const T = {
     falta4: "Prueba una opción y déjala cargada en el ESP32.",
     p5: "5. Comprueba que funciona",
     p5Intro: "Desconecta otra vez el Bluetooth del móvil, deja el micrófono y el volumen como estaban y mide de nuevo, ahora con la corrección puesta.",
-    falta5: "Carga la grabación de la verificación.",
+    falta5: "Vuelve a medir para comprobarlo.",
     p6: "6. Guárdala",
     p6Intro: "Si te gusta cómo suena, guárdala en el ESP32: se mantendrá al apagarlo. Descarga también el perfil para guardarlo o compartirlo.",
     guardar: "Guardar en el ESP32", bajar: "Descargar perfil",
@@ -128,7 +128,7 @@ const T = {
     manualNota: "If you prefer medidas\\medir.py, press «Release the port», run the commands in PowerShell (in the TuneAmp32 folder) and load the WAV here.",
     soltar: "Release the USB port", nivel: "Signal level (dBFS)", copiar: "Copy", copiado: "Copied",
     dondeWav: (n) => `It is in the medidas\\grabaciones folder of TuneAmp32, named ${n}.wav`,
-    archivo: "Recording (WAV)", falta3: "Load the measurement recording.",
+    archivo: "Recording (WAV)", falta3: "Measure the speaker to continue.",
     cargandoPython: "Preparing the analysis (about 15 MB the first time)…", cargandoNumpy: "Loading numpy…",
     analizando: "Analyzing (a few seconds)…", hecho: (s) => `Analyzed in ${s} s.`, malWav: "Could not analyze",
     p4: "4. Choose the correction and try it",
@@ -147,7 +147,7 @@ const T = {
     falta4: "Try an option and leave it loaded in the ESP32.",
     p5: "5. Check that it works",
     p5Intro: "Disconnect the phone's Bluetooth again, leave the microphone and volume as they were and measure again, now with the correction on.",
-    falta5: "Load the verification recording.",
+    falta5: "Measure again to check it.",
     p6: "6. Save it",
     p6Intro: "If you like how it sounds, save it to the ESP32: it is kept when powered off. Also download the profile to keep or share it.",
     guardar: "Save to ESP32", bajar: "Download profile",
@@ -387,7 +387,7 @@ function grafica(svgId, leyendaId, F, curvas, fminGris) {
   }
   s += `<text x="${(W + M.i) / 2}" y="${H - 3}" text-anchor="middle">Hz</text><text x="4" y="${M.a + 4}">dB</text>`;
   for (const c of curvas) {
-    const pts = F.map((f, i) => `${x(f).toFixed(1)},${y(c.v[i]).toFixed(1)}`).join(" ");
+    const pts = F.flatMap((f, i) => f <= 2000 ? [`${x(f).toFixed(1)},${y(c.v[i]).toFixed(1)}`] : []).join(" ");   // la gráfica acaba en 2 kHz
     s += `<polyline points="${pts}" fill="none" stroke="var(${c.c})" stroke-width="2" stroke-linejoin="round"${c.raya ? ' stroke-dasharray="6 4"' : ""}/>`;
   }
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);

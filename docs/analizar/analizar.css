@@ -12,7 +12,7 @@ h1 { font-size: 18px; }
 .avisos { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .avisos li { border-left: 3px solid var(--critico); padding: 4px 10px; font-size: 14px; }
 .avisos li.bien { border-left-color: var(--s3); }
-.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0 6px; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0 6px; }
 .opcion { display: grid; gap: 4px; text-align: left; border: 1px solid var(--eje); border-radius: 10px;
   padding: 10px 12px; background: var(--sup); color: var(--tinta); cursor: pointer; font-size: 13px; }
 .opcion b { font-size: 15px; } .opcion .gris { color: var(--tinta2); }
