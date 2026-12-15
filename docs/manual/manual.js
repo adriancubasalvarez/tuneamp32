@@ -21,6 +21,10 @@ function medio(fig) {
   if (!m || (!m.listo && !borrador)) { fig.hidden = true; return; }
   fig.hidden = false;
   const texto = es ? m.es : m.en;
+  // En la lista de piezas la foto es una miniatura: sin pie, y se abre entera al pulsarla
+  const mini = !!fig.closest("table");
+  if (mini) fig.classList.add("mini");
+  if (mini && !m.listo) { fig.classList.add("falta"); fig.title = m.toma; fig.textContent = id; return; }
   if (!m.listo) {
     fig.classList.add("falta");
     const b = document.createElement("b"), p = document.createElement("p");
@@ -41,6 +45,11 @@ function medio(fig) {
   if (m.tipo === "video") { e.controls = true; e.preload = "metadata"; e.playsInline = true; } else { e.loading = "lazy"; e.alt = texto; }
   if (m.ancho) { e.width = m.ancho; e.height = m.alto; }
   e.src = ruta;
+  if (mini) {
+    const a = document.createElement("a");
+    a.href = ruta; a.append(e); fig.append(a);
+    return;
+  }
   const c = document.createElement("figcaption");
   c.textContent = texto;
   fig.append(e, c);

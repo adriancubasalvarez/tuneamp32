@@ -37,6 +37,7 @@ CARPETAS = (ORIGINALES, MEDIOS / "2 EDICION VIDEO", MEDIOS / "3 PUBLICACIONES")
 
 FOTOS, VIDEOS = {".jpg", ".jpeg", ".png", ".webp"}, {".mp4", ".mov", ".m4v"}
 LADO_MAX = 1600            # píxeles del lado largo de la foto publicada
+LADO_PIEZA = 900           # las de la lista de piezas (P01, P02...) se ven en pequeño
 VIDEO_MAX_MB = 20          # más grande que esto, mejor en YouTube
 
 
@@ -65,7 +66,8 @@ def foto(origen, codigo):
     from PIL import Image, ImageOps
     with Image.open(origen) as im:
         im = ImageOps.exif_transpose(im).convert("RGB")     # derecha, aunque el móvil la guarde girada
-        im.thumbnail((LADO_MAX, LADO_MAX), Image.LANCZOS)
+        lado = LADO_PIEZA if codigo.startswith("P") else LADO_MAX
+        im.thumbnail((lado, lado), Image.LANCZOS)
         limpia = Image.new("RGB", im.size)                  # imagen nueva: sin ningún dato oculto
         limpia.paste(im)
     destino = DESTINO / f"{codigo}.jpg"
@@ -99,10 +101,10 @@ def escribir_lista(fichas):
            "Guarda cada uno en `1 ORIGINALES` con su código al principio del nombre y ejecuta:", "",
            "```powershell", "python D:\\TUNEAMP32\\herramientas\\medios.py", "```", "",
            "Fotos en horizontal, con buena luz y sin nada personal a la vista (pantallas, papeles, gente).", ""]
-    for tipo, titulo in (("foto", "Fotos"), ("video", "Vídeos")):
+    for letra, titulo in (("P", "Fotos de las piezas (cuadradas, fondo claro y liso)"), ("F", "Fotos"), ("V", "Vídeos")):
         lin += [f"## {titulo}", ""]
         for k, m in fichas.items():
-            if m["tipo"] == tipo:
+            if k.startswith(letra):
                 lin.append(f"- [{'x' if m['listo'] else ' '}] **{k}** · {m['capitulo']}. {m['toma']}")
         lin.append("")
     (MEDIOS / "LISTA.md").write_text("\n".join(lin), encoding="utf-8")

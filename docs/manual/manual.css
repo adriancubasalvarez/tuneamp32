@@ -44,6 +44,8 @@ svg.plano text.claro { fill: #fff; } svg.plano text.claro.mini { fill: #e6e0ea; 
 .medio figcaption { font-size: 13px; color: var(--tinta2); margin-top: 6px; }
 .medio.falta { border: 2px dashed var(--ambar); border-radius: 12px; padding: 14px; background: var(--brillo); font-size: 13px; }
 .medio.falta b { color: var(--ambar); } .medio.falta p { margin: 4px 0 0; }
+.medio.mini { width: 96px; margin: 2px 0 8px; } .medio.mini img { aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.medio.mini.falta { height: 40px; padding: 0; display: grid; place-items: center; color: var(--ambar); font-weight: 700; }
 .pendiente { display: none; } .borrador .pendiente { display: block; border: 2px dashed var(--critico); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
 .borrador .pendiente::before { content: "PENDIENTE DE ADRIÁN · "; font-weight: 700; color: var(--critico); }
 
