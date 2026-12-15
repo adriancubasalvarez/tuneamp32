@@ -25,8 +25,8 @@ const DIBUJOS = {
   // ---------------------------------------------------------- vista general
   general(es) {
     const L = es
-      ? { m: "Móvil", b: "Bluetooth", e: "ESP32", e2: "corrige el sonido", d: "DAC", d2: "PCM5102A", a: "Aislador", a2: "de masa", p: "Amplificador", p2: "TPA3116D2", al: "Altavoces", f: "Fuente 24 V", i: "Interruptor", r: "Reductor", r2: "salida USB-C 5 V", tit: "Vista general: recorrido del sonido y de la corriente", s: "Sonido", c: "Corriente" }
-      : { m: "Phone", b: "Bluetooth", e: "ESP32", e2: "corrects the sound", d: "DAC", d2: "PCM5102A", a: "Ground loop", a2: "isolator", p: "Amplifier", p2: "TPA3116D2", al: "Speakers", f: "24 V supply", i: "Switch", r: "Step-down", r2: "USB-C output, 5 V", tit: "Overview: the path of sound and power", s: "Sound", c: "Power" };
+      ? { m: "Móvil", b: "Bluetooth", e: "ESP32", e2: "corrige el sonido", d: "DAC", d2: "PCM5102A", a: "Aislador", a2: "de masa", p: "Amplificador", p2: "TPA3116D2", al: "Altavoces", f: "Fuente 24 V", i: "Interruptor", r: "Reductor", r2: "salida USB-C 5 V", tit: "Vista general: recorrido del sonido y de la corriente", s: "Sonido", c: "Corriente", u: "Cable USB-C · 5 V" }
+      : { m: "Phone", b: "Bluetooth", e: "ESP32", e2: "corrects the sound", d: "DAC", d2: "PCM5102A", a: "Ground loop", a2: "isolator", p: "Amplifier", p2: "TPA3116D2", al: "Speakers", f: "24 V supply", i: "Switch", r: "Step-down", r2: "USB-C output, 5 V", tit: "Overview: the path of sound and power", s: "Sound", c: "Power", u: "USB-C cable · 5 V" };
     let s = t(20, 26, L.s, "seccion", "start") + t(20, 222, L.c, "seccion", "start");
     s += bloque(20, 50, 90, 60, L.m) + bloque(160, 50, 130, 60, L.e, L.e2, "#fbe6c4") + bloque(330, 50, 90, 60, L.d, L.d2) +
          bloque(460, 50, 100, 60, L.a, L.a2) + bloque(600, 50, 120, 60, L.p, L.p2) + bloque(760, 50, 90, 60, L.al);
@@ -39,8 +39,9 @@ const DIBUJOS = {
     s += cable([[310, 267], [310, 322], [645, 322], [645, 112]], C.vin) + cable([[130, 267], [180, 267]], C.vin) + cable([[290, 267], [330, 267]], C.vin) + punto(310, 267, C.vin, 5);
     s += cable([[75, 294], [75, 344], [680, 344], [680, 112]], C.gnd) + cable([[395, 344], [395, 294]], C.gnd) + punto(395, 344, C.gnd, 5);
     s += t(155, 258, "+", "fuerte") + t(87, 314, "−", "fuerte", "start") + t(530, 314, "+24 V", "peque") + t(530, 363, "GND", "peque");
-    // Reductor → ESP32: un solo cable USB-C con los dos hilos dentro
-    s += cable([[385, 240], [385, 186], [205, 186], [205, 112]], C.vin) + cable([[400, 240], [400, 173], [220, 173], [220, 112]], C.gnd) + t(300, 206, "USB-C: 5 V + GND", "peque");
+    // Reductor → ESP32: un cable USB-C normal, con un conector en cada punta
+    const clavija = (x, y) => `<rect x="${x - 9}" y="${y}" width="18" height="15" rx="4" fill="#3a3835"/>`;
+    s += cable([[395, 226], [395, 182], [212, 182], [212, 126]], "#6d6a63", 7) + clavija(395, 225) + clavija(212, 110) + t(303, 204, L.u, "peque");
     return svg(870, 374, L.tit, s);
   },
 

@@ -31,5 +31,6 @@
   "P11": {"tipo": "foto", "capitulo": "1. Qué necesitas (miniatura)", "es": "Tornillos de rosca en chapa", "en": "Self-tapping screws", "toma": "Cuatro tornillos de los que usaste, junto a una regla: así sale también la medida.", "listo": false},
   "P12": {"tipo": "foto", "capitulo": "1. Qué necesitas (miniatura)", "es": "Conectores RCA", "en": "RCA connectors", "toma": "Una pareja de hembras de panel y una de machos.", "listo": false},
   "P13": {"tipo": "foto", "capitulo": "1. Qué necesitas (miniatura)", "es": "Micrófono inalámbrico con receptor USB", "en": "Wireless microphone with USB receiver", "toma": "El DJI Mic con su receptor USB.", "listo": false},
-  "P14": {"tipo": "foto", "capitulo": "1. Qué necesitas (miniatura)", "es": "Herramientas", "en": "Tools", "toma": "Soldador, estaño, polímetro, cable de colores y cable USB de datos, juntos.", "listo": false}
+  "P14": {"tipo": "foto", "capitulo": "1. Qué necesitas (miniatura)", "es": "Herramientas", "en": "Tools", "toma": "Soldador, estaño, polímetro, cable de colores y cable USB de datos, juntos.", "listo": false},
+  "P15": {"tipo": "foto", "capitulo": "1. Qué necesitas (miniatura)", "es": "Espuma reticulada para el relleno", "en": "Reticulated foam for the stuffing", "toma": "Una plancha de la espuma, con un trozo cortado al lado como el que va dentro de la gota.", "listo": false}
 }
