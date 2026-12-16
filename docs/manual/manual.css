@@ -1,7 +1,9 @@
 main { max-width: 860px; }
 article { display: grid; gap: 18px; min-width: 0; } article > * { min-width: 0; margin: 0; }
 .manual h1 { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
-.manual h2 { font-size: 24px; scroll-margin-top: 80px; display: flex; gap: 12px; align-items: baseline; }
+/* La barra de arriba es fija: todo lo que se enlaza deja hueco para ella */
+.manual [id] { scroll-margin-top: 120px; }
+.manual h2 { font-size: 24px; display: flex; gap: 12px; align-items: baseline; }
 .manual h2 i { font-style: normal; color: var(--ambar); font-size: 16px; min-width: 22px; }
 .manual h3 { font-size: 17px; margin: 18px 0 0; font-weight: 600; }
 .capitulo { border-top: 1px solid var(--malla); padding-top: 24px; display: grid; gap: 12px; }
