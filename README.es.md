@@ -8,7 +8,7 @@ Amplificador Bluetooth con ESP32 que **se afina a tus altavoces**: medir con un 
 
 > **Para cualquier altavoz.** De fábrica TuneAmp32 **no corrige nada** (solo −1 dB de ganancia y un limitador). Tampoco lleva paso alto: **empieza con el volumen bajo**, sobre todo con altavoces pequeños. Los ajustes guardados con una versión anterior mandan sobre los de fábrica: manda `fabrica` y luego `guardar`.
 >
-> **Ejemplo 1:** [JVC CS-J520X en altavoz de gota](docs/perfiles/jvc_cs-j520x_gota.json), de Adrián. Úsalo solo con ese altavoz.
+> **Ejemplo 1:** [JVC CS-J520X en altavoz de gota](docs/perfiles/jvc_cs-j520x_gota.json), diseño mío. Úsalo solo con ese altavoz.
 
 | Carpeta | Contenido |
 |---|---|
@@ -31,7 +31,7 @@ Amplificador Bluetooth con ESP32 que **se afina a tus altavoces**: medir con un 
 
 ## Dónde comprar
 
-Lo que lleva el montaje de referencia, en Amazon España:
+Lo que yo he usado, en Amazon España:
 
 | Pieza | Enlace |
 |---|---|

@@ -8,7 +8,7 @@ An ESP32 Bluetooth amplifier that **tunes itself to your speakers**: measure wit
 
 > **For any speaker.** From the factory TuneAmp32 applies **no correction** (only −1 dB of gain and a limiter). There is no high-pass either, so **start with the volume low**, especially with small speakers. Saved settings from an older version take priority: send `fabrica` and then `guardar`.
 >
-> **Example 1:** [JVC CS-J520X in a teardrop pod](docs/perfiles/jvc_cs-j520x_gota.json), by Adrián. Use it only with that speaker.
+> **Example 1:** [JVC CS-J520X in a teardrop pod](docs/perfiles/jvc_cs-j520x_gota.json), my own design. Use it only with that speaker.
 
 | Folder | Contents |
 |---|---|
@@ -31,7 +31,7 @@ New here? Read [How it works](docs/ayuda/index.html) (open it in your browser).
 
 ## Where to buy
 
-What the reference build uses, on Amazon Spain:
+What I used, on Amazon Spain:
 
 | Part | Link |
 |---|---|
