@@ -38,7 +38,7 @@ Lo que lleva el montaje de referencia, en Amazon España:
 | ESP32 DevKit (ESP32-WROOM-32) | [3 unidades, 30 pines](https://link.amazon/B0aVPrJdO) · [otra opción](https://link.amazon/B0iu53Pv9) |
 | DAC PCM5102A (GY-PCM5102) | [3 unidades](https://link.amazon/B0hKIhCR8) |
 | Amplificador TPA3116D2 | [2 × 120 W](https://link.amazon/B040DFoto) |
-| Fuente de 24 V | [3 A](https://link.amazon/B01PkgWul) |
+| Fuente de 24 V | [3 A](https://link.amazon/B01PkgWul) (en el montaje hay una de 2 A) |
 | Reductor a USB-C (carga rápida, 8–32 V) | [65 W](https://link.amazon/B08x0eQ69) |
 | Altavoces JVC CS-J520X (ejemplo 1) | [13 cm](https://link.amazon/B0ermaQqD) |
 | Conectores RCA (opcional) | [hembras de panel](https://link.amazon/B05jhXfXC) · [machos sin soldar](https://link.amazon/B02mn358C) |
