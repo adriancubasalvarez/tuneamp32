@@ -116,6 +116,18 @@ Valores de fábrica del DSP (medidos para las cápsulas JVC CS-J520X): ganancia 
 
 Orden sugerido: R1 → R4 → R3 → R6 → R7, con R2 en paralelo.
 
+## Ideas para el futuro (sin empezar)
+
+**TuneAmp32 versión 2: una placa (PCB) que junte los módulos.** Apuntada el 16-dic-2026. Para después de terminar esta versión, con su manual y su vídeo.
+
+1. **Placa base:** se enchufan en ella el ESP32, el DAC y el reductor, con los conectores en su sitio. Vale el firmware actual. Es el primer paso.
+2. **Placa integrada:** módulo ESP32 soldado y amplificador digital con entrada I2S (tipo TAS5805M). Sobran el DAC y el cable de audio, y probablemente el aislador. Hay que adaptar el firmware y volver a medir.
+
+- El chip tiene que ser el ESP32 original: el ESP32-S3 no admite el Bluetooth de música (A2DP).
+- Antes de diseñar la integrada, probar el firmware en una placa ya hecha con el ESP32 original, como la [Louder-ESP32](https://tindie.com/products/sonocotta/louder-esp32).
+- Elegir el amplificador según la potencia que pidan los altavoces: el TAS5805M da unos 2 × 23 W a 8 Ω.
+- Venderla exigiría el marcado CE; publicar el diseño es más sencillo.
+
 ## Cómo empezar
 
 Primera respuesta esperada de Claude Code: hacerme las 4 decisiones pendientes y proponer el detalle de **R1**, sin tocar nada todavía.
