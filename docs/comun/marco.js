@@ -28,6 +28,14 @@
     <path d="M6 23 C9 23 10 12 13 11 C15.5 10.3 16 16 18 16 H26" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M6 23 C8.5 21 10 16 14 16 H26" fill="none" stroke="var(--ambar)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
+  // Los enlaces a otras webs se abren en otra pestaña, también los que se crean más tarde
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest?.("a[href]");
+    if (!a || !/^https?:$/.test(a.protocol) || a.origin === location.origin) return;
+    a.target = "_blank";
+    a.relList.add("noopener");
+  }, true);
+
   function montar() {
     const cab = document.querySelector("header");
     if (!cab) return;
