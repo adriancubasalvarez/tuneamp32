@@ -19,6 +19,15 @@ const DIBUJO = {
   foto: '<path d="M8 20h10l4-7h20l4 7h10a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z"/><circle cx="32" cy="36" r="10"/><circle cx="32" cy="36" r="4"/><path d="M50 28h2"/>',
   video: '<rect x="5" y="14" width="54" height="38" rx="6"/><path d="M27 25v16l13-8z"/>',
 };
+// Cada vídeo se pide al acercarse: si no, los de los dos idiomas a la vez dejan a las fotos sin conexión
+const cercanos = new IntersectionObserver(vistos => {
+  for (const { isIntersecting, target: v } of vistos) {
+    if (!isIntersecting) continue;
+    cercanos.unobserve(v);
+    v.preload = "metadata"; v.src = v.dataset.src;
+  }
+}, { rootMargin: "600px" });
+
 function espera(m, es) {
   const c = document.createElement("div");
   c.className = "cartel";
@@ -62,9 +71,9 @@ function medio(fig) {
   }
   const ruta = `img/${m.archivo}?v=${m.version ?? 1}`;
   const e = document.createElement(m.tipo === "video" ? "video" : "img");
-  if (m.tipo === "video") { e.controls = true; e.preload = "metadata"; e.playsInline = true; } else { e.loading = "lazy"; e.alt = texto; }
+  if (m.tipo === "video") { e.controls = true; e.playsInline = true; } else { e.loading = "lazy"; e.alt = texto; }
   if (m.ancho) { e.width = m.ancho; e.height = m.alto; }
-  e.src = ruta;
+  if (m.tipo === "video") { e.preload = "none"; e.dataset.src = ruta; cercanos.observe(e); } else e.src = ruta;
   if (m.tipo === "video") fig.append(e);
   else {
     const a = document.createElement("a");
