@@ -1,8 +1,8 @@
 # Resultados / Results
 
-Medidas reales de los JVC CS-J520X en su gota, con el micrófono a 1 cm del cono. **F3** es la frecuencia donde el grave ha caído 3 dB: cuanto más baja, más grave. El micrófono no está calibrado: sirven para comparar, no como valores absolutos.
+Medidas reales de los JVC CS-J520X en su gota, con el micrófono a 1 cm del cono y el protector de pelo puesto. **F3** es la frecuencia donde el grave ha caído 3 dB: cuanto más baja, más grave. El micrófono no está calibrado: sirven para comparar, no como valores absolutos.
 
-*Real measurements of the JVC CS-J520X in their teardrop, 1 cm from the cone. **F3** is where the bass has dropped 3 dB: lower means deeper bass. The microphone is not calibrated, so use them to compare, not as absolute values.*
+*Real measurements of the JVC CS-J520X in their teardrop, 1 cm from the cone with the furry windscreen on. **F3** is where the bass has dropped 3 dB: lower means deeper bass. The microphone is not calibrated, so use them to compare, not as absolute values.*
 
 | Carpeta | Qué es / What it is | F3 |
 |---|---|---|
