@@ -35,7 +35,8 @@ Lo que lleva el montaje de referencia, en Amazon España:
 
 | Pieza | Enlace |
 |---|---|
-| ESP32 DevKit (ESP32-WROOM-32) | [3 unidades, 30 pines](https://link.amazon/B0aVPrJdO) · [otra opción](https://link.amazon/B0iu53Pv9) |
+| ESP32 DevKit (ESP32-WROOM-32) | [2 unidades](https://link.amazon/B0iu53Pv9) |
+| Adaptador con bornas para el ESP32, 30 pines | [3 unidades](https://link.amazon/B0aVPrJdO) (solo los adaptadores, sin ESP32) |
 | DAC PCM5102A (GY-PCM5102) | [3 unidades](https://link.amazon/B0hKIhCR8) |
 | Amplificador TPA3116D2 | [2 × 120 W](https://link.amazon/B040DFoto) |
 | Fuente de 24 V | [3 A](https://link.amazon/B01PkgWul) (en el montaje hay una de 2 A) |
