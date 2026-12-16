@@ -48,7 +48,7 @@
       <tr><td><figure data-medio="P02"></figure><b>Adaptador con bornas</b> para ESP32 de 30 pines</td><td>El ESP32 se encaja encima y los cables se aprietan con tornillo, sin soldar. Tiene que ser <b>de 30 pines</b>, como la placa: también los hay de 38.</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon España</a>, 3 adaptadores. El título habla de placas ESP32, pero son solo los adaptadores.</td></tr>
       <tr><td><figure data-medio="P03"></figure><b>DAC PCM5102A</b>, placa morada GY-PCM5102</td><td>Convierte el sonido digital en la señal que entra al amplificador. DAC: conversor de digital a analógico. Tiene que llevar los puentes H1L a H4L por detrás.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon España</a>, 3 unidades</td></tr>
       <tr><td><figure data-medio="P04"></figure><b>Amplificador TPA3116D2</b></td><td>Mueve los altavoces. Estéreo, alimentado a 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
-      <tr><td><figure data-medio="P05"></figure><b>Fuente de 24 V</b></td><td>De 2 A o más. La de la foto es de 2 A.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon España</a>, de 3 A</td></tr>
+      <tr><td><figure data-medio="P05"></figure><b>Fuente de 24 V</b></td><td>De corriente continua y de 2 A o más. La de la foto es de 2 A. También vale una de menos voltios, <b>desde 12 V</b>, como la de 19 V de un portátil: todo se conecta igual, pero suena menos fuerte. <b>Nunca más de 24 V</b>, y comprueba que el positivo está en el centro de la clavija.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon España</a>, de 3 A</td></tr>
       <tr><td><figure data-medio="P06"></figure><b>Reductor con salida USB-C</b></td><td>Saca de los 24 V los 5 V del ESP32. El del montaje de referencia es un módulo de carga rápida para móvil, con entrada de 8 a 32 V. Hace falta también un cable corto de USB-C a USB-C.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon España</a></td></tr>
       <tr><td><figure data-medio="P07"></figure><b>Interruptor</b></td><td>Corta la corriente de todo a la vez. Va en el cable positivo de 24 V. Tiene que admitir <b>24 V en continua</b> y la corriente de tu fuente: 3 A si es de 3 A. El de la foto es el del montaje de referencia y solo lleva marcada corriente alterna: para el tuyo, busca uno que indique continua (DC). Si el tuyo tiene <b>tres patillas</b>, como este, una es de la luz: con el polímetro y sin corriente, busca las dos que se unen al encenderlo y usa esas.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon España</a>, de 2 patillas</td></tr>
       <tr><td><figure data-medio="P16"></figure><b>Conector de 24 V</b> para la caja</td><td>Hembra de panel donde se enchufa la fuente. Tiene que ser de la misma medida que la clavija de tu fuente.</td><td></td></tr>
@@ -96,7 +96,7 @@
 
   <section class="capitulo">
     <h2 id="cables-es"><i>3</i>Conectar el ESP32 con el DAC</h2>
-    <p>Son cinco cables. Los colores son los del montaje de referencia: puedes usar otros, pero apúntalos. Por el lado del ESP32 van a las bornas del adaptador; por el del DAC, soldados a sus pines.</p>
+    <p>Son cinco cables. Los colores son los de los cables que venían con el DAC. Puedes usar otros: lo que importa es respetar qué pin va con cuál. Por el lado del ESP32 van a las bornas del adaptador; por el del DAC, soldados a sus pines.</p>
     <div class="esquema" data-esquema="cables"></div>
     <div class="desliza"><table>
       <tr><th>Color</th><th>DAC</th><th>ESP32</th><th>Qué lleva</th></tr>
@@ -120,7 +120,7 @@
     <div class="esquema" data-esquema="amplificador"></div>
     <ol>
       <li>Conecta la fuente al <b>interruptor</b>, y del interruptor lleva el positivo a la entrada del amplificador y a la del reductor. El negativo va directo a los dos.</li>
-      <li><b>Sin enchufar el ESP32</b>, enciende y mide la <b>entrada</b> del reductor: 24 V y con el positivo en su sitio. Apaga.</li>
+      <li><b>Sin enchufar el ESP32</b>, enciende y mide la <b>entrada</b> del reductor: 24 V (o los de tu fuente) y con el positivo en su sitio. Apaga.</li>
       <li>Conecta la salida USB-C del reductor al ESP32, con un cable de USB-C a USB-C. Enciende y mide entre <b>VIN y GND</b> del ESP32: deben ser unos 5 V (en el montaje de referencia, 4,76 V). Apaga otra vez.</li>
       <li>Une el DAC y el <b>aislador</b> con el cable de <b>jack a jack</b>. Del aislador al conector blanco del amplificador va el otro cable, el que se explica más abajo.</li>
       <li>Conecta cada altavoz a sus dos bornas: L+ y L− el izquierdo, R+ y R− el derecho. El positivo con el positivo en los dos.</li>
@@ -305,7 +305,7 @@
       <tr><td><figure data-medio="P02"></figure><b>Screw-terminal adapter</b> for a 30-pin ESP32</td><td>The ESP32 plugs into it and the wires are held by screws, no soldering. It must be <b>30-pin</b>, like the board: there are 38-pin ones too.</td><td><a href="https://link.amazon/B0aVPrJdO" rel="sponsored nofollow noopener">Amazon Spain</a>, 3 adapters. The title mentions ESP32 boards, but you only get the adapters.</td></tr>
       <tr><td><figure data-medio="P03"></figure><b>PCM5102A DAC</b>, purple GY-PCM5102 board</td><td>Turns digital sound into the signal the amplifier takes. DAC: digital-to-analog converter. It must have the H1L to H4L bridges on the back.</td><td><a href="https://link.amazon/B0hKIhCR8" rel="sponsored nofollow noopener">Amazon Spain</a>, 3-pack</td></tr>
       <tr><td><figure data-medio="P04"></figure><b>TPA3116D2 amplifier</b></td><td>Drives the speakers. Stereo, powered at 24 V.</td><td><a href="https://link.amazon/B040DFoto" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
-      <tr><td><figure data-medio="P05"></figure><b>24 V power supply</b></td><td>2 A or more. The one in the photo is 2 A.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon Spain</a>, 3 A</td></tr>
+      <tr><td><figure data-medio="P05"></figure><b>24 V power supply</b></td><td>DC, 2 A or more. The one in the photo is 2 A. A lower voltage also works, <b>from 12 V up</b>, such as a 19 V laptop supply: everything connects the same way, but it plays less loud. <b>Never more than 24 V</b>, and check that the positive is in the centre of the plug.</td><td><a href="https://link.amazon/B01PkgWul" rel="sponsored nofollow noopener">Amazon Spain</a>, 3 A</td></tr>
       <tr><td><figure data-medio="P06"></figure><b>Step-down with a USB-C output</b></td><td>Makes the ESP32's 5 V from the 24 V. The reference build uses a phone fast-charging module with an 8 to 32 V input. You also need a short USB-C to USB-C cable.</td><td><a href="https://link.amazon/B08x0eQ69" rel="sponsored nofollow noopener">Amazon Spain</a></td></tr>
       <tr><td><figure data-medio="P07"></figure><b>Switch</b></td><td>Cuts the power to everything at once. It goes in the positive 24 V wire. It must be rated for <b>24 V DC</b> and for your supply's current: 3 A for a 3 A supply. The one in the photo is from the reference build and is only marked for AC: for yours, look for one marked for DC. If yours has <b>three pins</b>, like this one, one of them is for the light: with the multimeter and no power, find the two that connect when you switch it on, and use those.</td><td><a href="https://link.amazon/B00n46Ixj" rel="sponsored nofollow noopener">Amazon Spain</a>, 2-pin</td></tr>
       <tr><td><figure data-medio="P16"></figure><b>24 V socket</b> for the box</td><td>Panel socket the supply plugs into. It must be the same size as your supply's plug.</td><td></td></tr>
@@ -353,7 +353,7 @@
 
   <section class="capitulo">
     <h2 id="cables-en"><i>3</i>Connect the ESP32 to the DAC</h2>
-    <p>Five wires. The colours are those of the reference build: you can use others, but write them down. On the ESP32 side they go to the adapter's screw terminals; on the DAC side, soldered to its pins.</p>
+    <p>Five wires. The colours are those of the wires that came with the DAC. You can use others: what matters is which pin goes to which. On the ESP32 side they go to the adapter's screw terminals; on the DAC side, soldered to its pins.</p>
     <div class="esquema" data-esquema="cables"></div>
     <div class="desliza"><table>
       <tr><th>Colour</th><th>DAC</th><th>ESP32</th><th>What it carries</th></tr>
@@ -377,7 +377,7 @@
     <div class="esquema" data-esquema="amplificador"></div>
     <ol>
       <li>Connect the supply to the <b>switch</b>, and from the switch take the positive to the amplifier input and to the step-down input. The negative goes straight to both.</li>
-      <li><b>Without the ESP32 plugged in</b>, switch on and measure the step-down <b>input</b>: 24 V, with the positive in the right place. Switch off.</li>
+      <li><b>Without the ESP32 plugged in</b>, switch on and measure the step-down <b>input</b>: 24 V (or your supply's voltage), with the positive in the right place. Switch off.</li>
       <li>Connect the step-down's USB-C output to the ESP32 with a USB-C to USB-C cable. Switch on and measure between <b>VIN and GND</b> on the ESP32: it should be about 5 V (4.76 V in the reference build). Switch off again.</li>
       <li>Join the DAC and the <b>isolator</b> with the <b>jack-to-jack</b> cable. The other cable, explained below, goes from the isolator to the amplifier's white connector.</li>
       <li>Connect each speaker to its two terminals: L+ and L− for the left, R+ and R− for the right. Positive to positive on both.</li>
