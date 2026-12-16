@@ -129,6 +129,57 @@ const DIBUJOS = {
     return svg(850, 404, L.tit, s);
   },
 
+  // ---------------------------------------------------------- la caja por dentro
+  // Posiciones a escala, sacadas de caja_amplificador_04.STEP (200 × 120 mm, 3,8 px/mm)
+  // y recorridos del montaje real del 16-dic-2026. Los números son los de la tabla del manual.
+  caja(es) {
+    const L = es
+      ? { tit: "La caja por dentro: dónde va cada pieza y cada cable", dc: "Conector 24 V", ad: "ESP32 en su adaptador", r: "Reductor", am: "TPA3116D2", ai: "Aislador de masa", i: "Interruptor", luz: "luz: sin usar", a1: "Altavoz", b: "Borna de tornillo", s: "Soldado", p: "Enchufe" }
+      : { tit: "Inside the box: where each part and wire goes", dc: "24 V socket", ad: "ESP32 in its adapter", r: "Step-down", am: "TPA3116D2", ai: "Ground loop isolator", i: "Switch", luz: "light: not used", a1: "Speaker", b: "Screw terminal", s: "Soldered", p: "Plug" };
+    const usb = "#6d6a63", oro = "#c9a24a";
+    const borna = (x, y, c) => `<circle cx="${x}" cy="${y}" r="5" fill="#e9e6df" stroke="${c}" stroke-width="2.5"/><path d="M${x - 2.6} ${y - 2.6}l5.2 5.2" stroke="#4a463f" stroke-width="1.6"/>`;
+    const sold = (x, y, c) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" fill="#cfd3d6" stroke="${c}" stroke-width="2.5" transform="rotate(45 ${x} ${y})"/>`;
+    const enchufe = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#2b2b2b" stroke="#fff" stroke-width="1"/>`;
+    const num = (x, y, n) => `<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${C.tinta}" stroke-width="1.8"/>` + t(x, y + 4.5, n, "fuerte");
+    const claro = (x, y, txt, cls = "", ancla = "middle") => t(x, y, txt, `claro ${cls}`, ancla);
+    // caja y piezas
+    let s = `<rect x="40" y="70" width="760" height="456" rx="19" fill="#f2c500" stroke="#b08f00" stroke-width="1.5"/><rect x="47.6" y="77.6" width="744.8" height="440.8" rx="13" fill="#fdf0b8" stroke="#b08f00"/>`;
+    s += caja(84, 97, 230, 243, "#26241f", "#26241f", 4) + `<rect x="140" y="106" width="112" height="226" rx="4" fill="#1d2b3a" stroke="#5b6b7a"/><rect x="163" y="114" width="66" height="58" rx="2" fill="#b9bdc2"/>` + t(196, 148, "ESP32", "fuerte") + claro(196, 250, L.ad.split(" ").slice(0, 2).join(" "), "mini") + claro(196, 264, L.ad.split(" ").slice(2).join(" "), "mini");
+    s += caja(340, 173, 74, 136, "#2b2f36", "#b08f00", 4) + claro(377, 250, L.r, "mini") + claro(350, 216, "−", "fuerte") + claro(404, 216, "+", "fuerte");
+    s += caja(448, 112, 325, 254, "#17477a", "#0e2f52", 4) + `<rect x="506" y="178" width="196" height="100" rx="3" fill="#15181c"/>` + claro(604, 233, L.am, "fuerte");
+    s += caja(116, 376, 66, 110, "#5e2a82", "#3d1957", 4) + claro(166, 440, "DAC", "fuerte");
+    s += caja(478, 430, 214, 68, "#2b2b2b", "#111", 6) + claro(585, 469, L.ai, "fuerte");
+    s += caja(211, 472, 76, 54, "#222", "#000", 3) + claro(249, 508, L.i, "mini");
+    // conectores de la pared
+    s += `<rect x="362" y="44" width="26" height="54" rx="4" fill="#3a3835"/>` + t(375, 32, L.dc, "fuerte");
+    for (const [x, aro] of [[572, C.vin], [724, "#111"]]) s += `<rect x="${x - 11}" y="42" width="22" height="28" rx="3" fill="${oro}" stroke="#8a6b22"/><rect x="${x - 13}" y="62" width="26" height="6" fill="${aro}"/><rect x="${x - 14}" y="78" width="28" height="9" rx="2" fill="${oro}" stroke="#8a6b22"/>` + t(x, 32, L.a1, "fuerte");
+    // cables. F: fila de las bornas del adaptador (15 por lado)
+    const F = (i) => 118 + i * 14.4, G = C.gnd, V = C.vin;
+    s += cable([[94, F(14)], [54, F(14)], [54, 513], [179, 513], [179, 478]], V, 3) + cable([[94, F(13)], [62, F(13)], [62, 506], [168, 506], [168, 478]], G, 3) +
+         cable([[94, F(7)], [70, F(7)], [70, 499], [157, 499], [157, 478]], C.lck, 3) + cable([[94, F(8)], [78, F(8)], [78, 492], [135, 492], [135, 478]], C.bck, 3) +
+         cable([[304, F(1)], [321, F(1)], [321, 353], [146, 353], [146, 478]], C.din, 3);
+    s += cable([[377, 312], [377, 368], [196, 368], [196, 338]], usb, 6);
+    s += cable([[367, 102], [367, 122], [331, 122], [331, 400], [235, 400], [235, 466]], V, 3.5) + cable([[384, 102], [384, 122], [439, 122], [439, 383], [736, 383], [736, 350]], G, 3.5);
+    s += cable([[350, 192], [350, 158], [430, 158], [430, 391], [728, 391], [728, 350]], G, 3) + cable([[404, 192], [421, 192], [421, 400], [718, 400], [718, 350]], V, 3);
+    s += cable([[258, 466], [258, 409], [710, 409], [710, 350]], V, 3.5);
+    s += cable([[200, 393], [212, 393], [212, 420], [724, 420], [724, 464], [702, 464]], C.audio, 4) + cable([[468, 464], [456, 464], [456, 375], [503, 375], [503, 356]], C.audio, 4);
+    for (const x of [533, 678]) s += cable([[x + 18, 130], [x + 18, 92], [x + 26, 92]], G, 3) + cable([[x, 130], [x, 106], [x + (x === 533 ? 39 : 46), 106], [x + (x === 533 ? 39 : 46), 92]], V, 3);
+    // extremos: borna, soldadura o enchufe
+    for (let i = 0; i < 15; i++) for (const x of [94, 304]) s += `<circle cx="${x}" cy="${F(i)}" r="3.5" fill="#2e9d5a"/>`;
+    for (const [i, x, n, c] of [[7, 94, "D25", C.lck], [8, 94, "D26", C.bck], [13, 94, "GND", G], [14, 94, "VIN", V], [1, 304, "D22", C.din]]) s += borna(x, F(i), c) + claro(x === 94 ? 103 : 295, F(i) + 4, n, "mini", x === 94 ? "start" : "end");
+    for (const [x, c] of [[135, C.bck], [146, C.din], [157, C.lck], [168, G], [179, V]]) s += sold(x, 478, c);
+    s += enchufe(367, 298, 20, 18) + enchufe(186, 324, 20, 18) + enchufe(176, 386, 26, 14) + enchufe(688, 457, 18, 14) + enchufe(464, 457, 18, 14);
+    s += sold(367, 102, V) + sold(384, 102, G) + sold(350, 194, G) + sold(404, 194, V) + sold(235, 466, V) + sold(258, 466, V) + `<rect x="274" y="458" width="5" height="14" fill="#b9bdc2"/>` + t(284, 462, L.luz, "mini", "start");
+    for (const x of [533, 678]) s += borna(x, 130, V) + borna(x + 18, 130, G) + claro(x, 149, "+", "fuerte") + claro(x + 18, 149, "−", "fuerte") + sold(x === 533 ? 572 : 724, 92, V) + sold(x === 533 ? 558 : 710, 92, G);
+    s += borna(714, 350, V) + borna(732, 350, G) + claro(712, 338, "VCC", "mini", "end") + claro(728, 338, "GND", "mini", "start");
+    s += `<rect x="480" y="345" width="46" height="15" rx="2" fill="#fff" stroke="#8b8478"/>` + claro(503, 339, "INL · GND · INR", "mini");
+    // números
+    s += num(331, 290, 1) + num(290, 409, 2) + num(439, 270, 3) + num(425, 340, 4) + num(285, 368, 5) + num(66, 430, 6) + num(330, 420, 7) + num(456, 442, 8) + num(540, 108, 9) + num(690, 108, 9);
+    // leyenda
+    s += borna(60, 552, C.tinta) + t(74, 557, L.b, "peque", "start") + sold(230, 552, C.tinta) + t(244, 557, L.s, "peque", "start") + enchufe(345, 545, 20, 14) + t(373, 557, L.p, "peque", "start");
+    return svg(840, 572, L.tit, s);
+  },
+
   // ---------------------------------------------------------- cable del aislador al amplificador
   audio(es) {
     const L = es
