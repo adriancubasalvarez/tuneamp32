@@ -56,6 +56,13 @@ a[data-ampliar] { display: block; cursor: zoom-in; }
 .pendiente { display: none; } .borrador .pendiente { display: block; border: 2px dashed var(--critico); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
 .borrador .pendiente::before { content: "PENDIENTE DE ADRIÁN · "; font-weight: 700; color: var(--critico); }
 
+/* Lista de piezas en el móvil: cada pieza, una ficha a todo el ancho */
+@media (max-width: 620px) {
+  .manual .compra tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--malla); }
+  .manual .compra tr:has(th) { display: none; }
+  .manual .compra td { display: block; width: auto; padding: 0 0 6px; border: 0; }
+}
+
 /* Visor 3D de las piezas (modelo3d.js) */
 .pieza { margin: 0; } .pieza figcaption { font-size: 13px; color: var(--tinta2); margin: 6px 0 10px; }
 .modelo { position: relative; height: clamp(300px, 56vw, 460px); border-radius: 14px; border: 1px solid var(--malla); overflow: hidden; background: radial-gradient(circle at 50% 40%, var(--sup2), var(--sup) 75%); }
