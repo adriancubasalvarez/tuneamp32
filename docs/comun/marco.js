@@ -83,10 +83,18 @@
     if ("apoyo" in document.body.dataset) document.querySelector("main")?.after(caja);
     document.body.append(pieEl);
 
+    // Firefox ve el puerto USB, pero la instalación falla a medias: en las páginas
+    // que hablan con la placa (<body data-serie>) se avisa antes de empezar
+    const otro = document.createElement("p");
+    otro.className = "aviso"; otro.id = "avisoNavegador";
+    if ("serie" in document.body.dataset && /firefox/i.test(navigator.userAgent)) document.querySelector("main")?.prepend(otro);
+
     function rotular() {
       const es = !raiz.lang.startsWith("en");
       caja.innerHTML = apoyo(es);
       pieEl.innerHTML = pie(es);
+      otro.textContent = es ? "Estás en Firefox. Para conectar con el ESP32 abre esta página en Chrome o Edge, en un ordenador: en Firefox puede fallar."
+        : "You are using Firefox. To connect to the ESP32, open this page in Chrome or Edge on a computer: it can fail in Firefox.";
       nav.querySelectorAll("a").forEach((a, i) => { a.textContent = PAGINAS[i][es ? 1 : 2]; });
       const claro = raiz.dataset.tema === "claro";
       b.textContent = claro ? "☾" : "☀";
