@@ -14,6 +14,7 @@
 | `tapa_amplificador.3mf` | Tapa: proyecto de Bambu Studio, ya girada |
 | `pata_para_pegar.step` | Pata: sólido exacto. Hacen falta 4 |
 | `pata_para_pegar.3mf` | Las 4 patas: proyecto de Bambu Studio |
+| `logo_tuneamp32.step` | Logo calado para pegar en el frontal. Se imprime tal cual, con la cara buena contra la base |
 
 **Print / Impresión:** PETG, 0.8 mm nozzle / boquilla, 0.4 mm layers / capas, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes.
 
