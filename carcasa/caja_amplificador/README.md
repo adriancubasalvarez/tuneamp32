@@ -13,8 +13,8 @@
 | `tapa_amplificador.step` | Tapa: sólido exacto para editar en CAD |
 | `tapa_amplificador.3mf` | Tapa: proyecto de Bambu Studio, ya girada |
 
-**Print the box / Impresión de la caja:** PETG, 0.8 mm nozzle / boquilla, 0.4 mm layers / capas, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes.
+**Print / Impresión:** PETG, 0.8 mm nozzle / boquilla, 0.4 mm layers / capas, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes.
 
-**Lid / Tapa:** 0.4 mm layers / capas, 1 h 46 min, 82 g (Bambu Lab P2S).
+**Time and filament / Tiempo y filamento** (Bambu Lab P2S): box / caja 2 h 41 min, 112 g; lid / tapa 1 h 46 min, 82 g.
 
 **Holes / Agujeros:** switch / interruptor 20 × 13 mm; 24 V socket / conector 11 mm; RCA 8.5 mm (×2); lid screws / tornillos de la tapa 2.9 mm (×4), for M3 plastic-thread screws / para tornillos M3 de rosca para plástico.
