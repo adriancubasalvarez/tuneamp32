@@ -22,6 +22,10 @@
 .cifras b { font-family: var(--letra); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .curva figcaption { margin-top: 10px; }
 
+.montaje { margin: 0; }
+.montaje img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--eje); }
+.montaje figcaption { margin-top: 8px; }
+
 .seccion { font-size: 22px; margin-bottom: 12px; }
 .pasos3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .pasos3 .num { font-family: var(--letra); font-size: 14px; color: var(--ambar); font-weight: 600; letter-spacing: .1em; }
