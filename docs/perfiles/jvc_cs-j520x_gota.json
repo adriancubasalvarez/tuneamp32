@@ -1,7 +1,7 @@
 {
   "formato": "tuneamp32-perfil",
   "version": 1,
-  "nombre": "JVC CS-J520X, altavoz de gota (Adrián)",
+  "nombre": "JVC CS-J520X, altavoz de gota",
   "medida": "jvc_cs-j520x_gota_medida.json",
   "ajustes": {
     "dsp": true,
