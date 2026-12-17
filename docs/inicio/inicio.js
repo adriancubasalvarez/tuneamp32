@@ -32,13 +32,13 @@ function dibujar() {
   let s = "";
   for (const f of [30, 50, 100, 200, 500, 1000]) {
     s += `<line x1="${x(f)}" x2="${x(f)}" y1="${M.a}" y2="${H - M.b}" stroke="var(--malla)"/>`;
-    s += `<text x="${x(f)}" y="${H - 8}" text-anchor="middle">${f >= 1000 ? "1k" : f}</text>`;
+    s += `<text x="${x(f)}" y="${H - 8}" text-anchor="${f >= 1000 ? "end" : "middle"}">${f >= 1000 ? "1 kHz" : f}</text>`;
   }
   for (const v of [-30, -20, -10, 0, 10]) {
     s += `<line x1="${M.i}" x2="${W - M.d}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v === 0 ? "--eje" : "--malla"})"/>`;
     s += `<text x="${M.i - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
   }
-  s += `<text x="${W - M.d}" y="${H - 8}" text-anchor="end" opacity=".7">Hz</text><text x="2" y="${M.a + 2}" opacity=".7">dB</text>`;
+  s += `<text x="${M.i + 6}" y="${M.a + 14}" opacity=".7">dB</text>`;
   // la curva de antes queda tenue al pasar a después
   s += `<path d="${camino(datos.antes)}" fill="none" stroke="var(--suave)" stroke-width="1.5" stroke-dasharray="4 4" opacity="${(0.8 * k).toFixed(2)}"/>`;
   s += `<path d="${camino(mezcla)}" fill="none" stroke="var(--ambar)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
