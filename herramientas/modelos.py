@@ -33,6 +33,8 @@ DESTINO = RAIZ / "docs" / "manual" / "modelos"
 # STEP → giro para verla de pie y de frente: filas = derecha, arriba, hacia ti
 PIEZAS = {
     "carcasa/altavoz_gota_jvc/altavoz_gota_jvc.step": [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
+    "carcasa/caja_amplificador/caja_amplificador.step": [[1, 0, 0], [0, 0, 1], [0, -1, 0]],
+    "carcasa/caja_amplificador/tapa_amplificador.step": [[1, 0, 0], [0, 0, 1], [0, -1, 0]],
 }
 FLECHA_MM, ANGULO = 0.12, 0.22     # finura de la malla
 ARISTA_GRADOS = 28                 # ángulo a partir del cual se dibuja la arista

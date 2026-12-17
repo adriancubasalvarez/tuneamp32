@@ -1,0 +1,17 @@
+# Amplifier case / Caja del amplificador
+
+![Caja cerrada / Closed box](../../docs/manual/img/F24.jpg)
+
+**English.** Printable box and lid I designed for TuneAmp32 (@Adriancubas1980): ESP32, DAC, isolator, TPA3116D2 amplifier and step-down module. 200 × 120 mm, 37 mm tall when closed. Wiring and layout are in the [manual](https://adriancubasalvarez.github.io/tuneamp32/manual/#caja-en).
+
+**Español.** Caja y tapa imprimibles que he diseñado para TuneAmp32 (@Adriancubas1980): ESP32, DAC, aislador, amplificador TPA3116D2 y reductor. 200 × 120 mm, y 37 mm de alto cerrada. El cableado y la colocación están en el [manual](https://adriancubasalvarez.github.io/tuneamp32/manual/#caja-es).
+
+| Archivo | Qué es |
+|---|---|
+| `caja_amplificador.step` | Caja: sólido exacto para editar en CAD |
+| `caja_amplificador.3mf` | Caja: proyecto de Bambu Studio |
+| `tapa_amplificador.step` | Tapa: ábrela en el laminador y gírala, con la cara lisa contra la base |
+
+**Print the box / Impresión de la caja:** PETG, 0.8 mm nozzle / boquilla, 0.4 mm layers / capas, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes.
+
+**Holes / Agujeros:** switch / interruptor 20 × 13 mm; 24 V socket / conector 11 mm; RCA 8.5 mm (×2); lid screws / tornillos de la tapa 2.9 mm (×4).
