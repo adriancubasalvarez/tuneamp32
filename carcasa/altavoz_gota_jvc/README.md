@@ -11,6 +11,6 @@
 | `altavoz_gota_jvc.step` | Sólido exacto para editar en CAD |
 | `altavoz_gota_jvc.3mf` | Proyecto de Bambu Studio |
 
-**Print / Impresión:** PETG, 0.8 mm nozzle / boquilla, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes. The 3MF comes at 0.4 mm layers (12 h 24 min each); I printed mine at 0.24 mm: 12 h, 544 g each. / El 3MF viene con capas de 0,4 mm (12 h 24 min cada una); las mías las imprimí a 0,24 mm: 12 h, 544 g cada una (×2).
+**Print / Impresión:** PETG, 0.8 mm nozzle / boquilla, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes. The 3MF comes at 0.4 mm layers (12 h 27 min, 584 g each); I printed mine at 0.24 mm: 12 h, 544 g each. / El 3MF viene con capas de 0,4 mm (12 h 27 min, 584 g cada una); las mías las imprimí a 0,24 mm: 12 h, 544 g cada una (×2).
 
 **Screws / Tornillos:** 4 × 13 mm, 3.8 mm holes / agujeros de 3,8 mm.
