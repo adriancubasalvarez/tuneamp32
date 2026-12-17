@@ -10,7 +10,8 @@
 |---|---|
 | `caja_amplificador.step` | Caja: sólido exacto para editar en CAD |
 | `caja_amplificador.3mf` | Caja: proyecto de Bambu Studio |
-| `tapa_amplificador.step` | Tapa: ábrela en el laminador y gírala, con la cara lisa contra la base |
+| `tapa_amplificador.step` | Tapa: sólido exacto para editar en CAD |
+| `tapa_amplificador.3mf` | Tapa: proyecto de Bambu Studio, ya girada |
 
 **Print the box / Impresión de la caja:** PETG, 0.8 mm nozzle / boquilla, 0.4 mm layers / capas, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes.
 
