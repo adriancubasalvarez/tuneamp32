@@ -14,4 +14,4 @@
 
 **Print the box / Impresión de la caja:** PETG, 0.8 mm nozzle / boquilla, 0.4 mm layers / capas, 2 walls / paredes, 15 % grid / rejilla, no supports / sin soportes.
 
-**Holes / Agujeros:** switch / interruptor 20 × 13 mm; 24 V socket / conector 11 mm; RCA 8.5 mm (×2); lid screws / tornillos de la tapa 2.9 mm (×4).
+**Holes / Agujeros:** switch / interruptor 20 × 13 mm; 24 V socket / conector 11 mm; RCA 8.5 mm (×2); lid screws / tornillos de la tapa 2.9 mm (×4), for M3 plastic-thread screws / para tornillos M3 de rosca para plástico.
