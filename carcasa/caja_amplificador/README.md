@@ -12,7 +12,7 @@
 | `caja_amplificador.3mf` | Caja: proyecto de Bambu Studio |
 | `tapa_amplificador.step` | Tapa: sólido exacto para editar en CAD |
 | `tapa_amplificador.3mf` | Tapa: proyecto de Bambu Studio, ya girada |
-| `pata_para_pegar.step` | Pata: sólido exacto. Hacen falta 4 |
+| `pata_para_pegar.step` | Pata: sólido exacto. Hacen falta 4, con juntas tóricas / O-rings de 19 × 13 × 3 mm |
 | `pata_para_pegar.3mf` | Las 4 patas: proyecto de Bambu Studio |
 | `logo_tuneamp32.step` | Logo calado para pegar en el frontal. Se imprime tal cual, con la cara buena contra la base. Boquilla de 0,8 mm |
 
