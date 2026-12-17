@@ -1,13 +1,13 @@
 // Visor 3D de las piezas impresas, sin bibliotecas.
 //
 // <div class="modelo" data-malla="modelos/pieza.malla"> se llena con el dibujo
-// al acercarse a él. La malla la saca herramientas/modelos.py del STEP. Girar:
+// al acercarse a él. Opcionales: data-color="r g b" (0 a 1) y data-alto (inclinación). La malla la saca herramientas/modelos.py del STEP. Girar:
 // arrastrar o flechas. Acercar: rueda (tras pulsar el visor), dos dedos, + y −.
 const TEXTOS = {
   es: { vista: "Pieza en 3D: arrastra para girarla, + y − para acercarla", pista: "Arrastra para girar", mas: "Acercar", menos: "Alejar", inicio: "Vista inicial", pantalla: "Pantalla completa", mal: "Este navegador no puede mostrar la pieza en 3D. Puedes descargarla abajo.", espera: "Cargando la pieza…" },
   en: { vista: "3D part: drag to rotate it, + and − to zoom", pista: "Drag to rotate", mas: "Zoom in", menos: "Zoom out", inicio: "Reset view", pantalla: "Full screen", mal: "This browser cannot show the part in 3D. You can download it below.", espera: "Loading the part…" },
 };
-const COLOR = [0.80, 0.17, 0.14], GIRO0 = -0.6, ALTO0 = 0.28, ZOOM_MAX = 8;
+const COLOR = [0.80, 0.17, 0.14], GIRO0 = -0.6, ZOOM_MAX = 8;
 
 const VS = `attribute vec3 p; attribute vec3 n; uniform mat3 r; uniform vec4 c; uniform vec2 d; uniform float borde; varying vec3 vn; varying vec3 vp;
 void main() { vec3 q = r * p; vn = r * n; vp = q; float w = 1.0 - q.z * .16; gl_Position = vec4((q.xy + d) * c.xy, (q.z * -.5 - borde) * w, w); }`;
@@ -42,6 +42,7 @@ function programa(gl) {
 }
 
 async function montar(caja) {
+  const ALTO0 = +(caja.dataset.alto ?? 0.28), tinte = caja.dataset.color?.split(" ").map(Number) ?? COLOR;
   const t = TEXTOS[caja.closest("[lang]").lang] ?? TEXTOS.es;
   const aviso = document.createElement("p");
   aviso.className = "maviso"; aviso.textContent = t.espera;
@@ -75,7 +76,7 @@ async function montar(caja) {
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const a = Math.cos(g), b = Math.sin(g), c = Math.cos(h), s = Math.sin(h), e = 0.74 * z, lado = Math.min(W, H);
     gl.uniformMatrix3fv(u.r, false, [a, b * s, -b * c, 0, c, s, b, -a * s, a * c]);
-    gl.uniform4f(u.c, e * lado / W, e * lado / H, 0, 0); gl.uniform2f(u.d, dx, dy); gl.uniform3fv(u.color, COLOR);
+    gl.uniform4f(u.c, e * lado / W, e * lado / H, 0, 0); gl.uniform2f(u.d, dx, dy); gl.uniform3fv(u.color, tinte);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf.v); gl.enableVertexAttribArray(1);
     gl.vertexAttribPointer(0, 3, gl.SHORT, true, 12, 0); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 12, 8);
     gl.uniform1f(u.linea, 0); gl.uniform1f(u.borde, 0);
