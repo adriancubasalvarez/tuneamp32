@@ -128,6 +128,12 @@ Orden sugerido: R1 → R4 → R3 → R6 → R7, con R2 en paralelo.
 - Elegir el amplificador según la potencia que pidan los altavoces: el TAS5805M da unos 2 × 23 W a 8 Ω.
 - Venderla exigiría el marcado CE; publicar el diseño es más sencillo.
 
+**TuneAmp32 sobre una Louder-ESP32: la opción sin soldar.** Apuntada el 17-dic-2026. Placa ya hecha, de Sonocotta, con ESP32, DAC y amplificador en un solo chip digital.
+
+- Candidata: **Louder-ESP32-Plus con ESP32 original** (al comprar, no elegir ESP32-S3: no tiene A2DP). Chip TAS5825M, 2 × 32 W a 8 Ω, hasta 26 V, unos 29 USD. A la venta el 17-dic-2026 en [Elecrow](https://www.elecrow.com/louder-esp32-plus.html) y [Lectronz](https://lectronz.com/products/1381).
+- Se aprovecharían la web, el asistente y el método de medida. Habría que adaptar el firmware: patillas, arranque del chip por I2C y, si conviene, los filtros dentro del chip.
+- Primer paso: comprar una, probar el firmware con los filtros en el ESP32 y medir las JVC con ella. Sirve además de ensayo para la placa integrada.
+
 ## Cómo empezar
 
 Primera respuesta esperada de Claude Code: hacerme las 4 decisiones pendientes y proponer el detalle de **R1**, sin tocar nada todavía.
