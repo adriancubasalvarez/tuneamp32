@@ -142,7 +142,8 @@
     <div class="esquema" data-esquema="caja"></div>
     <p class="piesquema">La caja del ejemplo vista desde arriba, sin la tapa y a escala: mide 200 × 120 mm. Los colores son los del montaje de las fotos. Los números son los de la tabla.</p>
     <div class="desliza"><table><tr><th>Nº</th><th>De dónde a dónde</th><th>Cable</th><th>Cómo se une</th></tr><tr><td><b>1</b></td><td>Conector de 24 V (+) → interruptor</td><td>Rojo</td><td>Soldado en los dos lados</td></tr><tr><td><b>2</b></td><td>Interruptor → <b>VCC</b> del amplificador</td><td>Rojo</td><td>Soldado → borna de tornillo</td></tr><tr><td><b>3</b></td><td>Conector de 24 V (−) → <b>GND</b> del amplificador</td><td>Negro</td><td>Soldado → borna de tornillo</td></tr><tr><td><b>4</b></td><td><b>VCC</b> y <b>GND</b> del amplificador → entrada + y − del reductor</td><td>Rojo y negro</td><td>Borna de tornillo → soldado</td></tr><tr><td><b>5</b></td><td>Reductor → ESP32</td><td>USB-C a USB-C</td><td>Enchufe en los dos lados</td></tr><tr><td><b>6</b></td><td>ESP32 → DAC: D26 a BCK, D22 a DIN, D25 a LCK, GND a GND y VIN a VIN</td><td>Cinco cables finos</td><td>Borna de tornillo → soldado</td></tr><tr><td><b>7</b></td><td>DAC → aislador</td><td>Audio, de jack a jack</td><td>Enchufe de 3,5 mm en los dos lados</td></tr><tr><td><b>8</b></td><td>Aislador → entrada del amplificador: INL, GND e INR</td><td>Audio, el que se explica arriba</td><td>Enchufe de 3,5 mm → conector blanco de 3 pines</td></tr><tr><td><b>9</b></td><td>Salidas del amplificador → conectores RCA de los altavoces</td><td>Rojo (+) y negro (−)</td><td>Borna de tornillo → soldado: + al centro y − al anillo</td></tr></table></div>
-    <figure data-medio="F22"></figure>
+    <div class="fotos"><figure data-medio="F22"></figure><figure data-medio="F24"></figure></div>
+    <figure data-medio="V10"></figure>
     <div class="aclara"><b>Dos cables en la misma borna</b><p>En la borna de 24 V del amplificador entran <b>dos cables en cada tornillo</b>: el que llega y el que sigue hacia el reductor. Retuerce juntas las puntas de cada color y tira de ellas para comprobar que no se sueltan.</p></div>
     <div class="aclara"><b>¿Un cargador de 65 W no quemará el ESP32?</b><p>No. Estos módulos dan 5 V mientras el aparato no pida más, y el ESP32 no pide. Sin nada enchufado, la salida USB-C puede marcar 0 V: es normal, espera a que se conecte algo.</p></div>
     <div class="aclara peligro"><b>Los negativos de los altavoces no son masa</b><p>Este amplificador empuja los altavoces por los dos bornes a la vez (salida en puente). Si unes L− con R−, o alguno con GND, puedes quemarlo.</p></div>
@@ -178,6 +179,7 @@
       <li>Pon el altavoz en su sitio y aprieta los 4 tornillos poco a poco, en cruz. Sin forzar: la rosca se hace en el plástico.</li>
       <li>Suelda el <b>RCA macho</b> en el otro extremo. Déjalo para el final: el cable tiene que pasar antes por los agujeros.</li>
     </ol>
+    <div class="fotos"><figure data-medio="F23"></figure><figure data-medio="V09"></figure></div>
     <figure data-medio="V07"></figure>
     <div class="aclara"><b>Que no pierda aire</b><p>El grave depende de que la cápsula esté cerrada, y el agujero del cable también cuenta. En la gota del ejemplo, cerrarlo bajó el grave de 124 a 120 Hz.</p></div>
     <div class="aclara"><b>¿Otro relleno?</b><p>La guata de poliéster, la de los cojines, también sirve. Ponla suelta, sin apretar, y que no toque el cono. Si cambias el relleno, vuelve a medir: cambia el sonido.</p></div>
@@ -411,7 +413,8 @@
     <div class="esquema" data-esquema="caja"></div>
     <p class="piesquema">The example box seen from above, without the lid and to scale: it measures 200 × 120 mm. The colours are those of the build in the photos. The numbers match the table.</p>
     <div class="desliza"><table><tr><th>No.</th><th>From where to where</th><th>Wire</th><th>How it joins</th></tr><tr><td><b>1</b></td><td>24 V socket (+) → switch</td><td>Red</td><td>Soldered at both ends</td></tr><tr><td><b>2</b></td><td>Switch → amplifier <b>VCC</b></td><td>Red</td><td>Soldered → screw terminal</td></tr><tr><td><b>3</b></td><td>24 V socket (−) → amplifier <b>GND</b></td><td>Black</td><td>Soldered → screw terminal</td></tr><tr><td><b>4</b></td><td>Amplifier <b>VCC</b> and <b>GND</b> → step-down input + and −</td><td>Red and black</td><td>Screw terminal → soldered</td></tr><tr><td><b>5</b></td><td>Step-down → ESP32</td><td>USB-C to USB-C</td><td>Plug at both ends</td></tr><tr><td><b>6</b></td><td>ESP32 → DAC: D26 to BCK, D22 to DIN, D25 to LCK, GND to GND and VIN to VIN</td><td>Five thin wires</td><td>Screw terminal → soldered</td></tr><tr><td><b>7</b></td><td>DAC → isolator</td><td>Audio, jack to jack</td><td>3.5 mm plug at both ends</td></tr><tr><td><b>8</b></td><td>Isolator → amplifier input: INL, GND and INR</td><td>Audio, the one explained above</td><td>3.5 mm plug → white 3-pin connector</td></tr><tr><td><b>9</b></td><td>Amplifier outputs → speaker RCA sockets</td><td>Red (+) and black (−)</td><td>Screw terminal → soldered: + to the centre and − to the ring</td></tr></table></div>
-    <figure data-medio="F22"></figure>
+    <div class="fotos"><figure data-medio="F22"></figure><figure data-medio="F24"></figure></div>
+    <figure data-medio="V10"></figure>
     <div class="aclara"><b>Two wires in the same terminal</b><p>The amplifier's 24 V terminal takes <b>two wires under each screw</b>: the one coming in and the one going on to the step-down. Twist the ends of each colour together and tug them to check they hold.</p></div>
     <div class="aclara"><b>Won't a 65 W charger burn the ESP32?</b><p>No. These modules give 5 V unless the device asks for more, and the ESP32 does not ask. With nothing plugged in, the USB-C output may read 0 V: that is normal, it waits for something to be connected.</p></div>
     <div class="aclara peligro"><b>The speaker negatives are not ground</b><p>This amplifier pushes the speakers from both terminals at once (bridged output). Joining L− to R−, or either to GND, can burn it.</p></div>
@@ -447,6 +450,7 @@
       <li>Fit the speaker and tighten the 4 screws little by little, crosswise. Do not force them: they cut their own thread in the plastic.</li>
       <li>Solder the <b>RCA plug</b> to the other end. Leave it for last: the cable has to go through the holes first.</li>
     </ol>
+    <div class="fotos"><figure data-medio="F23"></figure><figure data-medio="V09"></figure></div>
     <figure data-medio="V07"></figure>
     <div class="aclara"><b>No air leaks</b><p>The bass depends on the pod being closed, and the cable hole counts too. On the example pod, sealing it took the bass from 124 down to 120 Hz.</p></div>
     <div class="aclara"><b>Another stuffing?</b><p>Polyester wadding, as used in cushions, works too. Keep it loose, do not pack it, and keep it off the cone. If you change the stuffing, measure again: it changes the sound.</p></div>
