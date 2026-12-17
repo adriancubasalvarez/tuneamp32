@@ -64,7 +64,7 @@ a[data-ampliar] { display: block; cursor: zoom-in; }
 }
 
 /* Visor 3D de las piezas (modelo3d.js) */
-.piezas { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; margin-bottom: 16px; } .piezas .modelo { height: clamp(240px, 40vw, 320px); } @media (min-width: 621px) { .piezas .mpista { display: none; } } .pieza { margin: 0; } .pieza figcaption { font-size: 13px; color: var(--tinta2); margin: 6px 0 10px; }
+.piezas { display: grid; gap: 14px 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; margin-bottom: 16px; } .piezas .modelo { height: clamp(240px, 40vw, 320px); } @media (min-width: 621px) { .piezas .mpista { display: none; } } .pieza { margin: 0; } .pieza figcaption { font-size: 13px; color: var(--tinta2); margin: 6px 0 10px; }
 .modelo { position: relative; height: clamp(300px, 56vw, 460px); border-radius: 14px; border: 1px solid var(--malla); overflow: hidden; background: radial-gradient(circle at 50% 40%, var(--sup2), var(--sup) 75%); }
 .modelo canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline: none; } .modelo canvas:active { cursor: grabbing; }
 .modelo:has(canvas:focus-visible) { border-color: var(--ambar); } .modelo:fullscreen { height: 100%; border: 0; border-radius: 0; } .modelo:fullscreen canvas { touch-action: none; }
