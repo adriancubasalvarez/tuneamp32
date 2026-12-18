@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lista de páginas para los buscadores. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://adriancubasalvarez.github.io/tuneamp32/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://adriancubasalvarez.github.io/tuneamp32/manual/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://adriancubasalvarez.github.io/tuneamp32/ayuda/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://adriancubasalvarez.github.io/tuneamp32/instalar/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+</urlset>
