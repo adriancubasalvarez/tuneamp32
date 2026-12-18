@@ -232,7 +232,7 @@
       <li>Elige el puerto, que suele llamarse CH340 o CP210x.</li>
       <li>Si pregunta si quieres borrar el dispositivo, responde que no cuando solo estés actualizando.</li>
     </ol>
-    <figure class="captura"><a data-ampliar href="img/capturas/es/instalar.webp"><img src="img/capturas/es/instalar.webp" width="920" height="745" loading="lazy" alt="La página Instalar, con el botón «Instalar en el ESP32»"></a><figcaption>La página Instalar.</figcaption></figure>
+    <figure class="captura"><a data-ampliar href="img/capturas/es/instalar.webp"><img src="img/capturas/es/instalar.webp" width="920" height="816" loading="lazy" alt="La página Instalar, con el botón «Instalar en el ESP32»"></a><figcaption>La página Instalar.</figcaption></figure>
     <div class="aclara"><b>¿No sale ningún puerto?</b><p>Casi siempre es el cable: algunos solo cargan. Prueba con otro.</p></div>
     <div class="aclara"><b>¿Se queda en «Connecting»?</b><p>Mantén pulsado el botón BOOT del ESP32 hasta que empiece.</p></div>
     <div class="hecho"><b>Comprueba</b> que en el Bluetooth del móvil aparece <b>TuneAmp32</b>.</div>
@@ -271,13 +271,14 @@
     <figure class="captura"><a data-ampliar href="img/capturas/es/asistente-3.webp"><img src="img/capturas/es/asistente-3.webp" width="916" height="655" loading="lazy" alt="Paso 3: micrófono, nivel y botón Medir"></a></figure>
     <h3>Paso 4: elegir y probar</h3>
     <p>Arriba te dice en una frase qué le pasa a tu altavoz. Debajo, varias correcciones; la estrella marca la recomendada.</p>
-    <figure class="captura"><a data-ampliar href="img/capturas/es/asistente-4.webp"><img src="img/capturas/es/asistente-4.webp" width="916" height="1109" loading="lazy" alt="Paso 4: cuatro opciones y la gráfica con la medida, la corrección y lo previsto"></a><figcaption>Una medida real de la JVC de gota.</figcaption></figure>
+    <figure class="captura"><a data-ampliar href="img/capturas/es/asistente-4.webp"><img src="img/capturas/es/asistente-4.webp" width="916" height="1110" loading="lazy" alt="Paso 4: cuatro opciones y la gráfica con la medida, la corrección y lo previsto"></a><figcaption>Una medida real de la JVC de gota.</figcaption></figure>
     <div class="aclara"><b>Cómo leer la gráfica</b><p>Azul: cómo suena ahora tu altavoz. Naranja: cómo sonará. Verde: lo que hace la corrección. Cuanto más plana la naranja entre 100 y 1000 Hz, mejor. A la izquierda siempre cae: ningún altavoz baja hasta el infinito.</p></div>
     <div class="aclara"><b>¿Por qué no elegir siempre +9 dB?</b><p>Porque pide muchísima más potencia y mueve más el cono. Si al subir el volumen el grave suena sucio, baja a +6 o +3.</p></div>
     <h3>Paso 5: comprobar</h3>
     <p>Con la corrección puesta y el micrófono en el mismo sitio, mide otra vez. Es la prueba de que funciona de verdad.</p>
     <figure class="captura"><a data-ampliar href="img/capturas/es/asistente-5.webp"><img src="img/capturas/es/asistente-5.webp" width="916" height="816" loading="lazy" alt="Paso 5: la corrección funciona, con las curvas de antes y después"></a><figcaption>El verde (después) sigue a la línea de puntos (lo previsto).</figcaption></figure>
-    <p>El paso 6, guardar, está en el <a href="#guardar-es">capítulo 10</a>. Luego repite con el otro altavoz.</p>
+    <p>El paso 6, guardar, está en el <a href="#guardar-es">capítulo 10</a>.</p>
+    <div class="aclara"><b>Una corrección para los dos altavoces</b><p>El ESP32 aplica la misma corrección a los dos canales, así que los dos altavoces tienen que ser iguales: mismo modelo y misma caja. Guarda la del primero. Después mide el segundo con el asistente, pero <b>no la guardes</b>: si sale igual o muy parecido, la corrección del primero le vale. Si sale muy distinto, revisa su montaje (tornillos, relleno, que no haya fugas de aire) antes de seguir. Al apagar y encender el ESP32 vuelve la corrección guardada.</p></div>
     <div class="aclara"><b>Por qué tan cerca</b><p>A 1 cm el micrófono oye el altavoz y casi nada de la habitación. Si lo alejas, mides los ecos del cuarto.</p></div>
     <div class="aclara"><b>El micro, en el altavoz que suena</b><p>Es el despiste más fácil. Si eliges «derecho», el micrófono va en el derecho.</p></div>
     <div class="aclara"><b>Qué corrige y qué no</b><p>Esta medida sirve para el grave y el medio-grave. Los agudos se quedan como están. Más en <a href="../ayuda/">Cómo funciona</a>.</p></div>
@@ -298,11 +299,11 @@
   <section class="capitulo">
     <h2 id="guardar-es"><i>10</i>Guardar y compartir</h2>
     <ul>
-      <li><b>Guardar en el ESP32:</b> la corrección se queda al apagar. Hasta que guardes, todo es una prueba.</li>
+      <li><b>Guardar en el ESP32:</b> la corrección se queda al apagar. Hasta que guardes, todo es una prueba. Guardar sustituye la corrección anterior, que vale para los dos altavoces.</li>
       <li><b>Descargar perfil:</b> un archivo con tu corrección, para tener copia o pasarla a alguien con el <b>mismo altavoz en la misma caja</b>.</li>
       <li><b>Cargar perfil:</b> desde el panel, para recuperarla.</li>
     </ul>
-    <figure class="captura"><a data-ampliar href="img/capturas/es/asistente-6.webp"><img src="img/capturas/es/asistente-6.webp" width="916" height="401" loading="lazy" alt="Paso 6: guardar en el ESP32 y descargar el perfil"></a><figcaption>Paso 6 del asistente. En el panel están los mismos botones.</figcaption></figure>
+    <figure class="captura"><a data-ampliar href="img/capturas/es/asistente-6.webp"><img src="img/capturas/es/asistente-6.webp" width="916" height="421" loading="lazy" alt="Paso 6: guardar en el ESP32 y descargar el perfil"></a><figcaption>Paso 6 del asistente. En el panel están los mismos botones.</figcaption></figure>
     <div class="aclara peligro"><b>Un perfil es de un altavoz</b><p>En otro distinto puede sonar mal o dañarlo.</p></div>
   </section>
 
@@ -533,7 +534,7 @@
       <li>Choose the port, usually named CH340 or CP210x.</li>
       <li>If it asks whether to erase the device, answer no when you are only updating.</li>
     </ol>
-    <figure class="captura"><a data-ampliar href="img/capturas/en/instalar.webp"><img src="img/capturas/en/instalar.webp" width="920" height="745" loading="lazy" alt="The Install page, with the «Install on the ESP32» button"></a><figcaption>The Install page.</figcaption></figure>
+    <figure class="captura"><a data-ampliar href="img/capturas/en/instalar.webp"><img src="img/capturas/en/instalar.webp" width="920" height="794" loading="lazy" alt="The Install page, with the «Install on the ESP32» button"></a><figcaption>The Install page.</figcaption></figure>
     <div class="aclara"><b>No port listed?</b><p>It is almost always the cable: some only charge. Try another one.</p></div>
     <div class="aclara"><b>Stuck on "Connecting"?</b><p>Hold the ESP32's BOOT button until it starts.</p></div>
     <div class="hecho"><b>Check</b> that <b>TuneAmp32</b> shows up in your phone's Bluetooth.</div>
@@ -566,19 +567,20 @@
     <div class="fotos"><figure data-medio="F13"></figure><figure data-medio="V01"></figure></div>
     <h3>Steps 1 and 2: prepare</h3>
     <p>Name the speaker, say which one it is and its size, and tick the checks. Then the page connects to the ESP32 and leaves it without correction, to measure the speaker as it is.</p>
-    <div class="capturas"><figure class="captura"><a data-ampliar href="img/capturas/en/asistente-1.webp"><img src="img/capturas/en/asistente-1.webp" width="916" height="521" loading="lazy" alt="Step 1: name, channel, size and four ticked boxes"></a><figcaption>Step 1. «Next» turns on when all four are ticked.</figcaption></figure><figure class="captura"><a data-ampliar href="img/capturas/en/asistente-2.webp"><img src="img/capturas/en/asistente-2.webp" width="916" height="379" loading="lazy" alt="Step 2: the ESP32 has no correction"></a><figcaption>Step 2. Nothing is saved yet.</figcaption></figure></div>
+    <div class="capturas"><figure class="captura"><a data-ampliar href="img/capturas/en/asistente-1.webp"><img src="img/capturas/en/asistente-1.webp" width="916" height="522" loading="lazy" alt="Step 1: name, channel, size and four ticked boxes"></a><figcaption>Step 1. «Next» turns on when all four are ticked.</figcaption></figure><figure class="captura"><a data-ampliar href="img/capturas/en/asistente-2.webp"><img src="img/capturas/en/asistente-2.webp" width="916" height="379" loading="lazy" alt="Step 2: the ESP32 has no correction"></a><figcaption>Step 2. Nothing is saved yet.</figcaption></figure></div>
     <h3>Step 3: measure</h3>
     <p>Choose the microphone, press <b>Set the level</b> and then <b>Measure</b>. Sweeps from bass to treble play for just over a minute. Do not touch anything until it ends.</p>
     <figure class="captura"><a data-ampliar href="img/capturas/en/asistente-3.webp"><img src="img/capturas/en/asistente-3.webp" width="916" height="655" loading="lazy" alt="Step 3: microphone, level and the Measure button"></a></figure>
     <h3>Step 4: choose and try</h3>
     <p>The top line tells you in one sentence what your speaker does. Below, several corrections; the star marks the recommended one.</p>
-    <figure class="captura"><a data-ampliar href="img/capturas/en/asistente-4.webp"><img src="img/capturas/en/asistente-4.webp" width="916" height="1109" loading="lazy" alt="Step 4: four options and the graph with the measurement, the correction and the prediction"></a><figcaption>A real measurement of the teardrop JVC.</figcaption></figure>
+    <figure class="captura"><a data-ampliar href="img/capturas/en/asistente-4.webp"><img src="img/capturas/en/asistente-4.webp" width="916" height="1110" loading="lazy" alt="Step 4: four options and the graph with the measurement, the correction and the prediction"></a><figcaption>A real measurement of the teardrop JVC.</figcaption></figure>
     <div class="aclara"><b>How to read the graph</b><p>Blue: how your speaker sounds now. Orange: how it will sound. Green: what the correction does. The flatter the orange line between 100 and 1000 Hz, the better. It always drops on the left: no speaker goes down forever.</p></div>
     <div class="aclara"><b>Why not always pick +9 dB?</b><p>Because it needs far more power and moves the cone more. If the bass sounds dirty when you turn it up, go down to +6 or +3.</p></div>
     <h3>Step 5: check</h3>
     <p>With the correction on and the microphone in the same place, measure again. This is the proof that it really works.</p>
     <figure class="captura"><a data-ampliar href="img/capturas/en/asistente-5.webp"><img src="img/capturas/en/asistente-5.webp" width="916" height="816" loading="lazy" alt="Step 5: the correction works, with the before and after curves"></a><figcaption>Green (after) follows the dashed line (the prediction).</figcaption></figure>
-    <p>Step 6, saving, is in <a href="#guardar-en">chapter 10</a>. Then repeat with the other speaker.</p>
+    <p>Step 6, saving, is in <a href="#guardar-en">chapter 10</a>.</p>
+    <div class="aclara"><b>One correction for both speakers</b><p>The ESP32 applies the same correction to both channels, so both speakers must be the same: same model and same enclosure. Save the first one. Then measure the second with the assistant, but <b>do not save it</b>: if it comes out the same or very close, the first correction suits it too. If it comes out very different, check how it is built (screws, filling, no air leaks) before going on. Switching the ESP32 off and on brings back the saved correction.</p></div>
     <div class="aclara"><b>Why so close</b><p>At 1 cm the microphone hears the speaker and almost none of the room. Further away, you measure the room's echoes.</p></div>
     <div class="aclara"><b>The mic goes on the speaker that plays</b><p>It is the easiest mistake. If you choose "right", the microphone goes on the right one.</p></div>
     <div class="aclara"><b>What it corrects and what it does not</b><p>This measurement covers bass and mid-bass. Treble stays as it is. More in <a href="../ayuda/">How it works</a>.</p></div>
@@ -599,11 +601,11 @@
   <section class="capitulo">
     <h2 id="guardar-en"><i>10</i>Save and share</h2>
     <ul>
-      <li><b>Save to ESP32:</b> the correction stays when powered off. Until you save, everything is a trial.</li>
+      <li><b>Save to ESP32:</b> the correction stays when powered off. Until you save, everything is a trial. Saving replaces the previous correction, which applies to both speakers.</li>
       <li><b>Download profile:</b> a file with your correction, as a backup or for someone with the <b>same speaker in the same box</b>.</li>
       <li><b>Load profile:</b> from the panel, to bring it back.</li>
     </ul>
-    <figure class="captura"><a data-ampliar href="img/capturas/en/asistente-6.webp"><img src="img/capturas/en/asistente-6.webp" width="916" height="379" loading="lazy" alt="Step 6: save to the ESP32 and download the profile"></a><figcaption>Step 6 of the assistant. The panel has the same buttons.</figcaption></figure>
+    <figure class="captura"><a data-ampliar href="img/capturas/en/asistente-6.webp"><img src="img/capturas/en/asistente-6.webp" width="916" height="398" loading="lazy" alt="Step 6: save to the ESP32 and download the profile"></a><figcaption>Step 6 of the assistant. The panel has the same buttons.</figcaption></figure>
     <div class="aclara peligro"><b>A profile belongs to one speaker</b><p>On a different one it may sound bad or cause damage.</p></div>
   </section>
 
