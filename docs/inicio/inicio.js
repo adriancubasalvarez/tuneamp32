@@ -7,6 +7,7 @@ if (idioma !== "en") idioma = "es";
 function traducir() {
   document.documentElement.lang = idioma;
   for (const e of document.querySelectorAll("[data-es]")) e.textContent = e.dataset[idioma];
+  for (const e of document.querySelectorAll("[data-href-es]")) e.href = e.getAttribute(`data-href-${idioma}`);
   $("idioma").textContent = idioma === "es" ? "English" : "Español";
   document.title = idioma === "es" ? "TuneAmp32 · Tu amplificador, afinado a tus altavoces" : "TuneAmp32 · Your amplifier, tuned to your speakers";
   pintarCifras();

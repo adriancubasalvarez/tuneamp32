@@ -64,7 +64,7 @@ function medio(fig) {
   }
   if (m.youtube) {
     const a = document.createElement("a");
-    a.href = `https://youtu.be/${m.youtube}`; a.rel = "noopener"; a.className = "boton";
+    a.href = `https://youtu.be/${(!es && m.youtube_en) || m.youtube}`; a.rel = "noopener"; a.className = "boton";
     a.textContent = `▶ ${texto}`;
     fig.append(a);
     return;
