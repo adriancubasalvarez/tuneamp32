@@ -14,6 +14,7 @@ inexpensive wireless microphone (DJI Mic) and the Bluetooth test rig
 | `disenar_eq.py` | Proposes the correction for **any speaker** from a near-field measurement: several options (hump only, bass +3/+6/+9 dB), each with its predicted curve, protective high-pass and a ★ recommendation. Saves commands and a panel profile. The maths lives in `propuesta.py`, the analysis in `analisis.py` (both numpy only, for the web). |
 | `pruebas_propuesta.py` | Tests with simulated speakers (sealed, small, bass reflex, distortion, mic too far…), including measure → correct → verify. |
 | `comparar.py` | Overlays several measurements, or splices a near-field and a 50 cm gated measurement into one 20 Hz–20 kHz curve. |
+| `simular_formas.py`, `dibujar_formas.py` | Simulate the standing waves inside the teardrop and other shapes of the same volume, and draw the charts of the [study](https://adriancubasalvarez.github.io/tuneamp32/formas/?lang=en). They need `scipy`. |
 
 ```bash
 python medir.py --nivel --atenuacion 12
@@ -55,6 +56,7 @@ micrófono inalámbrico barato (DJI Mic) y el montaje Bluetooth de prueba
 | `disenar_eq.py` | Propone la corrección de **cualquier altavoz** a partir de una medida en campo cercano: varias opciones (solo la joroba, grave +3/+6/+9 dB), cada una con su curva prevista, paso alto de protección y una recomendada (★). Guarda los comandos y un perfil para el panel. Los cálculos están en `propuesta.py` y el análisis en `analisis.py` (solo numpy, para la web). |
 | `pruebas_propuesta.py` | Pruebas con altavoces simulados (caja cerrada, pequeño, bass reflex, distorsión, micro lejos…), incluido medir → corregir → verificar. |
 | `comparar.py` | Superpone varias medidas, o une la de campo cercano con la de 50 cm en una curva de 20 Hz a 20 kHz. |
+| `simular_formas.py`, `dibujar_formas.py` | Simulan las ondas estacionarias dentro de la gota y de otras formas del mismo volumen, y dibujan las gráficas del [estudio](https://adriancubasalvarez.github.io/tuneamp32/formas/?lang=es). Necesitan `scipy`. |
 
 **Por USB, sin Bluetooth en el PC.** El ESP32 genera la señal (empieza bajo):
 

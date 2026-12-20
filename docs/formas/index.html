@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TuneAmp32 · Teardrop vs box</title>
+<meta name="description" content="Does a teardrop speaker enclosure reduce standing waves? A 3D simulation against a plain box of the same volume.">
+<meta property="og:title" content="Does the teardrop shape help? Standing waves, simulated">
+<meta property="og:description" content="A 3D simulation of my teardrop speaker against a plain box of the same volume.">
+<meta property="og:image" content="https://adriancubasalvarez.github.io/tuneamp32/formas/comparacion-en.webp">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../panel/panel.css">
+<script src="../comun/marco.js"></script>
+<style>
+  main { max-width: 820px; }
+  h1 { font-size: 24px; } h2 { font-size: 18px; margin-bottom: 8px; }
+  .entrada { font-size: 17px; margin: 8px 0 0; }
+  .tarjeta p, .tarjeta ul { margin: 8px 0 0; } .tarjeta li { margin: 6px 0; } ul { padding-left: 22px; }
+  .respuesta { border-color: var(--accion); }
+  .tarjeta figure { margin: 10px 0; } .tarjeta img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .tarjeta table { width: 100%; font-size: 14px; } .tarjeta th, .tarjeta td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; }
+  .mia td { font-weight: 600; color: var(--accion); }
+  article { display: grid; gap: 14px; } article > * { min-width: 0; }
+  a { color: var(--accion); }
+</style>
+</head>
+<body data-apoyo>
+<header>
+  <div class="marca">TuneAmp32</div>
+  <div class="acciones"><button id="idioma">English</button></div>
+</header>
+<main>
+
+<article lang="es">
+  <div>
+    <h1>¿Ayuda la forma de gota?</h1>
+    <p class="entrada">En el vídeo digo que mi altavoz de gota ayuda a evitar las ondas estacionarias porque no tiene paredes paralelas. Un comentario en YouTube me corrigió: visto de frente es un círculo con el altavoz en el centro, y eso concentra la resonancia. En vez de discutirlo, lo he simulado.</p>
+  </div>
+
+  <section class="tarjeta respuesta">
+    <h2>La respuesta corta</h2>
+    <ul>
+      <li><b>El comentario tenía razón:</b> la gota tiene una resonancia fuerte hacia <b>2080 Hz</b>, unas 2,6 veces más intensa que la peor de una caja normal. «Sin paredes paralelas» era un mal argumento.</li>
+      <li><b>Pero la gota también ayuda en algo:</b> por debajo de 2000 Hz es más limpia. La caja tiene su primera resonancia fuerte a <b>1145 Hz</b>; la gota, ahí, solo tiene una débil a 1357 Hz.</li>
+      <li><b>La espuma importa más que la forma.</b> Con mucha absorción, las diferencias calculadas se quedan en décimas de decibelio.</li>
+    </ul>
+    <p class="nota">Es una simulación, no una medida. Todavía no he impreso la caja para compararlas.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Qué es una onda estacionaria</h2>
+    <p>Dentro de la caja, el sonido rebota en las paredes y vuelve. En algunas notas, los rebotes coinciden y se refuerzan: el aire empuja el cono y esa nota cambia. Cada forma tiene sus propias notas. Lo que importa es cuáles son y cuánto las excita el altavoz.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>El resultado</h2>
+    <figure><a href="comparacion-es.webp"><img src="comparacion-es.webp" width="1400" height="840" alt="Presión detrás del cono según la frecuencia: la caja tiene su primer pico a 1145 Hz y la gota el suyo, más alto, a 2080 Hz"></a></figure>
+    <div class="desliza"><table>
+      <tr><th>Forma, todas de 3,36 litros</th><th>Primera resonancia que se nota</th><th>La más fuerte</th><th>Fuerza*</th></tr>
+      <tr><td>Caja normal, altavoz centrado</td><td>1145 Hz</td><td>1145 Hz, entre otras</td><td>2,0</td></tr>
+      <tr><td>Cubo, altavoz centrado</td><td>1145 Hz</td><td>2287 Hz</td><td>1,9</td></tr>
+      <tr class="mia"><td>Mi gota, altavoz centrado</td><td>1357 Hz, débil</td><td>2080 Hz</td><td>5,2</td></tr>
+      <tr><td>Mi gota, altavoz 30 mm descentrado</td><td>1003 Hz</td><td>2080 Hz</td><td>3,0</td></tr>
+      <tr><td>Gota ovalada, altavoz 40 mm descentrado</td><td>883 Hz</td><td>2726 Hz</td><td>3,3</td></tr>
+    </table></div>
+    <p class="nota">* Cuánto empuja esa resonancia contra el cono, hasta 3000 Hz. Menos es mejor.</p>
+    <p>La forma ovalada con el altavoz descentrado, que es lo que proponía el comentario, rebaja el pico. A cambio aparecen resonancias más graves. Ninguna forma gana en todo.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Dónde se acumula</h2>
+    <figure><a href="mapas-es.webp"><img src="mapas-es.webp" width="1680" height="784" loading="lazy" alt="Mapas de presión dentro de la caja, la gota y la ovalada"></a></figure>
+    <p>En la gota, la presión se junta justo detrás del altavoz: por eso esa resonancia es tan fuerte. En la caja se reparte entre el frente y el fondo.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>¿Se oiría?</h2>
+    <p>Poco. Sin espuma, el cálculo da cambios de entre 1 y 3 dB en el sonido, según la forma y la frecuencia. Con mucha absorción, como la de la espuma, de unas décimas. El exceso de graves que corrige TuneAmp32 es otra cosa: depende sobre todo del volumen de la caja, no de su forma.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Cómo está hecho y hasta dónde llega</h2>
+    <ul>
+      <li>Resuelve la ecuación de ondas en 3D con el interior real de mi gota, sacado del archivo 3D: frente plano, curva de 115 mm de radio y cono de 45° detrás. Las demás formas tienen el mismo volumen.</li>
+      <li>La caja mide por dentro 120 × 187 × 150 mm (ancho, alto y fondo). Otras proporciones dan otras frecuencias.</li>
+      <li>En una caja y una esfera, donde la solución exacta se conoce, el error es menor del 0,3 %.</li>
+      <li><b>Son suposiciones, no datos del JVC:</b> un cono de 50 mm de radio que se mueve todo a la vez, 10 g de masa móvil y cuánto absorben las paredes y la espuma.</li>
+      <li>No incluye la vibración del plástico ni el efecto de la forma por fuera.</li>
+      <li>Con un imán aproximado dentro, la gota sigue más limpia por debajo de 2000 Hz. Hasta 3000 Hz, las dos quedan casi empatadas.</li>
+    </ul>
+    <p>El código está en GitHub: <a href="https://github.com/adriancubasalvarez/tuneamp32/blob/main/medidas/simular_formas.py">simular_formas.py</a>. Si ves un error, <a href="https://github.com/adriancubasalvarez/tuneamp32/issues">dímelo</a>.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Lo que falta: medirlo</h2>
+    <p>La prueba de verdad es medir la gota con espuma y sin ella. Si la simulación acierta, sin espuma debería verse una irregularidad hacia los 2100 Hz. Si se ve, el siguiente paso es imprimir una caja del mismo volumen y medirla con el mismo altavoz.</p>
+  </section>
+</article>
+
+<article lang="en">
+  <div>
+    <h1>Does the teardrop shape help?</h1>
+    <p class="entrada">In the video I say my teardrop speaker helps avoid standing waves because it has no parallel walls. A YouTube comment corrected me: seen from the front it is a circle with the driver in the center, and that concentrates the resonance. Instead of arguing, I simulated it.</p>
+  </div>
+
+  <section class="tarjeta respuesta">
+    <h2>The short answer</h2>
+    <ul>
+      <li><b>The comment was right:</b> the teardrop has a strong resonance around <b>2080 Hz</b>, about 2.6 times stronger than the worst one in a plain box. “No parallel walls” was a bad argument.</li>
+      <li><b>But the teardrop does help with something:</b> it is cleaner below 2000 Hz. The box has its first strong resonance at <b>1145 Hz</b>; down there the teardrop only has a weak one, at 1357 Hz.</li>
+      <li><b>Foam matters more than shape.</b> With heavy absorption, the calculated differences shrink to tenths of a decibel.</li>
+    </ul>
+    <p class="nota">This is a simulation, not a measurement. I have not printed the box to compare them yet.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>What a standing wave is</h2>
+    <p>Inside the enclosure, sound bounces off the walls and comes back. At some notes the bounces line up and reinforce each other: the air pushes on the cone and that note changes. Every shape has its own notes. What matters is which ones they are and how hard the driver excites them.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>The result</h2>
+    <figure><a href="comparacion-en.webp"><img src="comparacion-en.webp" width="1400" height="840" alt="Pressure behind the cone against frequency: the box has its first peak at 1145 Hz and the teardrop has a higher one at 2080 Hz"></a></figure>
+    <div class="desliza"><table>
+      <tr><th>Shape, all 3.36 liters</th><th>First noticeable resonance</th><th>Strongest one</th><th>Strength*</th></tr>
+      <tr><td>Plain box, driver centered</td><td>1145 Hz</td><td>1145 Hz, among others</td><td>2.0</td></tr>
+      <tr><td>Cube, driver centered</td><td>1145 Hz</td><td>2287 Hz</td><td>1.9</td></tr>
+      <tr class="mia"><td>My teardrop, driver centered</td><td>1357 Hz, weak</td><td>2080 Hz</td><td>5.2</td></tr>
+      <tr><td>My teardrop, driver 30 mm off center</td><td>1003 Hz</td><td>2080 Hz</td><td>3.0</td></tr>
+      <tr><td>Oval teardrop, driver 40 mm off center</td><td>883 Hz</td><td>2726 Hz</td><td>3.3</td></tr>
+    </table></div>
+    <p class="nota">* How hard that resonance pushes on the cone, up to 3000 Hz. Lower is better.</p>
+    <p>The oval shape with the driver off center, which is what the comment suggested, lowers the peak. In exchange, lower resonances show up. No shape wins at everything.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Where it builds up</h2>
+    <figure><a href="mapas-en.webp"><img src="mapas-en.webp" width="1680" height="784" loading="lazy" alt="Pressure maps inside the box, the teardrop and the oval"></a></figure>
+    <p>In the teardrop, the pressure gathers right behind the driver, which is why that resonance is so strong. In the box it is spread between the front and the back.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Would you hear it?</h2>
+    <p>Not much. Without foam, the calculation gives changes of 1 to 3 dB in the sound, depending on the shape and the frequency. With heavy absorption, like foam, a few tenths. The bass hump that TuneAmp32 corrects is a different thing: it depends mostly on the volume of the enclosure, not its shape.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>How it was done, and its limits</h2>
+    <ul>
+      <li>It solves the 3D wave equation using the real inside of my teardrop, taken from the 3D file: flat front, a curve of 115 mm radius and a 45° cone at the back. The other shapes have the same volume.</li>
+      <li>The box is 120 × 187 × 150 mm inside (width, height, depth). Other proportions give other frequencies.</li>
+      <li>For a box and a sphere, where the exact solution is known, the error is below 0.3 %.</li>
+      <li><b>These are assumptions, not JVC data:</b> a cone of 50 mm radius moving as one piece, 10 g of moving mass, and how much the walls and the foam absorb.</li>
+      <li>It leaves out the vibration of the plastic and the effect of the outside shape.</li>
+      <li>With an approximate magnet inside, the teardrop is still cleaner below 2000 Hz. Up to 3000 Hz the two are almost tied.</li>
+    </ul>
+    <p>The code is on GitHub: <a href="https://github.com/adriancubasalvarez/tuneamp32/blob/main/medidas/simular_formas.py">simular_formas.py</a>. If you spot a mistake, <a href="https://github.com/adriancubasalvarez/tuneamp32/issues">tell me</a>.</p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Still missing: measuring it</h2>
+    <p>The real test is to measure the teardrop with and without foam. If the simulation is right, without foam there should be an irregularity around 2100 Hz. If it shows up, the next step is to print a box of the same volume and measure it with the same driver.</p>
+  </section>
+</article>
+
+</main>
+<script>
+  // ?lang=en o ?lang=es en el enlace manda; si no, lo guardado o el idioma del navegador
+  let idioma = new URLSearchParams(location.search).get("lang");
+  if (!idioma) try { idioma = localStorage.getItem("idioma") || (navigator.language.startsWith("es") ? "es" : "en"); } catch { /* da igual */ }
+  if (idioma !== "es") idioma = "en";
+  const poner = () => {
+    document.documentElement.lang = idioma;
+    for (const a of document.querySelectorAll("article")) a.hidden = a.lang !== idioma;
+    document.getElementById("idioma").textContent = idioma === "es" ? "English" : "Español";
+    document.title = idioma === "es" ? "TuneAmp32 · ¿Ayuda la forma de gota?" : "TuneAmp32 · Does the teardrop shape help?";
+  };
+  document.getElementById("idioma").onclick = () => {
+    idioma = idioma === "es" ? "en" : "es";
+    try { localStorage.setItem("idioma", idioma); } catch { /* da igual */ }
+    poner();
+  };
+  poner();
+</script>
+</body>
+</html>
