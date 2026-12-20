@@ -4,26 +4,19 @@
 
 An ESP32 Bluetooth amplifier that **tunes itself to your speakers**: measure with an inexpensive microphone → get a proposed correction → load it into the ESP32 → measure again to verify.
 
-> **Status: in development.** Code just moved here from Radio Mundial; tested on the board. Web tools in progress (`docs/panel`).
+> **Status: works on a classic ESP32** (ESP32-WROOM-32) with a PCM5102A DAC. The manual, web installer, assistant and panel are published.
 
 > **For any speaker.** From the factory TuneAmp32 applies **no correction** (only −1 dB of gain and a limiter). There is no high-pass either, so **start with the volume low**, especially with small speakers. Saved settings from an older version take priority: send `fabrica` and then `guardar`.
 >
 > **Example 1:** [JVC CS-J520X in a teardrop pod](docs/perfiles/jvc_cs-j520x_gota.json), my own design. Use it only with that speaker.
 
-| Folder | Contents |
-|---|---|
-| [`firmware/tuneamp32`](firmware/tuneamp32) | Bluetooth receiver + DSP (Digital Signal Processor): PlatformIO and Arduino IDE |
-| [`medidas`](medidas) | Measuring and correction scripts, JVC results |
-| [`hardware`](hardware) | Wiring |
-| [`carcasa/altavoz_gota_jvc`](carcasa/altavoz_gota_jvc) | JVC teardrop speaker, 3D files |
-| [`docs`](docs) | Web tools (panel, analyze), speaker profiles and project documents |
-
-New here? Read [How it works](docs/ayuda/index.html) (open it in your browser).
-
-## Use it
+## Install
 
 **👉 https://adriancubasalvarez.github.io/tuneamp32/** — Chrome or Edge on a computer.
 
+**🎬 Video:** [YouTube](https://youtu.be/1ByXMrKpVJ8)
+
+- **[How it works](https://adriancubasalvarez.github.io/tuneamp32/ayuda/)**: start here if you are new.
 - **[Manual](https://adriancubasalvarez.github.io/tuneamp32/manual/)**: how to build it, with a diagram in each step.
 - **[Install](https://adriancubasalvarez.github.io/tuneamp32/instalar/)** the firmware on the ESP32, nothing else needed.
 - **[Assistant](https://adriancubasalvarez.github.io/tuneamp32/asistente/)**: measure, choose a correction, try it, verify it and save it, step by step.
@@ -47,6 +40,17 @@ What I used, on Amazon Spain:
 Every other part is in the [manual](https://adriancubasalvarez.github.io/tuneamp32/manual/#piezas-en).
 
 <sub>Affiliate links: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</sub>
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| [`firmware/tuneamp32`](firmware/tuneamp32) | Bluetooth receiver + DSP (Digital Signal Processor): PlatformIO and Arduino IDE |
+| [`medidas`](medidas) | Measuring and correction scripts, JVC results |
+| [`hardware`](hardware) | Wiring |
+| [`carcasa/caja_amplificador`](carcasa/caja_amplificador) | Amplifier case, 3D files |
+| [`carcasa/altavoz_gota_jvc`](carcasa/altavoz_gota_jvc) | JVC teardrop speaker, 3D files |
+| [`docs`](docs) | Website (GitHub Pages): manual, installer, assistant, panel and speaker profiles |
 
 ## Build
 

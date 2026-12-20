@@ -4,26 +4,19 @@
 
 Amplificador Bluetooth con ESP32 que **se afina a tus altavoces**: medir con un micro barato → propuesta de corrección → cargarla en el ESP32 → volver a medir y verificar.
 
-> **Estado: en desarrollo.** Código recién traído de Radio Mundial; probado en la placa. Herramientas web en marcha (`docs/panel`).
+> **Estado: funciona en un ESP32 clásico** (ESP32-WROOM-32) con un DAC PCM5102A. El manual, el instalador web, el asistente y el panel están publicados.
 
 > **Para cualquier altavoz.** De fábrica TuneAmp32 **no corrige nada** (solo −1 dB de ganancia y un limitador). Tampoco lleva paso alto: **empieza con el volumen bajo**, sobre todo con altavoces pequeños. Los ajustes guardados con una versión anterior mandan sobre los de fábrica: manda `fabrica` y luego `guardar`.
 >
 > **Ejemplo 1:** [JVC CS-J520X en altavoz de gota](docs/perfiles/jvc_cs-j520x_gota.json), diseño mío. Úsalo solo con ese altavoz.
 
-| Carpeta | Contenido |
-|---|---|
-| [`firmware/tuneamp32`](firmware/tuneamp32) | Receptor Bluetooth + DSP (Digital Signal Processor): PlatformIO y Arduino IDE |
-| [`medidas`](medidas) | Scripts de medida y corrección, resultados de las JVC |
-| [`hardware`](hardware) | Conexionado |
-| [`carcasa/altavoz_gota_jvc`](carcasa/altavoz_gota_jvc) | Altavoz de gota JVC, archivos 3D |
-| [`docs`](docs) | Herramientas web (panel, analizar), perfiles de altavoces y documentos |
-
-¿Es tu primera vez? Lee [Cómo funciona](docs/ayuda/index.html) (ábrelo en el navegador).
-
-## Úsalo
+## Instalar
 
 **👉 https://adriancubasalvarez.github.io/tuneamp32/** — Chrome o Edge en un ordenador.
 
+**🎬 Vídeo:** [YouTube](https://youtu.be/M3rDfXBElgg)
+
+- **[Cómo funciona](https://adriancubasalvarez.github.io/tuneamp32/ayuda/)**: empieza por aquí si es tu primera vez.
 - **[Manual](https://adriancubasalvarez.github.io/tuneamp32/manual/)**: cómo montarlo, con un esquema en cada paso.
 - **[Instalar](https://adriancubasalvarez.github.io/tuneamp32/instalar/)** el firmware en el ESP32, sin nada más.
 - **[Asistente](https://adriancubasalvarez.github.io/tuneamp32/asistente/)**: medir, elegir una corrección, probarla, verificarla y guardarla, paso a paso.
@@ -47,6 +40,17 @@ Lo que yo he usado, en Amazon España:
 El resto de piezas, en el [manual](https://adriancubasalvarez.github.io/tuneamp32/manual/#piezas-es).
 
 <sub>Enlaces de afiliado: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables, sin coste extra para ti.</sub>
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| [`firmware/tuneamp32`](firmware/tuneamp32) | Receptor Bluetooth + DSP (Digital Signal Processor): PlatformIO y Arduino IDE |
+| [`medidas`](medidas) | Scripts de medida y corrección, resultados de las JVC |
+| [`hardware`](hardware) | Conexionado |
+| [`carcasa/caja_amplificador`](carcasa/caja_amplificador) | Caja del amplificador, archivos 3D |
+| [`carcasa/altavoz_gota_jvc`](carcasa/altavoz_gota_jvc) | Altavoz de gota JVC, archivos 3D |
+| [`docs`](docs) | Web (GitHub Pages): manual, instalador, asistente, panel y perfiles de altavoces |
 
 ## Compilar
 

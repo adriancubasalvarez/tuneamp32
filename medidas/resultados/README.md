@@ -17,4 +17,4 @@ Medidas reales de los JVC CS-J520X en su gota, con el micrófono a 1 cm del cono
 | `jvc_usb_D_dsp`, `usb_con_y_sin_dsp` | Comprobación de esa primera corrección / Check of that first correction | 112 Hz |
 | `usb_frente_bluetooth` | Medir por USB da lo mismo que por Bluetooth / USB and Bluetooth agree | |
 
-Cada medida trae `informe.pdf` (en español), gráficos PNG y datos CSV. Las pruebas viejas están en [`antiguo/`](../../antiguo).
+Cada medida trae `informe.pdf` (en español), gráficos PNG y datos CSV.

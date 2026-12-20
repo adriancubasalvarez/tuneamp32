@@ -55,7 +55,7 @@ Valores de fábrica del DSP (medidos para las cápsulas JVC CS-J520X): ganancia 
   - Ojo: es salida en puente (BTL, Bridge-Tied Load). Ningún borne es masa: no unir negativos entre sí ni a GND.
 - **Alimentación:** 24 V → jack DC → interruptor → amplificador + reductor con salida USB-C → ESP32 → VIN del DAC.
 - **Aislador de masa FeinTech ATG00101** entre el jack del DAC y el amplificador, si aparece ruido. Audio solo por él, sin otra unión de GND.
-- Documentación: capítulos 2 a 4 del manual (`docs/manual`). El PDF original está en `antiguo/hardware`.
+- Documentación: capítulos 2 a 4 del manual (`docs/manual`).
 
 ## Compilación: lo aprendido el 24-nov
 
